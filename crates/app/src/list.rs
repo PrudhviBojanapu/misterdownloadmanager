@@ -120,10 +120,7 @@ pub fn finishing_texts(code: &str, full: &str) -> Vec<String> {
     let mut texts = vec![i18n.t(lang, "Damaged").to_owned()];
     for template in ["Checking {percent}", "Merging {percent}"] {
         for percent in [full, "100%", "..."] {
-            texts.push(crate::i18n::fmt(
-                i18n.t(lang, template),
-                &[("percent", percent)],
-            ));
+            texts.push(crate::i18n::fmt(template, &[("percent", percent)]));
         }
     }
     texts
@@ -302,8 +299,9 @@ impl Default for ListState {
         ListState {
             order: DEFAULT_ORDER.to_vec(),
             widths: DEFAULT_WIDTHS,
-            visible: DEFAULT_VISIBLE,
-            sort: None,
+            visible: [true; COLS],
+            // Newest first: the latest download (usually the one running) at the top.
+            sort: Some((ADDED, false)),
             scroll: 0.0,
             hscroll: 0.0,
             drag: None,
@@ -2384,7 +2382,7 @@ mod tests {
         // As narrow as no text: the default.
         assert_eq!(status_width("de", "100 %", |_| 0.0), DEFAULT_WIDTHS[STATUS]);
         // A wide font: the widest text, its padding, whole pixels.
-        let wide = |s: &str| s.chars().count() as f32 * 7.3;
+        let wide = |s: &str| s.chars().count() as f32 * 14.3;
         let widest = texts.iter().map(|t| wide(t)).fold(0.0, f32::max);
         // After the status icon (#2008).
         assert_eq!(

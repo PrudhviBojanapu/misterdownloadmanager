@@ -110,16 +110,12 @@ impl App {
             || self.confirm_delete_missing.is_some()
             || self.duplicate.is_some()
             || self.shown_existing.is_some()
-            || self.limit_notice.is_some()
             || !self.complete.is_empty()
             || !self.summaries.is_empty()
             || !self.checksums.is_empty()
             || !self.properties.is_empty()
             || self.torrent_settings.is_some()
             || self.torrent_files.is_some()
-            || self.tests.damaged.is_some()
-            || self.extracts.ask.is_some()
-            || self.extracts.needs_7zip.is_some()
             // A category's properties and its deletion (Settings → Downloads, a chip): Back
             // closes them first, not the pages behind.
             || self.category_dlg.is_some()
@@ -517,11 +513,6 @@ impl App {
                 Some(Cmd::DeleteMissing),
                 any_done,
             ),
-            (
-                Row::new(crate::i18n::t("Scheduler")).icon(Ico::Clock),
-                Some(Cmd::Scheduler),
-                true,
-            ),
         ]
         .into_iter()
         .filter(|(_, _, on)| *on)
@@ -643,13 +634,9 @@ impl App {
                         // Add to queue: every queue, in order, the one it is in ticked; one it
                         // can't join says why (a finished file goes only to a synchronization
                         // queue), then Create new queue (minor 26).
-                        let queue_menu = children.iter().any(|c| {
-                            matches!(
-                                c,
-                                MenuEntry::Item(_, Cmd::AddToQueue(_), ..)
-                                    | MenuEntry::Item(_, Cmd::NewQueue, ..)
-                            )
-                        });
+                        let queue_menu = children
+                            .iter()
+                            .any(|c| matches!(c, MenuEntry::Item(_, Cmd::AddToQueue(_), ..)));
                         let mut labels: Vec<String> = Vec::new();
                         let mut cmds: Vec<Cmd> = Vec::new();
                         let mut chosen = None;
@@ -851,8 +838,6 @@ fn plain_command(cmd: Cmd, label: &str) -> (Ico, String) {
         // i18n: the phone's selection menu: give the download a new address (its old one expired)
         Cmd::RefreshAddress => own(Ico::Link, crate::i18n::t("Refresh the address")),
         Cmd::VerifyChecksum => own(Ico::Shield, crate::i18n::t("Verify checksum")),
-        Cmd::Extract => own(Ico::Download, crate::i18n::t("Extract")),
-        Cmd::TestArchive => own(Ico::Check, crate::i18n::t("Test archive")),
         // i18n: the phone's selection menu: take the download out of its queue
         Cmd::RemoveFromQueue => own(Ico::Minus, crate::i18n::t("Remove from its queue")),
         Cmd::TorrentFiles => own(Ico::File, crate::i18n::t("Torrent files")),

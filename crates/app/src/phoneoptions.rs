@@ -45,8 +45,6 @@ pub(crate) enum FormKind {
     ProxyServer,
     /// Proxy / Socks → Automatic configuration script: its address.
     ProxyScript,
-    /// Archives → Archive passwords: one password.
-    ArchivePassword(Option<usize>),
     /// Link grabber → the types a folder's files are taken of.
     GrabberTypes,
     /// DNS → Another DNS...: its DNS over HTTPS address.
@@ -124,15 +122,6 @@ fn add_row(ui: &mut Ui, tap: &mut MoreTap, title: &str, form: FormKind) {
     if kit::row(ui, egui::Id::unique(("phone-more-add", form)), &r).clicked() {
         *tap = MoreTap::Form(form);
     }
-}
-
-/// The archive passwords, one a line, without the empty ones.
-fn passwords(s: &Settings) -> Vec<String> {
-    s.archive_passwords
-        .lines()
-        .map(str::to_owned)
-        .filter(|p| !p.is_empty())
-        .collect()
 }
 
 impl App {
@@ -533,24 +522,6 @@ impl App {
             MoreEdit::TestGb,
             s.test_archives,
         );
-        // Not on Android: which program extracts 7z and RAR (the app's own 7-Zip does; its
-        // path inside the app means nothing to a person, and no other program can be chosen).
-        kit::section_header(ui, bare(crate::i18n::t("Archive passwords...")));
-        for (i, _) in passwords(&s).iter().enumerate() {
-            // The password itself is never shown.
-            let shown = "••••••••".to_owned();
-            let r = Row::new(&shown).icon(Ico::Shield);
-            if kit::row(ui, egui::Id::unique(("phone-archive-pw", i)), &r).clicked() {
-                tap = MoreTap::Form(FormKind::ArchivePassword(Some(i)));
-            }
-        }
-        // i18n: the phone's Settings → Archives: a row that adds a password tried on encrypted archives
-        add_row(
-            ui,
-            &mut tap,
-            crate::i18n::t("Add a password"),
-            FormKind::ArchivePassword(None),
-        );
         tap
     }
 
@@ -828,17 +799,6 @@ impl App {
                 ],
                 save,
             ),
-            FormKind::ArchivePassword(row) => {
-                let pw = row
-                    .and_then(|i| passwords(s).get(i).cloned())
-                    .unwrap_or_default();
-                let f = Form::new(
-                    crate::i18n::t("Archive passwords..."),
-                    vec![FormField::new(crate::i18n::t("Password"), &pw, Keyboard::Text).secret()],
-                    if row.is_some() { save } else { add },
-                );
-                if row.is_some() { f.deletable() } else { f }
-            }
             FormKind::UserAgent => Form::new(
                 bare(crate::i18n::t("User-Agent for manually added downloads:")),
                 vec![FormField::new(
@@ -1014,13 +974,6 @@ impl App {
                         FormKind::Login(Some(i)) if i < new.site_logins.len() => {
                             new.site_logins.remove(i);
                         }
-                        FormKind::ArchivePassword(Some(i)) => {
-                            let mut list = passwords(&new);
-                            if i < list.len() {
-                                list.remove(i);
-                            }
-                            new.archive_passwords = list.join("\n");
-                        }
                         _ => {}
                     }
                     self.phone_apply(new);
@@ -1128,18 +1081,6 @@ impl App {
                 }
                 new.proxy_script = url;
                 set_proxy_mode(new, 2);
-            }
-            FormKind::ArchivePassword(row) => {
-                let pw = v.first().cloned().unwrap_or_default();
-                if pw.is_empty() {
-                    return Err((0, needed()));
-                }
-                let mut list = passwords(new);
-                match row.filter(|i| *i < list.len()) {
-                    Some(i) => list[i] = pw,
-                    None => list.push(pw),
-                }
-                new.archive_passwords = list.join("\n");
             }
             FormKind::GrabberTypes => new.grabber_types = get(0),
             FormKind::UserAgent => {
@@ -1358,50 +1299,7 @@ impl App {
             }
         }
         let by_code = a.service.signs_in_by_code();
-        if a.service.signs_in_with_password() {
-            kit::field(
-                ui,
-                egui::Id::unique("phone-account-user"),
-                bare(crate::i18n::t("User name:")),
-                &mut a.user,
-                Keyboard::Text,
-                false,
-                "",
-                None,
-            );
-            kit::field(
-                ui,
-                egui::Id::unique("phone-account-password"),
-                bare(crate::i18n::t("Password:")),
-                &mut a.password,
-                Keyboard::Text,
-                true,
-                "",
-                None,
-            );
-            let can = !busy && !a.user.trim().is_empty() && !a.password.is_empty();
-            if button_row(
-                ui,
-                egui::Id::unique("phone-account-signin"),
-                crate::i18n::t("Sign in"),
-                kit::Style::Primary,
-                can,
-            ) {
-                a.signin.by_password(
-                    a.service,
-                    a.user.trim().to_owned(),
-                    a.password.clone(),
-                    &ctx,
-                );
-            }
-            note(
-                ui,
-                crate::i18n::t(
-                    "After a few wrong passwords the service blocks this connection for some minutes.",
-                ),
-                false,
-            );
-        } else if by_code
+        if by_code
             && button_row(
                 ui,
                 egui::Id::unique("phone-account-code"),
@@ -1467,9 +1365,7 @@ impl App {
             }
             ctx.request_repaint_after(std::time::Duration::from_secs(1));
         }
-        let label = if a.service.signs_in_with_password() {
-            crate::i18n::t("Or paste an application's API key:")
-        } else if by_code {
+        let label = if by_code {
             crate::i18n::t("Or paste your API token:")
         } else {
             crate::i18n::t("Paste your API key (from the service's Account page):")

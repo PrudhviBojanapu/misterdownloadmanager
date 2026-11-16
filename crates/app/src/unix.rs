@@ -1052,27 +1052,6 @@ fn registration_with(
     }
 }
 
-/// Options → Sounds: play a sound file (macOS: afplay; Linux: PulseAudio / PipeWire's paplay,
-/// else ALSA's aplay).
-pub fn play_sound(file: &str) {
-    if cfg!(target_os = "macos") {
-        spawn(Command::new("afplay").arg(file));
-    } else {
-        let file = file.to_owned();
-        std::thread::spawn(move || {
-            let played = Command::new("paplay")
-                .arg(&file)
-                .stdout(Stdio::null())
-                .stderr(Stdio::null())
-                .status()
-                .is_ok_and(|s| s.success());
-            if !played {
-                spawn(Command::new("aplay").arg("-q").arg(&file));
-            }
-        });
-    }
-}
-
 /// The system and its version, for problem reports: "macOS 15.1" (sw_vers), or the Linux
 /// distribution's name from /etc/os-release ("Ubuntu 24.04.1 LTS").
 pub fn os_version() -> String {

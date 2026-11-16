@@ -4001,6 +4001,25 @@ const CASES = {
     return `${plain}, ${star}, ${raw}`;
   },
 
+  async allTypes(t) {
+    if (t.kind !== "chromium") throw new Skip("Chromium download filename hand-off");
+    const profile = path.join(data, "downloads.json");
+    const original = JSON.parse(fs.readFileSync(profile, "utf8")).settings.auto_types;
+    await panelSettings({ auto_types: "*" });
+    try {
+      await t.session.inExtension("refreshRules().then(() => true)");
+      for (const file of [`e2e-${t.name}.unlisted`, `e2e-${t.name}-no-extension`]) {
+        await clickLink(t, `/gen/1M/get?cd=${encodeURIComponent(file)}`);
+        await arrived(file, 1 << 20, "");
+        await keptNothing(t.dl);
+      }
+    } finally {
+      await panelSettings({ auto_types: original });
+      await t.session.inExtension("refreshRules().then(() => true)");
+    }
+    return "unknown extension and extensionless downloads went to MDM";
+  },
+
   // #1058: a .torrent from a tracker's download.php (named by Content-Disposition, sent as
   // application/x-bittorrent) stays with the browser while Torrent settings' "Open magnet links
   // and .torrent files with Mister Download Manager" is off, as by default, though TORRENT is in

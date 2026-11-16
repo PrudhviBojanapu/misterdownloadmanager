@@ -36,6 +36,52 @@ const APP_NAME = ext.runtime.getBrowserInfo
 
 const t = (key, ...subs) => ext.i18n.getMessage(key, subs) || key;
 
+// Unpacked Edge extensions have no update_url support. The signed app installer updates
+// their bundled files; reload only our own newer local manifest, never remote JavaScript.
+const BUNDLE_UPDATE_ALARM = "mdm-bundled-extension-update";
+let bundleCheck = null;
+function checkBundledUpdate() {
+  if (!ext.management?.getSelf || !ext.runtime.reload) return Promise.resolve(false);
+  if (bundleCheck) return bundleCheck;
+  bundleCheck = (async () => {
+    if ((await ext.management.getSelf()).installType !== "development") return false;
+    const response = await fetch(ext.runtime.getURL("manifest.json"), { cache: "no-store" });
+    if (!response.ok) throw new Error(`Local extension manifest: HTTP ${response.status}`);
+    const disk = await response.json();
+    const version = disk.version;
+    if (disk.key !== ext.runtime.getManifest().key || !newerBundleVersion(version, VERSION)) return false;
+    // Let an installer finish copying the other bundled files before reloading.
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    const confirmed = await fetch(ext.runtime.getURL("manifest.json"), { cache: "no-store" });
+    if (!confirmed.ok) throw new Error(`Local extension manifest: HTTP ${confirmed.status}`);
+    const stable = await confirmed.json();
+    if (stable.version !== version || stable.key !== disk.key) return false;
+    ext.runtime.reload();
+    return true;
+  })().catch((error) => {
+    console.warn("MDM bundled extension update failed:", error);
+    return false;
+  }).finally(() => { bundleCheck = null; });
+  return bundleCheck;
+}
+
+function newerBundleVersion(candidate, current) {
+  if (typeof candidate !== "string" || !/^\d+(?:\.\d+){0,3}$/.test(candidate)) return false;
+  const a = candidate.split(".").map(Number), b = current.split(".").map(Number);
+  for (let i = 0; i < 4; i++) {
+    if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0);
+  }
+  return false;
+}
+
+if (ext.alarms) {
+  ext.alarms.onAlarm.addListener((alarm) => {
+    if (alarm.name === BUNDLE_UPDATE_ALARM) return checkBundledUpdate();
+  });
+  ext.alarms.create(BUNDLE_UPDATE_ALARM, { periodInMinutes: 5 });
+}
+checkBundledUpdate();
+
 // ---- the native host ---------------------------------------------------------------------
 
 // How long an answer may take: the host starts Mister Download Manager when it isn't running
@@ -290,8 +336,7 @@ async function remoteSend(target, message) {
 
 // The file types the app takes by default (mdm_ipc::capture::DEFAULT_AUTO_TYPES; a test keeps
 // them the same): what is caught for another MDM when this computer has none to ask.
-const DEFAULT_TYPES =
-  "00* 3DM 3DS 3GP 3MF 7Z AAB AAC ABC ACE AFDESIGN AFPHOTO AI AIF AIFF APE APK APKM APKS APPIMAGE APPX APPXBUNDLE ARJ ARROW ARW ASF AU AVI AVRO AZW AZW3 BAK BAM BIN BLEND BZ BZ2 C4D CAB CAF CBR CBZ CCD CHD CKPT CPIO CR2 CR3 CRAM CSO DAE DAT DCM DDS DEB DFF DIVX DJVU DMG DNG DOC DOCX DSF DWG DXF EPS EPUB EXE EXR F3D F4V FASTA FASTQ FB2 FBX FEATHER FIG FITS FLAC FLATPAK FQ GCODE GCZ GEM GGML GGUF GLB GLTF GPKG GRIB GRIB2 GZ GZIP H5 HDF5 HDR IGES IGS IMG INDD IPA ISO ISZ JAR JOBLIB JSONL KERAS KRA LAS LAZ LLAMAFILE LWO LZ LZ4 LZH LZMA M2T M2TS M2V M4A M4B M4V MA MAT MAX MB MBTILES MDF MDS MID MIDI MKA MKV MLMODEL MOBI MOV MP3 MP4 MPA MPE MPEG MPG MSI MSIX MSIXBUNDLE MSP MSU MTS MXF NC NDJSON NEF NEMO NII NPY NPZ NRG NSP NSZ NUPKG OBJ ODP ODS ODT OGG OGM OGV ONNX OPUS ORC ORF OTF OVA OVF PAK PARQUET PB PBF PDF PICKLE PK3 PK4 PKG PKL PLJ PLY POTX PPS PPSX PPT PPTX PSB PSD PT PTH QCOW QCOW2 QT R0* R1* R2* R3* R4* R5* R6* R7* R8* R9* RA RAF RAR RDS RM RMVB RPM RTF RUN RVZ RW2 SAFETENSORS SEA SF2 SFZ SHP SIT SITX SKETCH SKP SLDASM SLDPRT SNAP SQLITE SQLITE3 STEP STL STP TAR TBZ TBZ2 TFLITE TGA TGZ TIF TIFF TLZ TORRENT TTA TTC TTF TXZ TZST UNITYPACKAGE USD USDA USDC USDZ VDB VDI VHD VHDX VMDK VOB VPK VSIX WAV WBFS WEBM WHL WIM WMA WMV WRL WTV WUA WV X3D XAPK XCF XCI XLS XLSB XLSM XLSX XZ Z Z0* ZIP ZIPX ZPR ZST ZTL";
+const DEFAULT_TYPES = "*";
 
 // Pair with the MDM at `address` with a code it shows; {ok} or {ok: false, why, left}.
 async function remotePair(address, code) {
@@ -3268,7 +3313,9 @@ async function candidate(item, url, clicked = false) {
   const by = excludedBy(r, first) || excludedBy(r, url) || (pageListed(r, item.referrer) ? "site" : "");
   if (by) return left(by);
   const type = extensionOf(name);
-  if (!type || !typePatterns(r.types).some((p) => p.test(type))) return left("file-type");
+  if (!r.types.split(/\s+/).includes("*") && (!type || !typePatterns(r.types).some((p) => p.test(type)))) {
+    return left("file-type");
+  }
   // The app's Torrent settings leave torrents to the browser (its own torrent client, #1058).
   if (r.torrents === false && isTorrent(name, [first, url], item.mime)) return left("torrents");
   // Smaller than Options' minimum (when the browser knows the size already).
@@ -3617,7 +3664,7 @@ function openedMimes(r) {
   if (!r || !r.capture || !r.opened) return [];
   if (!FIREFOX && !SAFARI && chromiumMajor() < HEADER_CONDITIONS) return [];
   const listed = new Set(r.types.split(/\s+/).map((s) => s.toUpperCase()));
-  return [...new Set(Object.entries(OPENED).flatMap(([k, m]) => (listed.has(k) ? m : [])))];
+  return [...new Set(Object.entries(OPENED).flatMap(([k, m]) => (listed.has("*") || listed.has(k) ? m : [])))];
 }
 
 async function syncOpenedRule() {

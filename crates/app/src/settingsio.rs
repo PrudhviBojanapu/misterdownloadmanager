@@ -320,7 +320,6 @@ fn carried_object(
 fn without_secrets(s: &Settings) -> Settings {
     let mut s = s.clone();
     s.proxy_pass.clear();
-    s.archive_passwords.clear();
     s.aria2_token.clear();
     s.site_logins.clear();
     s.debrid_accounts.clear();
@@ -1646,7 +1645,6 @@ mod tests {
             proxy_pass: "S3CRET-proxy".into(),
             proxy_host: "socks5://ann:S3CRET-inline@proxy.example.test".into(),
             proxy_user: "ann".into(),
-            archive_passwords: "S3CRET-zip".into(),
             aria2_token: "S3CRET-aria2-token".into(),
             site_logins: vec![("a.test".into(), "me".into(), "S3CRET-login".into())],
             debrid_accounts: vec![crate::settings::DebridAccount {
@@ -1812,7 +1810,6 @@ mod tests {
         .unwrap();
         s.proxy_pass = "S3CRET-proxy".into();
         s.proxy_host = "ann:S3CRET-inline@proxy.test".into();
-        s.archive_passwords = "S3CRET-zip".into();
         s.aria2_token = "S3CRET-aria2".into();
         s.dns_doh_url = "https://doh.test/S3CRETabcdef0123456789".into();
         s.extra.clear();

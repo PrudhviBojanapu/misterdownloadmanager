@@ -1,7 +1,7 @@
 //! Mister Download Manager's app as a library: `main.rs` is the desktop program that runs it.
 
 mod app;
-mod archtest;
+mod archive_names;
 mod batch;
 mod browsericons;
 mod categories;
@@ -12,9 +12,7 @@ mod chromespec;
 mod clipbatch;
 mod clipboard;
 mod clock;
-mod cnl;
 mod columns;
-mod countries;
 mod crash;
 mod crashsend;
 mod crashui;
@@ -30,8 +28,8 @@ mod droptarget;
 mod edition;
 mod errors;
 mod extension;
-mod extractq;
 mod fileclip;
+mod filecollision;
 mod fileicons;
 mod filematch;
 mod filetreeview;
@@ -50,7 +48,6 @@ mod hotkey;
 mod i18n;
 mod icons;
 mod interrupted;
-mod langpick;
 mod launch;
 mod linkparts;
 mod list;
@@ -76,7 +73,6 @@ mod preview;
 mod progress;
 mod properties;
 mod queue;
-mod quota;
 mod recent;
 mod refreshdlg;
 mod regional;
@@ -85,10 +81,7 @@ mod remote;
 mod renderer;
 mod requestedit;
 mod resumeread;
-mod rss;
-mod rssdlg;
 mod scale;
-mod scheduler;
 mod schemes;
 mod scrollbar;
 mod secrets;
@@ -104,7 +97,6 @@ mod sharelimits;
 // Linux and macOS have their own software OpenGL.
 mod moved;
 mod pagefiles;
-mod setup;
 mod sitewait;
 #[cfg(windows)]
 mod softgl;
@@ -152,7 +144,6 @@ mod update;
 mod videodlg;
 mod videolookup;
 mod videoplace;
-mod wake;
 mod webmark;
 mod whereis;
 #[cfg(windows)]
@@ -431,7 +422,6 @@ fn write_clipboard(off: bool, text: String) -> Option<String> {
         tracing::info!("clipboard (off-screen, not copied): {text}");
         None
     } else {
-        clipboard::own_copy(&text);
         Some(text)
     }
 }

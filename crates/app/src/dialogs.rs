@@ -367,6 +367,137 @@ fn cascade_offset(ctx: &egui::Context, key: egui::Id) -> egui::Vec2 {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Nth(pub usize);
 
+pub struct Offer {
+    pub id: String,
+    pub title: &'static str,
+    pub text: String,
+    pub buttons: Vec<&'static str>,
+    pub dont_show: Option<bool>,
+}
+
+impl Offer {
+    pub fn show(&mut self, ctx: &egui::Context) -> Outcome<usize> {
+        if crate::app::phone::active(ctx) {
+            return self.phone(ctx);
+        }
+        let w = 460.0;
+        let id = self.id.as_str();
+        let extra = grow_extra(ctx, id);
+        let check = if self.dont_show.is_some() { 24.0 } else { 0.0 };
+        let (text, buttons, dont_show) = (self.text.as_str(), &self.buttons, &mut self.dont_show);
+        let mut pressed = None;
+        let out: Outcome<()> = question(
+            ctx,
+            id,
+            self.title,
+            [w, 96.0 + check + extra],
+            false,
+            winui::BG(),
+            |ui, o| {
+                let p = ui.painter().clone();
+                let lines = winui::paragraph(
+                    &p,
+                    o.x + 12.0,
+                    o.y + 22.0,
+                    text,
+                    winui::TEXT(),
+                    o.x + w - 12.0,
+                    13.0,
+                );
+                grow_to(ui.ctx(), id, lines, 3);
+                let o = o + vec2(0.0, extra);
+                if let Some(ticked) = dont_show {
+                    winui::checkbox(
+                        ui,
+                        o + vec2(12.0, 64.0),
+                        ticked,
+                        "Don't show this again",
+                        true,
+                    );
+                }
+                let row: Vec<_> = buttons.iter().map(|b| (*b, 80.0)).collect();
+                let at = winui::buttons_to_right(&p, w - 12.0, 8.0, &row, 200.0);
+                for (k, (label, (x, bw))) in buttons.iter().zip(at).enumerate() {
+                    let kind = if k == 0 {
+                        ButtonKind::Default
+                    } else {
+                        ButtonKind::Normal
+                    };
+                    if winui::button(
+                        ui,
+                        r(o, x, 64.0 + check, bw, 23.0),
+                        label,
+                        kind,
+                        false,
+                        None,
+                    )
+                    .clicked()
+                    {
+                        pressed = Some(k);
+                    }
+                }
+                if pressed.is_none() && !buttons.is_empty() && winui::enter_pressed(ui) {
+                    pressed = Some(0);
+                }
+                if winui::escape_pressed(ui) {
+                    Outcome::Closed
+                } else {
+                    Outcome::Open
+                }
+            },
+        );
+        match (out, pressed) {
+            (Outcome::Open, Some(k)) => Outcome::Done(k),
+            (Outcome::Open, None) => Outcome::Open,
+            _ => Outcome::Closed,
+        }
+    }
+
+    fn phone(&mut self, ctx: &egui::Context) -> Outcome<usize> {
+        use crate::phonekit::{self as kit, AskOut, Row, Trailing};
+        let n = self.buttons.len();
+        let footer = match n {
+            0 => Vec::new(),
+            1 => vec![(crate::i18n::t(self.buttons[0]), kit::Style::Primary, true)],
+            _ => vec![
+                (crate::i18n::t(self.buttons[n - 1]), kit::Style::Tonal, true),
+                (crate::i18n::t(self.buttons[0]), kit::Style::Primary, true),
+            ],
+        };
+        let between = if n > 2 { &self.buttons[1..n - 1] } else { &[] };
+        let mut rows: Vec<_> = between
+            .iter()
+            .map(|b| Row::new(crate::i18n::t(b)))
+            .collect();
+        if let Some(ticked) = self.dont_show {
+            rows.push(
+                Row::new(crate::i18n::t("Don't show this again"))
+                    .trailing(Trailing::Switch(ticked)),
+            );
+        }
+        match kit::ask_sheet(
+            ctx,
+            egui::Id::unique(("offer-phone", self.id.as_str())),
+            crate::i18n::t(self.title),
+            &[(self.text.as_str(), kit::tones().on_surface)],
+            &rows,
+            &footer,
+        ) {
+            AskOut::Open => Outcome::Open,
+            AskOut::Closed => Outcome::Closed,
+            AskOut::Row(k) if k < between.len() => Outcome::Done(k + 1),
+            AskOut::Row(_) => {
+                if let Some(ticked) = &mut self.dont_show {
+                    *ticked = !*ticked;
+                }
+                Outcome::Open
+            }
+            AskOut::Button(0) if n > 1 => Outcome::Done(n - 1),
+            AskOut::Button(_) => Outcome::Done(0),
+        }
+    }
+}
+
 impl Nth {
     pub const FIRST: Nth = Nth(1);
 
@@ -2457,12 +2588,16 @@ impl SaveAsPlace {
     /// `name` in `dir` as MDM names it: Save As's text for now (fitted, not numbered: no wait
     /// for the disk), its free numbered name asked for.
     pub fn name_in(&mut self, dir: &Path, name: &str) -> String {
+        self.name_in_mode(dir, name, true)
+    }
+
+    fn name_in_mode(&mut self, dir: &Path, name: &str, number: bool) -> String {
         let shown = display_path(&mdm_engine::naming::guess(dir, name));
         let ask = PlaceAsk {
             dir: dir.to_owned(),
             name: name.to_owned(),
             own: self.own.clone(),
-            number: true,
+            number,
         };
         self.ask(ask, &shown);
         shown
@@ -2589,6 +2724,7 @@ pub struct FileInfo {
     /// The download already running while the dialog shows (Options → Downloads → "Start
     /// downloading immediately while displaying Download File Info dialog").
     pub early: Option<u64>,
+    pub automatic: Option<Start>,
     /// The folders downloads were saved to before, newest first (the Save As drop list).
     pub folders: Vec<String>,
     folders_open: bool,
@@ -2622,61 +2758,32 @@ pub struct FileInfo {
     /// Set on the Save dialog's thread with its answer: whether it replaces a file
     /// (`winui::replaces_picked`).
     picked_replaces: Arc<std::sync::atomic::AtomicBool>,
-    /// Its number among the Download File Info windows open at once (#1741): its window's id,
-    /// title and place in the cascade, and those of the questions it asks. The app gives it.
+    collision_check: crate::launch::Asked<PathBuf, Result<crate::filecollision::Disk, String>>,
     pub nth: Nth,
-    /// A `.zip` address's one look at its end (#1775), once it was looked up: the address it
-    /// was for and its answer, which Preview follows (its table when that came with it).
     zip_look: Option<(Url, ZipLook)>,
-    /// Zip preview, open over this window.
     zip_preview: Option<crate::zippreview::ZipPreview>,
-    /// The files ticked in Zip preview: Start (or Later) adds only them, as one download.
     pub zip_pick: Option<crate::zippreview::Chosen>,
-    /// Send to (#2141): the paired MDMs, each with whether it takes this download only as a
-    /// file (its edition doesn't download the address: it is downloaded here first). The app
-    /// sets it each frame; none: no Send to button (and never in a phone's layout).
     pub peers: Vec<(String, bool)>,
-    /// The MDM picked in Send to (by its place in `peers`): the app sends the address there
-    /// (`Closed`), or adds the download here and hands its file over once done (`Done`).
     pub send_to: Option<usize>,
-    /// Certificates allowed for this download only ("Continue once", #1964).
     pub once_certs: Vec<mdm_engine::AllowedCert>,
-    /// Certificates the user chose "Always for this site" for while this dialog was open (#1964).
     pub new_allowed_certs: Vec<mdm_engine::AllowedCert>,
-    /// Certificate warning prompt open over this Download File Info window (#1964).
     cert_ask: Option<(String, mdm_engine::CertInfo)>,
-    /// The free space in Save As's folder (its volume's, through the nearest folder above it
-    /// that is there), looked up off the window's thread: a network share can be slow to answer.
     free: crate::launch::Asked<PathBuf, Option<u64>>,
-    /// The "not enough free space" notice's text while it is up (Start Download pressed for a
-    /// download that won't fit where it goes).
     space_ask: Option<String>,
-    /// Its client's size (#2488): the app gives the one the last window was left at (for this
-    /// display scale), and reads back the one the user gives this one (`resized`). None: its
-    /// least size.
     pub size: Option<[f32; 2]>,
-    /// The size it opened with, as first laid out: until the user changes it, nothing is kept.
     opened_size: Option<[f32; 2]>,
-    /// The display scale its window has (pixels per point), for the size kept.
     pub scale: f32,
-    /// Save As as two boxes, the folder and the file name (#2488).
     split: SplitSaveAs,
 }
 
-/// Save As shown in two boxes (#2488), its folder and its file name, kept in step with the
-/// whole path (`FileInfo::save_as`), which everything else in the dialog reads and sets as
-/// before: the look-up's name, a category's folder, the folders saved to before, the Save
-/// dialog and a name numbered in its folder show in the boxes as they come.
 #[derive(Default)]
 struct SplitSaveAs {
     folder: String,
     name: String,
-    /// The whole path the boxes were last in step with. None: shown again from it.
     of: Option<String>,
 }
 
 impl SplitSaveAs {
-    /// The boxes show `whole` when something other than them changed it.
     fn follow(&mut self, whole: &str) {
         if self.of.as_deref() == Some(whole) {
             return;
@@ -2687,30 +2794,21 @@ impl SplitSaveAs {
         self.of = Some(whole.to_owned());
     }
 
-    /// A box was typed in: the whole path they make now. The boxes keep what was typed (a
-    /// folder's last separator, a whole path typed in the name's box) until one is left.
     fn joined(&mut self) -> String {
         let whole = join_save_as(&self.folder, &self.name);
         self.of = Some(whole.clone());
         whole
     }
 
-    /// A box was left: both show the whole path again, split where it splits (a whole path
-    /// typed in the name's box goes to the two boxes).
     fn settle(&mut self) {
         self.of = None;
     }
 }
 
-/// The separators a path typed in Save As is split at: either slash on Windows, `/` elsewhere
-/// (where `\` is a file name's own character).
 fn save_as_separators() -> &'static [char] {
     if cfg!(windows) { &['\\', '/'] } else { &['/'] }
 }
 
-/// A Save As path (`Downloads\Video\a.mp4`, `C:\a.zip`, `/home/me/a.zip`) as its folder and its
-/// file name, at its last separator; a root keeps its own (`C:\`, `/`). No separator: a name
-/// alone, no folder.
 fn split_save_as(whole: &str) -> (String, String) {
     match whole.rfind(save_as_separators()) {
         Some(i) => {
@@ -2726,12 +2824,9 @@ fn split_save_as(whole: &str) -> (String, String) {
     }
 }
 
-/// The Save As path the two boxes make: the name in the folder. A whole path typed in the
-/// name's box (`C:\Films\a.mp4`, `/tmp/a.mp4`, or with no folder given) is taken as it is, as
-/// Save As takes it; a relative one (`Extras\a.mp4`) goes under the folder.
 fn join_save_as(folder: &str, name: &str) -> String {
     let seps = save_as_separators();
-    let whole = std::path::Path::new(name).is_absolute()
+    let whole = Path::new(name).is_absolute()
         || name.starts_with(seps)
         || (cfg!(windows) && name.as_bytes().get(1) == Some(&b':'));
     if whole || folder.is_empty() {
@@ -2743,7 +2838,6 @@ fn join_save_as(folder: &str, name: &str) -> String {
     }
 }
 
-/// How `FileInfo`'s background probe failed (#1964).
 #[derive(Clone, Debug)]
 enum ProbeError {
     Text(String),
@@ -2753,15 +2847,15 @@ enum ProbeError {
 impl ProbeError {
     fn text(&self) -> &str {
         match self {
-            ProbeError::Text(s) | ProbeError::Cert(s, _) => s,
+            Self::Text(text) | Self::Cert(text, _) => text,
         }
     }
 }
 
-/// [`FileInfo::zip_look`]'s answer, once it came.
 type ZipLook =
     Arc<Mutex<Option<Result<Option<mdm_engine::remotezip::Listing>, mdm_engine::Error>>>>;
 
+#[derive(Clone, Copy)]
 pub enum Start {
     Now,
     Later,
@@ -2793,18 +2887,21 @@ impl FileInfo {
         let name = from_browser
             .clone()
             .unwrap_or_else(|| crate::model::browser_guess(&new.url, &context));
-        let category = Category::of_download(&name, new.url.as_str(), &context);
-        // `/p` (#2633): the folder given, as the silent `/n` path saves to.
+        let category = context
+            .category
+            .as_deref()
+            .and_then(|k| Category::all().into_iter().find(|c| c.key() == k))
+            .unwrap_or_else(|| Category::of_download(&name, new.url.as_str(), &context));
         let given_dir = context
             .dir
             .as_deref()
-            .filter(|d| !d.trim().is_empty())
+            .filter(|dir| !dir.trim().is_empty())
             .map(PathBuf::from);
         let folder = given_dir
             .clone()
             .unwrap_or_else(|| crate::model::category_folder(category, &downloads, &dirs));
         let mut place = SaveAsPlace::new(Some(ctx));
-        let save_as = place.name_in(&folder, &name);
+        let save_as = place.name_in_mode(&folder, &name, false);
         let (probe, info) = match from_browser {
             Some(file_name) => (
                 Probe::default(),
@@ -2853,6 +2950,7 @@ impl FileInfo {
             typed: false,
             replacing: ReplaceGate::default(),
             early: None,
+            automatic: None,
             folders: Vec::new(),
             folders_open: false,
             new_category: false,
@@ -2866,11 +2964,8 @@ impl FileInfo {
             direct,
             replace: None,
             picked_replaces: Default::default(),
+            collision_check: Default::default(),
             nth: Nth::FIRST,
-            size: None,
-            opened_size: None,
-            scale: 0.0,
-            split: SplitSaveAs::default(),
             zip_look: None,
             zip_preview: None,
             zip_pick: None,
@@ -2879,7 +2974,21 @@ impl FileInfo {
             cert_ask: None,
             free: Default::default(),
             space_ask: None,
+            size: None,
+            opened_size: None,
+            scale: 0.0,
+            split: Default::default(),
         }
+    }
+
+    pub fn resized(&self) -> Option<(u32, [u32; 2])> {
+        let size = self.size?;
+        (self.opened_size.is_some_and(|o| o != size) && self.scale > 0.0).then(|| {
+            (
+                (self.scale * 100.0).round() as u32,
+                size.map(|v| v.round() as u32),
+            )
+        })
     }
 
     /// Its window, to bring it to the front (the same address handed over again, #1741).
@@ -2998,7 +3107,7 @@ impl FileInfo {
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
         // Fitted to the new folder too (#28): a deeper one leaves a long name less room.
-        self.save_as = self.place.name_in(folder, &name);
+        self.save_as = self.place.name_in_mode(folder, &name, false);
         self.edited = true;
         // MDM's name in that folder now: numbered there when taken.
         self.typed = false;
@@ -3048,16 +3157,18 @@ impl FileInfo {
         self.replace.clone().filter(|p| *p == self.dest())
     }
 
-    /// The size the user gave its window (#2488), once it differs from the one it opened with,
-    /// with its display scale in percent: kept for the next one at that scale.
-    pub fn resized(&self) -> Option<(u32, [u32; 2])> {
-        let size = self.size?;
-        (self.opened_size.is_some_and(|o| o != size) && self.scale > 0.0).then(|| {
-            (
-                (self.scale * 100.0).round() as u32,
-                size.map(|v| v.round() as u32),
-            )
-        })
+    pub(crate) fn replace_on_success(&mut self) {
+        self.edited = true;
+        self.replace = Some(self.dest());
+    }
+
+    pub(crate) fn numbered_copy(&mut self, path: &Path) {
+        self.set_saved(path, false);
+    }
+
+    pub(crate) fn collision_free(&self, ctx: &egui::Context) -> bool {
+        matches!(crate::filecollision::checked(&self.collision_check, &self.dest(), ctx),
+            Some(Ok(disk)) if !disk.taken)
     }
 
     /// "Remember this path for … category": the category and the folder to keep for it.
@@ -3304,7 +3415,7 @@ impl FileInfo {
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
         let folder = self.folder_of(c);
-        self.save_as = self.place.name_in(&folder, &name);
+        self.save_as = self.place.name_in_mode(&folder, &name, false);
         self.typed = false;
     }
 
@@ -3345,7 +3456,7 @@ impl FileInfo {
     }
 
     /// Whether Save As's folder is there, as looked at off the window's thread for the name it
-    /// shows now (None: not known yet). A name MDM gave has its free numbered name by then.
+    /// shows now (None: not known yet). Filename conflicts are resolved before starting.
     pub fn folder_found(&mut self) -> Option<bool> {
         self.place.folder(&mut self.save_as)
     }
@@ -3356,6 +3467,7 @@ impl FileInfo {
     /// ([`Self::replaces`], as the Save dialog's Replace? does); numbered name: as before, the
     /// download is numbered as it starts; Cancel: back to the dialog. A name MDM gave, and the
     /// early download's own place (its file finished behind the dialog), ask nothing.
+    #[cfg_attr(not(test), allow(dead_code))]
     fn ask_replace(
         &mut self,
         ctx: &egui::Context,
@@ -3392,6 +3504,17 @@ impl FileInfo {
         ctx: &egui::Context,
         icons: &mut crate::chrome::ShellIcons,
     ) -> Outcome<Start> {
+        if let Some(start) = self.automatic {
+            self.take_probe();
+            if let Some(Ok(_)) = &self.info {
+                return Outcome::Done(start);
+            }
+            if self.info.is_none() {
+                return Outcome::Open;
+            }
+            // A failed lookup needs the ordinary dialog's visible error and recovery.
+            self.automatic = None;
+        }
         let folder = self
             .dest()
             .parent()
@@ -3399,8 +3522,9 @@ impl FileInfo {
             .unwrap_or_default();
         let out = self.dialog(ctx, icons);
         let out = ensure_folder_for(ctx, &mut self.asking, out, &folder, self.nth);
-        let out = self.ask_replace(ctx, out, |d| d.is_file(), Duplicate::show);
         let out = self.ask_space(ctx, out);
+        // A name already there (typed or not) is asked about once, as the download starts
+        // (`filecollision`), with skip and resume too: not here as well.
         // #394: more downloads wait their turn behind this one (the browser's selected links):
         // Cancel (the button, Escape, the window's ×) asks whether they are cancelled too.
         if matches!(out, Outcome::Closed) && self.waiting > 0 && !self.cancel_ask {
@@ -3441,10 +3565,12 @@ impl FileInfo {
         });
         if let (Ok(pi), false) = (&res, self.edited) {
             // The site is still the page it came from; without one, where the file is.
-            self.category =
-                Category::of_download(&pi.file_name, pi.final_url.as_str(), &self.context);
+            if self.context.category.is_none() {
+                self.category =
+                    Category::of_download(&pi.file_name, pi.final_url.as_str(), &self.context);
+            }
             let dir = self.start_folder(self.category);
-            self.save_as = self.place.name_in(&dir, &pi.file_name);
+            self.save_as = self.place.name_in_mode(&dir, &pi.file_name, false);
         }
         if let Err(ProbeError::Cert(reason, info)) = &res {
             self.cert_ask = Some((reason.clone(), info.clone()));
@@ -3458,7 +3584,7 @@ impl FileInfo {
         icons: &mut crate::chrome::ShellIcons,
     ) -> Outcome<Start> {
         self.take_probe();
-        // The name numbered in its folder, once the disk has answered (#743).
+        // Take the folder lookup without changing the intended filename.
         self.place.follow(&mut self.save_as);
         if self.phone_url_edited_at.is_none() {
             self.follow_route(ctx);
@@ -5976,615 +6102,6 @@ pub fn message(ctx: &egui::Context, id: &str, title: &str, text: &str) -> Outcom
     )
 }
 
-// ---- An offer: a text, its own buttons, "Don't show this again" -----------------------------
-
-/// A notice that offers what can be done about it (the start's check, #2544): its text wrapped
-/// (the window grows with it), a row of buttons of its own to the right, the first the default
-/// (Enter), and "Don't show this again" under the text when [`Offer::dont_show`] offers it.
-/// The title and the buttons' labels are English, marked for the catalog where they are written
-/// (`i18n::mark`) and translated here; the text is in the interface's language already. A phone:
-/// a sheet, the first button its footer's main action, the last its other one, those between as
-/// rows, and the checkbox a switch.
-pub struct Offer {
-    pub id: String,
-    pub title: &'static str,
-    pub text: String,
-    pub buttons: Vec<&'static str>,
-    /// "Don't show this again", ticked or not; `None`: not offered.
-    pub dont_show: Option<bool>,
-}
-
-impl Offer {
-    /// Its width (client, English px).
-    const W: f32 = 460.0;
-
-    /// `Done(k)`: button `k` pressed (it stays open: the caller closes it, or keeps it for a
-    /// button that acts and waits); `Closed`: Escape, Back or its title bar's close.
-    pub fn show(&mut self, ctx: &egui::Context) -> Outcome<usize> {
-        if crate::app::phone::active(ctx) {
-            return self.phone(ctx);
-        }
-        let w = Self::W;
-        let id = self.id.as_str();
-        let extra = grow_extra(ctx, id);
-        let check = if self.dont_show.is_some() { 24.0 } else { 0.0 };
-        let (text, buttons) = (self.text.as_str(), &self.buttons);
-        let dont_show = &mut self.dont_show;
-        let mut pressed = None;
-        let out: Outcome<()> = question(
-            ctx,
-            id,
-            self.title,
-            [w, 96.0 + check + extra],
-            false,
-            winui::BG(),
-            |ui, o| {
-                let p = ui.painter().clone();
-                let lines = winui::paragraph(
-                    &p,
-                    o.x + 12.0,
-                    o.y + 22.0,
-                    text,
-                    winui::TEXT(),
-                    o.x + w - 12.0,
-                    13.0,
-                );
-                grow_to(ui.ctx(), id, lines, 3);
-                let o = o + vec2(0.0, extra);
-                if let Some(ticked) = dont_show.as_mut() {
-                    winui::checkbox(
-                        ui,
-                        o + vec2(12.0, 64.0),
-                        ticked,
-                        "Don't show this again",
-                        true,
-                    );
-                }
-                let y = 64.0 + check;
-                let row: Vec<(&str, f32)> = buttons.iter().map(|b| (*b, 80.0)).collect();
-                let at = winui::buttons_to_right(&p, w - 12.0, 8.0, &row, 200.0);
-                for (k, (label, (x, bw))) in buttons.iter().zip(at).enumerate() {
-                    let kind = if k == 0 {
-                        ButtonKind::Default
-                    } else {
-                        ButtonKind::Normal
-                    };
-                    if winui::button(ui, r(o, x, y, bw, 23.0), label, kind, false, None).clicked() {
-                        pressed = Some(k);
-                    }
-                }
-                if pressed.is_none() && !buttons.is_empty() && winui::enter_pressed(ui) {
-                    pressed = Some(0);
-                }
-                if winui::escape_pressed(ui) {
-                    Outcome::Closed
-                } else {
-                    Outcome::Open
-                }
-            },
-        );
-        match (out, pressed) {
-            (Outcome::Open, Some(k)) => Outcome::Done(k),
-            (Outcome::Open, None) => Outcome::Open,
-            _ => Outcome::Closed,
-        }
-    }
-
-    fn phone(&mut self, ctx: &egui::Context) -> Outcome<usize> {
-        use crate::phonekit::{self as kit, AskOut, Row, Trailing};
-        let t = kit::tones();
-        let n = self.buttons.len();
-        // The footer: the last button, then the first (Android's main action at the end).
-        let footer: Vec<(&str, kit::Style, bool)> = match n {
-            0 => Vec::new(),
-            1 => vec![(crate::i18n::t(self.buttons[0]), kit::Style::Primary, true)],
-            _ => vec![
-                (crate::i18n::t(self.buttons[n - 1]), kit::Style::Tonal, true),
-                (crate::i18n::t(self.buttons[0]), kit::Style::Primary, true),
-            ],
-        };
-        let between = if n > 2 {
-            &self.buttons[1..n - 1]
-        } else {
-            &[][..]
-        };
-        let mut rows: Vec<Row> = between
-            .iter()
-            .map(|b| Row::new(crate::i18n::t(b)))
-            .collect();
-        if let Some(ticked) = self.dont_show {
-            rows.push(
-                Row::new(crate::i18n::t("Don't show this again"))
-                    .trailing(Trailing::Switch(ticked)),
-            );
-        }
-        match kit::ask_sheet(
-            ctx,
-            egui::Id::unique(("offer-phone", self.id.as_str())),
-            crate::i18n::t(self.title),
-            &[(self.text.as_str(), t.on_surface)],
-            &rows,
-            &footer,
-        ) {
-            AskOut::Open => Outcome::Open,
-            AskOut::Closed => Outcome::Closed,
-            AskOut::Row(k) if k < between.len() => Outcome::Done(k + 1),
-            AskOut::Row(_) => {
-                if let Some(ticked) = &mut self.dont_show {
-                    *ticked = !*ticked;
-                }
-                Outcome::Open
-            }
-            AskOut::Button(0) if n > 1 => Outcome::Done(n - 1),
-            AskOut::Button(_) => Outcome::Done(0),
-        }
-    }
-}
-
-// ---- Download limit reached (light) ---------------------------------------------------------
-
-/// "Show warning before stopping downloads" (Scheduler → Download limits): says the limit was
-/// reached and when downloads go on. IDM's own wording is [unknown] (lab).
-pub struct LimitNotice {
-    lines: [String; 2],
-}
-
-impl LimitNotice {
-    pub fn new(mb: u32, hours: u32, wait: std::time::Duration) -> Self {
-        let at = crate::clock::now()
-            + chrono::Duration::from_std(wait).unwrap_or_else(|_| chrono::Duration::zero());
-        LimitNotice {
-            lines: [
-                crate::i18n::fmt(
-                    crate::i18n::t(
-                        "The download limit ({mb} MBytes every {hours} hours) has been reached.",
-                    ),
-                    &[
-                        ("mb", &crate::i18n::integer(u64::from(mb))),
-                        ("hours", &crate::i18n::integer(u64::from(hours))),
-                    ],
-                ),
-                crate::i18n::fmt(
-                    crate::i18n::t("Downloads stopped and will resume automatically at {time}."),
-                    &[(
-                        "time",
-                        &at.format(if crate::i18n::code() == "en" {
-                            "%-I:%M %p"
-                        } else {
-                            "%H:%M"
-                        })
-                        .to_string(),
-                    )],
-                ),
-            ],
-        }
-    }
-
-    pub fn show(&mut self, ctx: &egui::Context) -> Outcome<()> {
-        if crate::app::phone::active(ctx) {
-            return self.phone(ctx);
-        }
-        window(
-            ctx,
-            "limit-notice",
-            "Download limits",
-            [420.0, 90.0],
-            false,
-            winui::LIGHT_BG(),
-            |ui, o| {
-                let p = ui.painter().clone();
-                for (i, line) in self.lines.iter().enumerate() {
-                    winui::fit(
-                        ui,
-                        &p,
-                        o.x + 11.0,
-                        o.y + 21.0 + 13.0 * i as f32,
-                        line,
-                        winui::LIGHT_TEXT(),
-                        o.x + 409.0,
-                        ("notice-line", i),
-                    );
-                }
-                let ok = winui::button_light(
-                    ui,
-                    r(o, 173.0, 57.0, 73.0, 21.0),
-                    "OK",
-                    ButtonKind::Default,
-                    false,
-                )
-                .clicked();
-                let keys = ui
-                    .input(|i| i.key_pressed(egui::Key::Enter) || i.key_pressed(egui::Key::Escape));
-                if ok || keys {
-                    Outcome::Closed
-                } else {
-                    Outcome::Open
-                }
-            },
-        )
-    }
-}
-
-// ---- When done: the wait for the downloads, then the countdown (light) ---------------------
-
-/// A queue's or a download's "when done" (hang up, exit, turn the computer off), from the moment
-/// it is asked for until it acts. It waits while any download still runs or finishes (#2535: a
-/// download's own "Turn off computer when done" turned the computer off 30 s after that one
-/// finished, and the others still running were cut off), saying how many; then, for Turn off, a
-/// 30 s countdown that can be cancelled (or skipped) before the computer shuts down, sleeps or
-/// hibernates, and a 10 s one before MDM exits (#2487: Options → Downloads' "Exit MDM when all
-/// downloads finish" would otherwise end MDM the moment the last download finished, with no
-/// way out). Hang up acts once the wait is over, without a countdown, as before. IDM's own
-/// prompt is [unknown] (lab); turning a computer off unannounced is not acceptable.
-pub struct WhenDoneCountdown {
-    w: crate::queue::WhenDone,
-    /// When the countdown ends: none while downloads run or finish (it hasn't started).
-    deadline: Option<std::time::Instant>,
-}
-
-/// Where a "when done" is ([`WhenDoneCountdown::step`]).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum WhenDoneStep {
-    /// Waiting for this many downloads, still running or finishing.
-    Waiting(usize),
-    /// Counting down to Turn off: this long left.
-    Counting(std::time::Duration),
-    /// To be done now.
-    Act,
-}
-
-impl WhenDoneCountdown {
-    pub const SECONDS: u64 = 30;
-    /// The countdown before MDM exits (#2487): long enough to see it and press Cancel.
-    pub const EXIT_SECONDS: u64 = 10;
-
-    pub fn new(w: crate::queue::WhenDone) -> Self {
-        WhenDoneCountdown { w, deadline: None }
-    }
-
-    /// What it does once its wait (and countdown) is over.
-    pub fn when_done(&self) -> crate::queue::WhenDone {
-        self.w
-    }
-
-    /// Another "when done" while this one waits or counts down (a queue's and a download's):
-    /// one wait for both, each action once. A Turn off already chosen keeps its mode.
-    pub fn join(&mut self, w: crate::queue::WhenDone) {
-        self.w.hang_up |= w.hang_up;
-        self.w.exit |= w.exit;
-        if self.w.turn_off.is_none() {
-            self.w.turn_off = w.turn_off;
-            self.w.force = w.force;
-        }
-    }
-
-    /// Where it is now, with `busy` downloads still running or finishing
-    /// (`App::busy_downloads`). The countdown starts once none is; one starting meanwhile (a
-    /// queue's next file) holds it again, and it starts over after that one.
-    pub fn step(&mut self, busy: usize, now: std::time::Instant) -> WhenDoneStep {
-        if busy > 0 {
-            self.deadline = None;
-            return WhenDoneStep::Waiting(busy);
-        }
-        let seconds = match (self.w.turn_off, self.w.exit) {
-            (Some(_), _) => Self::SECONDS,
-            (None, true) => Self::EXIT_SECONDS,
-            (None, false) => return WhenDoneStep::Act,
-        };
-        if self.deadline.is_none() {
-            tracing::info!(
-                "when done: nothing is running any more; {seconds} s to Cancel before it acts"
-            );
-        }
-        let end = *self
-            .deadline
-            .get_or_insert(now + std::time::Duration::from_secs(seconds));
-        let left = end.saturating_duration_since(now);
-        if left.is_zero() {
-            WhenDoneStep::Act
-        } else {
-            WhenDoneStep::Counting(left)
-        }
-    }
-
-    /// The window's two lines at `step`: whole sentences, as the verb's form and place differ
-    /// between languages.
-    pub fn lines(&self, step: WhenDoneStep) -> [String; 2] {
-        use crate::queue::TurnOff;
-        let seconds = |left: std::time::Duration| {
-            crate::i18n::integer(left.as_secs() + u64::from(left.subsec_millis() > 0))
-        };
-        let shuts = |template: &str, n: &str| crate::i18n::fmt(template, &[("n", n)]);
-        match step {
-            WhenDoneStep::Waiting(n) => {
-                let first = crate::i18n::tn(
-                    n as u64,
-                    // i18n: the Turn off computer / Exit when done window: it waits until no download is still running or finishing (writing its file, being extracted…); {n} = how many are left
-                    "Waiting for {n} download to finish.",
-                    "Waiting for {n} downloads to finish.",
-                );
-                let all = crate::i18n::integer(Self::SECONDS);
-                let then = match (self.w.turn_off, self.w.exit) {
-                    (Some(TurnOff::ShutDown), _) => shuts(
-                        // i18n: the Turn off computer window, under "Waiting for 2 downloads to finish.": after they finish, a countdown of {n} seconds, then shut down
-                        crate::i18n::t("After that, the computer will shut down in {n} seconds."),
-                        &all,
-                    ),
-                    (Some(TurnOff::Sleep), _) => shuts(
-                        // i18n: the Turn off computer window, under "Waiting for 2 downloads to finish.": after they finish, a countdown of {n} seconds, then sleep
-                        crate::i18n::t("After that, the computer will go to sleep in {n} seconds."),
-                        &all,
-                    ),
-                    (Some(TurnOff::Hibernate), _) => shuts(
-                        // i18n: the Turn off computer window, under "Waiting for 2 downloads to finish.": after they finish, a countdown of {n} seconds, then hibernate
-                        crate::i18n::t("After that, the computer will hibernate in {n} seconds."),
-                        &all,
-                    ),
-                    (None, true) => {
-                        // i18n: the Exit when done window, under "Waiting for 2 downloads to finish.": after they finish, MDM closes
-                        crate::i18n::t("After that, Mister Download Manager will exit.").to_owned()
-                    }
-                    (None, false) => {
-                        // i18n: the Hang up modem when done window, under "Waiting for 2 downloads to finish.": after they finish, the dial-up connection is ended
-                        crate::i18n::t("After that, the dial-up connection will be ended.")
-                            .to_owned()
-                    }
-                };
-                [first, then]
-            }
-            WhenDoneStep::Counting(_) | WhenDoneStep::Act => {
-                let n = seconds(left_of(step));
-                let sentence = match self.w.turn_off {
-                    None => {
-                        // i18n: the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps MDM open
-                        crate::i18n::t("Mister Download Manager will exit in {n} seconds.")
-                    }
-                    Some(TurnOff::Sleep) => {
-                        crate::i18n::t("The computer will go to sleep in {n} seconds.")
-                    }
-                    Some(TurnOff::Hibernate) => {
-                        crate::i18n::t("The computer will hibernate in {n} seconds.")
-                    }
-                    _ => crate::i18n::t("The computer will shut down in {n} seconds."),
-                };
-                [
-                    // i18n: the Turn off computer window, once every download running has finished (or failed, or was stopped): the countdown follows
-                    crate::i18n::t("No download is running any more.").to_owned(),
-                    shuts(sentence, &n),
-                ]
-            }
-        }
-    }
-
-    /// `Done` once its wait and countdown are over, or "Turn off now" was pressed; `Closed` on
-    /// Cancel (while it waits too). `busy`: the downloads still running or finishing.
-    pub fn show(&mut self, ctx: &egui::Context, busy: usize) -> Outcome<()> {
-        let step = self.step(busy, std::time::Instant::now());
-        if step == WhenDoneStep::Act {
-            return Outcome::Done(());
-        }
-        // A phone's "Close the app" (only a queue's) closes it once its downloads are done, as
-        // before: a desktop window isn't drawn there.
-        if crate::app::phone::active(ctx)
-            && self.w.turn_off.is_none()
-            && matches!(step, WhenDoneStep::Counting(_))
-        {
-            return Outcome::Done(());
-        }
-        ctx.request_repaint_after(std::time::Duration::from_millis(250));
-        // A phone keeps its queue's "Close the app" (its only one) waiting without a window:
-        // a desktop window isn't drawn there.
-        if crate::app::phone::active(ctx) && matches!(step, WhenDoneStep::Waiting(_)) {
-            return Outcome::Open;
-        }
-        let waiting = matches!(step, WhenDoneStep::Waiting(_));
-        let [first, second] = self.lines(step);
-        // Tahoma −11 averages about 5.5 px a character: as wide as the longer line needs, a
-        // longer one still wraps (and the window grows).
-        let longest = first.chars().count().max(second.chars().count());
-        let width = (longest as f32 * 5.6 + 30.0).clamp(374.0, 520.0);
-        let extra = grow_extra(ctx, "turn-off");
-        // The buttons' English places (in 374), centred in a wider window.
-        let shift = (width - 374.0) / 2.0;
-        question(
-            ctx,
-            "turn-off",
-            "Mister Download Manager",
-            [width, 100.0 + extra],
-            false,
-            winui::LIGHT_BG(),
-            |ui, o| {
-                let p = ui.painter().clone();
-                let black = winui::LIGHT_TEXT();
-                let right = o.x + width - 11.0;
-                let a = winui::paragraph(&p, o.x + 11.0, o.y + 21.0, &first, black, right, 13.0);
-                let b = winui::paragraph(
-                    &p,
-                    o.x + 11.0,
-                    o.y + 21.0 + 13.0 * a as f32,
-                    &second,
-                    black,
-                    right,
-                    13.0,
-                );
-                grow_to(ui.ctx(), "turn-off", a + b, 2);
-                let y = 63.0 + grow_extra(ui.ctx(), "turn-off");
-                // While it waits, Cancel alone: nothing turns the computer off before the
-                // downloads are done. As wide as their labels in this language (#192): a longer
-                // one pushes Cancel right.
-                // Exit's countdown acts with "Exit now", Turn off's with "Turn off now".
-                let now_label = if self.w.turn_off.is_none() {
-                    // i18n: button, the Exit when done window's countdown (#2487): MDM exits at once
-                    crate::i18n::mark("Exit now")
-                } else {
-                    crate::i18n::mark("Turn off now")
-                };
-                let row = if waiting {
-                    winui::button_row_from_left(
-                        &p,
-                        &[("Cancel", (width - 73.0) / 2.0, 73.0)],
-                        10.0,
-                        width - 11.0,
-                        200.0,
-                    )
-                } else {
-                    winui::button_row_from_left(
-                        &p,
-                        &[
-                            (now_label, 94.0 + shift, 90.0),
-                            ("Cancel", 194.0 + shift, 73.0),
-                        ],
-                        10.0,
-                        width - 11.0,
-                        200.0,
-                    )
-                };
-                let now = !waiting
-                    && winui::button_light(
-                        ui,
-                        r(o, row[0].0, y, row[0].1, 21.0),
-                        now_label,
-                        ButtonKind::Normal,
-                        false,
-                    )
-                    .clicked();
-                let cancel_at = row[row.len() - 1];
-                let cancel = winui::button_light(
-                    ui,
-                    r(o, cancel_at.0, y, cancel_at.1, 21.0),
-                    "Cancel",
-                    ButtonKind::Default,
-                    false,
-                )
-                .clicked();
-                // Enter: Cancel, the default button.
-                let cancel = cancel || winui::escape_pressed(ui) || winui::enter_pressed(ui);
-                Self::answer(cancel, now)
-            },
-        )
-    }
-
-    /// The window's answer to its buttons: Cancel closes it (nothing is done), "Turn off now"
-    /// acts at once; the time running out comes from [`Self::step`].
-    pub fn answer(cancel: bool, now: bool) -> Outcome<()> {
-        if cancel {
-            Outcome::Closed
-        } else if now {
-            Outcome::Done(())
-        } else {
-            Outcome::Open
-        }
-    }
-}
-
-/// [`WhenDoneStep::Counting`]'s time left (none once it acts).
-fn left_of(step: WhenDoneStep) -> std::time::Duration {
-    match step {
-        WhenDoneStep::Counting(left) => left,
-        _ => std::time::Duration::ZERO,
-    }
-}
-
-/// Tests only: MDM_TEST_TURN_OFF=<file>. Nothing is turned off, put to sleep, hibernated or
-/// hung up: what would have been done goes to the log and is added to that file, a line each.
-/// An off-screen copy (MDM_OFFSCREEN) and this crate's tests never do it either (they only log).
-/// Never set for users.
-const TEST_TURN_OFF: &str = "MDM_TEST_TURN_OFF";
-
-/// Whether a "when done" power action (`what`) stays undone, logged only: a test's copy of MDM
-/// ([`TEST_TURN_OFF`], [`crate::hands_off`]).
-pub fn power_held_for_test(what: &str) -> bool {
-    let file = std::env::var_os(TEST_TURN_OFF).filter(|v| !v.is_empty());
-    if file.is_none() && !crate::hands_off() {
-        return false;
-    }
-    tracing::warn!("when done (a test's copy: nothing done): {what}");
-    if let Some(file) = file {
-        use std::io::Write;
-        let at = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map_or(0, |d| d.as_secs());
-        if let Ok(mut f) = std::fs::OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open(file)
-        {
-            let _ = writeln!(f, "{at} {what}");
-        }
-    }
-    true
-}
-
-/// Shut down, sleep or hibernate now (`force`: don't let other programs hold it up).
-pub fn turn_off(mode: crate::queue::TurnOff, force: bool) {
-    #[cfg(not(target_os = "android"))]
-    use crate::queue::TurnOff;
-    if power_held_for_test(&format!("turn off: {mode:?}, force {force}")) {
-        return;
-    }
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        let mut cmd = std::process::Command::new("shutdown");
-        match mode {
-            TurnOff::ShutDown => cmd.args(["/s", "/t", "0"]),
-            TurnOff::Hibernate => cmd.arg("/h"),
-            TurnOff::Sleep => {
-                if !crate::win32::sleep(force) {
-                    // i18n: why the computer could not be put to sleep (fills {error})
-                    tell_turn_off_failed(crate::i18n::t("Windows refused").to_owned());
-                }
-                return;
-            }
-        };
-        // "Force processes to terminate": don't wait for programs that hold it up.
-        if force {
-            cmd.arg("/f");
-        }
-        // No console window flashing up (CREATE_NO_WINDOW).
-        cmd.creation_flags(0x0800_0000);
-        run_or_tell(cmd);
-    }
-    // Linux: systemd, as the desktop's own menu does; forcing ignores the programs that ask
-    // to delay it (inhibitors).
-    #[cfg(target_os = "linux")]
-    {
-        let verb = match mode {
-            TurnOff::ShutDown => "poweroff",
-            TurnOff::Hibernate => "hibernate",
-            TurnOff::Sleep => "suspend",
-        };
-        let mut cmd = std::process::Command::new("systemctl");
-        cmd.arg(verb);
-        if force {
-            cmd.arg("--ignore-inhibitors");
-        }
-        run_or_tell(cmd);
-    }
-    // macOS: through System Events, as the Apple menu does (macOS has no separate
-    // hibernate: its sleep writes memory to disk as set up); apps can still object.
-    #[cfg(target_os = "macos")]
-    {
-        let script = match mode {
-            TurnOff::ShutDown => "tell application \"System Events\" to shut down",
-            TurnOff::Hibernate | TurnOff::Sleep => "tell application \"System Events\" to sleep",
-        };
-        let mut cmd = std::process::Command::new("osascript");
-        cmd.args(["-e", script]);
-        run_or_tell(cmd);
-        let _ = force;
-    }
-    // Android: no app may shut the phone down or put it to sleep.
-    #[cfg(target_os = "android")]
-    {
-        let _ = (mode, force);
-        tell_turn_off_failed(
-            // i18n: why the phone could not be turned off after the queue (fills {error}, Android)
-            crate::i18n::t("Android doesn't let apps turn the phone off").to_owned(),
-        );
-    }
-}
-
 // ---- Confirm deletion of downloads (client 374 × 120, light) ----------------------------------
 
 /// "Confirm deletion of downloads": Delete / Remove / Delete All Completed. Asks whether the
@@ -7344,32 +6861,6 @@ pub fn dialog_viewport(id: &str) -> ViewportId {
 
 /// Run a shut down / sleep command and say when it fails (hibernation off, a program
 /// holding it up): it did nothing, silently.
-#[cfg(not(target_os = "android"))]
-fn run_or_tell(mut cmd: std::process::Command) {
-    std::thread::spawn(move || match cmd.output() {
-        Ok(out) if out.status.success() => {}
-        Ok(out) => {
-            let why = String::from_utf8_lossy(&out.stderr).trim().to_owned();
-            tell_turn_off_failed(if why.is_empty() {
-                out.status.to_string()
-            } else {
-                why
-            });
-        }
-        Err(e) => tell_turn_off_failed(e.to_string()),
-    });
-}
-
-fn tell_turn_off_failed(why: String) {
-    tell(
-        // i18n: title of the message when shutting down / sleep / hibernate failed
-        crate::i18n::mark("Turn off computer"),
-        crate::i18n::fmt(
-            crate::i18n::t("The computer could not be turned off: {error}"),
-            &[("error", &why)],
-        ),
-    );
-}
 
 /// What became of a file dragged out of Download complete (#869) or the list (#1210), when the
 /// drop target moved it (a copy or a link leaves it where it was: nothing to say).
@@ -8011,17 +7502,23 @@ pub fn clear_preview_leftover(file: &Path) -> bool {
 /// "Duplicate download link": the address is already in the list (Options → Downloads → "If a
 /// duplicate download link is added: Show a dialog and ask what to do"). `Done` with the
 /// choice, numbered as Options lists them (1 numbered name, 2 overwrite, 3 open or resume).
+/// Filename conflicts found as a download starts use the same dialog ([`Self::for_file`]); Skip
+/// (4) closes it without adding anything.
 ///
-/// The same question about a file (#1447, [`Self::file`]): the name typed in Download File
-/// Info's Save As is a file already there. Numbered name or overwrite (the file is replaced as
-/// the download completes, never before); Cancel goes back to the dialog.
+/// The same question about a name typed in Download File Info's Save As (#1447, [`Self::file`]):
+/// numbered name or overwrite (the file is replaced as the download completes, never before);
+/// Cancel goes back to the dialog.
 pub struct Duplicate {
     name: String,
     choice: usize,
-    /// About a file on the disk (its path in `name`), not an address in the list.
     file: bool,
-    /// The Download File Info that asks about its file, when several are open (#1741).
     nth: Nth,
+    /// The name typed in Save As: two answers, no Skip.
+    typed: bool,
+    overwrite: bool,
+    resume: bool,
+    note: String,
+    waiting: bool,
 }
 
 impl Duplicate {
@@ -8031,49 +7528,86 @@ impl Duplicate {
             choice: DUPLICATE_NUMBERED,
             file: false,
             nth: Nth::FIRST,
+            typed: false,
+            overwrite: true,
+            resume: true,
+            note: String::new(),
+            waiting: false,
         }
     }
 
     /// The question about the file at `path`, which the name typed in Save As names.
     pub fn file(path: &Path) -> Self {
         Duplicate {
-            name: display_path(path),
-            choice: DUPLICATE_NUMBERED,
             file: true,
-            nth: Nth::FIRST,
+            typed: true,
+            ..Self::new(display_path(path))
+        }
+    }
+
+    pub(crate) fn for_file(name: String) -> Self {
+        Self {
+            choice: 4,
+            file: true,
+            ..Self::new(name)
+        }
+    }
+
+    pub(crate) fn file_state(&mut self, overwrite: bool, resume: bool, note: &str, waiting: bool) {
+        self.overwrite = overwrite;
+        self.resume = resume;
+        self.note = note.to_owned();
+        self.waiting = waiting;
+        if (self.choice == 2 && !overwrite) || (self.choice == 3 && !resume) {
+            self.choice = 4;
         }
     }
 
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<usize> {
-        if crate::app::phone::active(ctx) {
-            return self.phone(ctx);
-        }
-        // A file has two answers (an address's third, open or resume the one in the list, has
-        // no download to open): the window is a row shorter.
-        let (id, title, said, answers) = if self.file {
+        let (id, title, said) = if self.typed {
             (
                 "duplicate-file",
                 // i18n: window title: the question asked when the name typed in Download File Info's Save As is a file already there
                 crate::i18n::mark("File already exists"),
                 // i18n: the question about a name typed in Save As, above the file's path; the choices are the duplicate question's (numbered name, overwrite)
                 crate::i18n::mark("A file with this name is already there:"),
-                2,
             )
-        } else {
+        } else if self.file {
             (
                 "duplicate",
                 // i18n: window title: the question asked when an address added is already in the list of downloads
                 crate::i18n::mark("Duplicate download link"),
+                crate::i18n::mark("This filename is already on disk or in the download list:"),
+            )
+        } else {
+            (
+                "duplicate",
+                crate::i18n::mark("Duplicate download link"),
                 crate::i18n::mark("This address is already in the list of downloads:"),
-                3,
             )
         };
-        let short = 20.0 * (3 - answers) as f32;
+        let labels = [
+            crate::options::DUPLICATE[1],
+            crate::options::DUPLICATE[2],
+            if self.file {
+                crate::i18n::mark("Resume existing unfinished download")
+            } else {
+                crate::i18n::mark("Open or resume the existing download")
+            },
+            crate::i18n::mark("Skip this download"),
+        ];
+        let answers = if self.typed { 2 } else { labels.len() };
+        // Each answer is a row; the typed question has no note line either.
+        let (height, buttons) = if self.typed {
+            (136.0, 104.0)
+        } else {
+            (204.0, 172.0)
+        };
         question_nth(
             ctx,
             id,
             title,
-            [460.0, 156.0 - short],
+            [460.0, height],
             false,
             winui::LIGHT_BG(),
             self.nth,
@@ -8081,7 +7615,7 @@ impl Duplicate {
                 let p = ui.painter().clone();
                 let ink = winui::LIGHT_TEXT();
                 winui::text(&p, o.x + 11.0, o.y + 21.0, crate::i18n::t(said), ink);
-                let name = if self.file {
+                let name = if self.typed {
                     crate::i18n::ltr(&self.name)
                 } else {
                     crate::i18n::isolate(&self.name)
@@ -8092,15 +7626,17 @@ impl Duplicate {
                     winui::full_on_hover(ui, rect, "duplicate-name", &self.name);
                 }
                 let mut group = Vec::new();
-                for (k, label) in crate::options::DUPLICATE
-                    .iter()
-                    .enumerate()
-                    .skip(1)
-                    .take(answers)
-                {
-                    let y = 52.0 + 20.0 * (k - 1) as f32;
+                for (j, label) in labels.iter().take(answers).enumerate() {
+                    let k = j + 1;
+                    let enabled = !self.waiting
+                        && match k {
+                            2 => self.overwrite,
+                            3 => self.resume,
+                            _ => true,
+                        };
+                    let y = 52.0 + 20.0 * j as f32;
                     let resp =
-                        winui::radio_light(ui, o + vec2(14.0, y), self.choice == k, label, true);
+                        winui::radio_light(ui, o + vec2(14.0, y), self.choice == k, label, enabled);
                     if resp.clicked() {
                         self.choice = k;
                     }
@@ -8109,26 +7645,45 @@ impl Duplicate {
                 if let Some(j) = winui::radio_keys(ui, &group) {
                     self.choice = j + 1;
                 }
+                if !self.typed {
+                    let (rect, cut) =
+                        winui::text_fit(&p, o.x + 11.0, o.y + 151.0, &self.note, ink, o.x + 449.0);
+                    if cut {
+                        winui::full_on_hover(ui, rect, "duplicate-note", &self.note);
+                    }
+                }
                 let ok = winui::button_light(
                     ui,
-                    r(o, 295.0, 124.0 - short, 73.0, 21.0),
+                    r(o, 295.0, buttons, 73.0, 21.0),
                     "OK",
-                    ButtonKind::Default,
+                    if self.waiting {
+                        ButtonKind::Disabled
+                    } else {
+                        ButtonKind::Default
+                    },
                     false,
                 )
                 .clicked();
                 let cancel = winui::button_light(
                     ui,
-                    r(o, 376.0, 124.0 - short, 73.0, 21.0),
+                    r(o, 376.0, buttons, 73.0, 21.0),
                     "Cancel",
-                    ButtonKind::Normal,
+                    if self.waiting {
+                        ButtonKind::Disabled
+                    } else {
+                        ButtonKind::Normal
+                    },
                     false,
                 )
                 .clicked();
-                if cancel || winui::escape_pressed(ui) {
+                if !self.waiting && (cancel || winui::escape_pressed(ui)) {
                     Outcome::Closed
-                } else if ok || winui::enter_pressed(ui) {
-                    Outcome::Done(self.choice)
+                } else if !self.waiting && (ok || winui::enter_pressed(ui)) {
+                    if self.choice == 4 {
+                        Outcome::Closed
+                    } else {
+                        Outcome::Done(self.choice)
+                    }
                 } else {
                     Outcome::Open
                 }
@@ -8136,7 +7691,6 @@ impl Duplicate {
         )
     }
 }
-
 /// The queue selection panel (Options → Downloads → "Show queue selection panel on pressing
 /// Download Later" / "on closing batch download dialogs"): which queue the downloads join, and
 /// whether it starts now. `Done((queue, start))`; Cancel leaves them in the list, in no queue.
@@ -8160,7 +7714,13 @@ impl QueueChoices {
     pub fn new(queues: Vec<(String, bool)>) -> Self {
         let icons = queues
             .iter()
-            .map(|(_, sync)| winui::ItemIcon::Shell(crate::scheduler::queue_icon(*sync)))
+            .map(|(_, sync)| {
+                winui::ItemIcon::Shell(crate::chrome::IconKey::Silk(if *sync {
+                    "folder_link"
+                } else {
+                    "folder"
+                }))
+            })
             .collect();
         QueueChoices {
             names: queues.into_iter().map(|(name, _)| name).collect(),
@@ -9648,28 +9208,6 @@ impl CreateFolder {
     }
 }
 
-impl LimitNotice {
-    /// The phone's download-limit notice: its two lines and OK.
-    fn phone(&mut self, ctx: &egui::Context) -> Outcome<()> {
-        use crate::phonekit::{self as kit, AskOut};
-        let (ink, muted, _) = phone_inks();
-        match kit::ask_sheet(
-            ctx,
-            egui::Id::unique("limit-notice-phone"),
-            crate::i18n::t("Download limits"),
-            &[
-                (self.lines[0].as_str(), ink),
-                (self.lines[1].as_str(), muted),
-            ],
-            &[],
-            &[(crate::i18n::t("OK"), kit::Style::Primary, true)],
-        ) {
-            AskOut::Button(_) | AskOut::Closed => Outcome::Closed,
-            _ => Outcome::Open,
-        }
-    }
-}
-
 impl Complete {
     /// The phone's "Download complete": the file's name, size and folder (a warning or a note
     /// when it has one), then Open, Share and Open folder as rows, and Close.
@@ -11114,259 +10652,32 @@ mod tests {
     }
 
     #[test]
-    fn phone_address_waits_until_typing_stops_before_probing() {
+    fn file_info_preserves_occupied_filename_until_a_choice_is_made() {
         let d = tempfile::tempdir().unwrap();
-        let (mut fi, _rt) = file_info(d.path(), "old.zip");
+        let (mut fi, _rt) = file_info(d.path(), "taken.bin");
+        let taken = fi.dest();
+        std::fs::create_dir_all(taken.parent().unwrap()).unwrap();
+        std::fs::write(&taken, b"finished").unwrap();
+        // A fresh lookup now observes the occupied original name.
+        fi.save_as = fi
+            .place
+            .name_in_mode(taken.parent().unwrap(), "taken.bin", false);
+        assert_eq!(answered(&mut fi.place, &mut fi.save_as), Some(true));
         let ctx = egui::Context::default();
-        fi.url_text = "http://127.0.0.1:9/new".into();
-        fi.phone_url_changed(1.0);
-        assert!(fi.phone_url_edited_at.is_some());
-        assert!(
-            fi.info.is_some(),
-            "the previous answer is kept while actions are blocked"
-        );
-        assert!(fi.probe.task.is_none());
-        fi.phone_url_settled(&ctx, 1.8);
-        assert!(fi.probe.task.is_none());
-        fi.url_text.push_str(".zip");
-        fi.phone_url_changed(1.8);
-        fi.phone_url_settled(&ctx, 2.1);
-        assert!(fi.probe.task.is_none());
-        fi.phone_url_settled(&ctx, 2.9);
-        assert_eq!(fi.url.path(), "/new.zip");
-        assert!(fi.probe.task.is_some());
-        assert!(fi.phone_url_edited_at.is_none());
-    }
-
-    #[test]
-    fn phone_address_can_return_to_the_original_without_reposting_a_form() {
-        let d = tempfile::tempdir().unwrap();
-        let (mut fi, _rt) = file_info(d.path(), "old.zip");
-        let ctx = egui::Context::default();
-        fi.request.opts.post = Some(b"form".to_vec().into());
-        fi.phone_url_changed(1.0);
-        fi.phone_url_settled(&ctx, 2.0);
-        assert!(!fi.url_bad);
-        assert!(fi.probe.task.is_none());
-        assert!(fi.info.is_some());
-        assert_eq!(fi.url.path(), "/old.zip");
-        fi.info = None;
-        fi.phone_url_changed(3.0);
-        fi.phone_url_settled(&ctx, 4.0);
-        assert!(
-            fi.probe.task.is_none(),
-            "an interrupted form is not posted a second time"
-        );
-    }
-
-    #[test]
-    fn phone_address_does_not_mark_partial_input_invalid_until_it_settles() {
-        let d = tempfile::tempdir().unwrap();
-        let (mut fi, _rt) = file_info(d.path(), "old.zip");
-        let ctx = egui::Context::default();
-        fi.url_text = "http://".into();
-        fi.phone_url_changed(1.0);
-        fi.phone_url_settled(&ctx, 1.5);
-        assert!(!fi.url_bad);
-        assert!(fi.phone_url_edited_at.is_some());
-        fi.phone_url_settled(&ctx, 2.0);
-        assert!(fi.url_bad);
-        assert!(fi.probe.task.is_none());
-    }
-
-    async fn read_request_headers(stream: &mut tokio::net::TcpStream) -> Vec<u8> {
-        use tokio::io::AsyncReadExt;
-        let mut bytes = Vec::new();
-        let mut buf = [0; 1024];
-        while !bytes.windows(4).any(|w| w == b"\r\n\r\n") {
-            let n = stream.read(&mut buf).await.unwrap();
-            assert!(n > 0, "connection closed before the request headers");
-            bytes.extend_from_slice(&buf[..n]);
+        let end = std::time::Instant::now() + std::time::Duration::from_secs(5);
+        loop {
+            if let Some(Ok(disk)) =
+                crate::filecollision::checked(&fi.collision_check, &fi.dest(), &ctx)
+            {
+                assert!(disk.taken);
+                break;
+            }
+            assert!(std::time::Instant::now() < end);
+            std::thread::sleep(std::time::Duration::from_millis(2));
         }
-        bytes
-    }
-
-    #[test]
-    fn phone_address_looks_up_only_the_settled_edit() {
-        use std::time::Duration;
-        use tokio::io::AsyncWriteExt;
-
-        // The file's answer: one byte.
-        const ANSWER: &[u8] = b"HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\n\
-            Content-Length: 1\r\nConnection: close\r\n\r\nx";
-        let d = tempfile::tempdir().unwrap();
-        let (mut fi, rt) = file_info(d.path(), "old.zip");
-        let ctx = egui::Context::default();
-        rt.block_on(async {
-            let server = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-            let base = format!("http://{}", server.local_addr().unwrap());
-            fi.url_text = format!("{base}/draft");
-            fi.phone_url_changed(1.0);
-            fi.phone_url_settled(&ctx, 1.5);
-            fi.url_text = format!("{base}/final.zip");
-            fi.phone_url_changed(1.5);
-            fi.phone_url_settled(&ctx, 2.0);
-            let early = tokio::time::timeout(Duration::from_millis(100), server.accept()).await;
-            assert!(early.is_err(), "nothing is asked while typing");
-            fi.phone_url_settled(&ctx, 2.6);
-            let (mut client, _) = tokio::time::timeout(Duration::from_secs(5), server.accept())
-                .await
-                .unwrap()
-                .unwrap();
-            let request = read_request_headers(&mut client).await;
-            assert!(String::from_utf8_lossy(&request).starts_with("GET /final.zip "));
-            client.write_all(ANSWER).await.unwrap();
-        });
-    }
-
-    #[test]
-    fn editing_the_phone_address_cancels_an_in_flight_probe() {
-        use tokio::io::AsyncReadExt;
-
-        let d = tempfile::tempdir().unwrap();
-        let (mut fi, rt) = file_info(d.path(), "old.zip");
-        let ctx = egui::Context::default();
-        rt.block_on(async {
-            let server = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-            fi.url_text = format!("http://{}/first.zip", server.local_addr().unwrap());
-            fi.phone_url_changed(1.0);
-            fi.phone_url_settled(&ctx, 2.1);
-            let (mut client, _) =
-                tokio::time::timeout(std::time::Duration::from_secs(5), server.accept())
-                    .await
-                    .unwrap()
-                    .unwrap();
-            let mut buf = [0; 4096];
-            read_request_headers(&mut client).await;
-            fi.url_text.push('x');
-            fi.phone_url_changed(2.2);
-            let read =
-                tokio::time::timeout(std::time::Duration::from_secs(5), client.read(&mut buf))
-                    .await
-                    .unwrap()
-                    .unwrap();
-            assert_eq!(read, 0, "the old connection closed");
-            assert!(fi.probe.task.is_none());
-        });
-    }
-
-    /// #1973: with one folder for every download, Download File Info starts Save As in
-    /// General's folder whatever the category, keeps it there when the category is changed,
-    /// names General in "Remember this path" and remembers the folder as General's. A folder
-    /// typed for this one download stays as typed.
-    #[test]
-    fn one_folder_starts_save_as_in_generals_folder() {
-        let d = tempfile::tempdir().unwrap();
-        let (fi, _rt) = file_info(d.path(), "clip.mp4");
-        assert_eq!(fi.category, Category::Video);
-        assert_eq!(fi.dest().parent(), Some(d.path().join("Video").as_path()));
-
-        let (fi, _rt) = file_info(d.path(), "clip.mp4");
-        let mut fi = fi.with_one_folder(true);
-        assert_eq!(
-            fi.category,
-            Category::Video,
-            "its category still sorts the list"
-        );
-        assert_eq!(fi.dest(), d.path().join("clip.mp4"));
-        fi.set_category(Category::Music);
-        assert_eq!(fi.dest(), d.path().join("clip.mp4"));
-        fi.remember = true;
-        let kept = |fi: &FileInfo| fi.remembered().map(|(c, dir)| (c, resolve_path(&dir)));
-        assert_eq!(kept(&fi), Some((Category::General, d.path().to_owned())));
-        // Changed for this download only: Save As as typed.
-        let own = d.path().join("Talks").join("clip.mp4");
-        fi.save_as = own.display().to_string();
-        assert_eq!(fi.dest(), own);
-        assert_eq!(kept(&fi), Some((Category::General, d.path().join("Talks"))));
-    }
-
-    /// #2633: the command line's `/p` folder is Save As's folder in Download File Info, as it
-    /// is where `/n` saves: from the start, after the look-up names the file, and with one
-    /// folder for every download. A category picked in the window takes its own folder.
-    #[test]
-    fn the_command_lines_folder_is_save_as_folder() {
-        let d = tempfile::tempdir().unwrap();
-        let given = d.path().join("Given");
-        let rt = tokio::runtime::Builder::new_current_thread()
-            .enable_all()
-            .build()
-            .unwrap();
-        let open = |name: Option<&str>| {
-            FileInfo::new(
-                NewUrl {
-                    url: Url::parse("http://127.0.0.1:9/get?id=7").unwrap(),
-                    login: None,
-                },
-                mdm_ipc::Command {
-                    name: name.map(str::to_owned),
-                    dir: Some(given.display().to_string()),
-                    ..Default::default()
-                },
-                crate::app::RequestParts {
-                    headers: Default::default(),
-                    opts: Default::default(),
-                },
-                Default::default(),
-                d.path().to_owned(),
-                Vec::new(),
-                rt.handle(),
-                &egui::Context::default(),
-            )
-        };
-        // A name given with it (`/f`, the browser's): in the folder given.
-        let fi = open(Some("200MB.zip")).with_one_folder(true);
-        assert_eq!(fi.dest(), given.join("200MB.zip"));
-        assert!(fi.folder_given(), "Remember this path starts unticked");
-
-        // The look-up names the file: still in the folder given, not Compressed's.
-        let mut fi = open(None);
-        assert_eq!(fi.dest().parent(), Some(given.as_path()));
-        *fi.probe.slot.lock().unwrap() = Some(Ok((
-            ProbeInfo {
-                final_url: fi.url.clone(),
-                size: Some(200),
-                file_name: "200MB.zip".into(),
-                server: None,
-                web_page: false,
-            },
-            None,
-        )));
-        fi.take_probe();
-        assert_eq!(fi.category, Category::Compressed);
-        assert_eq!(fi.dest(), given.join("200MB.zip"));
-
-        // A category picked in the window: its folder.
-        fi.set_category(Category::Music);
-        assert_eq!(fi.dest(), d.path().join("Music").join("200MB.zip"));
-        assert!(!fi.folder_given());
-
-        // Without `/p`, the category's folder as before.
-        let (fi, _rt) = file_info(d.path(), "200MB.zip");
-        assert_eq!(fi.dest(), d.path().join("Compressed").join("200MB.zip"));
-    }
-
-    /// #2474: the phone's Rename changes the name only. The folder stays the category's, so
-    /// "Remember this path" keeps the category's folder as it was, and the name counts as typed
-    /// (a file there under it is asked about at Start).
-    #[test]
-    fn the_phones_rename_keeps_the_folder_and_the_categorys() {
-        let d = tempfile::tempdir().unwrap();
-        let (mut fi, _rt) = file_info(d.path(), "report.pdf");
-        let folder = fi.dest().parent().unwrap().to_owned();
-        let category = fi.category;
-        fi.remember = true;
-        let before = fi.remembered();
-        fi.rename_to("My report.pdf");
-        assert_eq!(fi.dest(), folder.join("My report.pdf"));
-        assert_eq!(fi.category, category);
-        assert_eq!(
-            fi.remembered(),
-            before,
-            "the category's folder is unchanged"
-        );
-        assert!(fi.typed && fi.edited);
-        assert_eq!(fi.replaces(), None);
+        assert_eq!(fi.dest(), taken);
+        assert!(!fi.collision_free(&ctx), "cannot start behind the question");
+        assert_eq!(std::fs::read(taken).unwrap(), b"finished");
     }
 
     /// #1088: a file the Save dialog asked "Replace?" about, answered Yes, is the one the

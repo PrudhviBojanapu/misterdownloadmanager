@@ -6,6 +6,7 @@
 
 pub mod api;
 pub mod aria2;
+pub mod automation;
 pub mod browsers;
 pub mod capture;
 pub mod extension;
@@ -24,6 +25,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, Default, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(default)]
 pub struct Command {
+    /// Typed non-interactive automation. Never opens a modal dialog.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operation: Option<automation::Operation>,
     /// The URL to download (`/d`).
     pub url: Option<String>,
     /// Save folder (`/p`) and file name (`/f`).
@@ -309,7 +313,7 @@ impl LinksPart {
 
 /// One cookie as the browser keeps it (`cookies.getAll`'s fields, under the extension's names
 /// too: `hostOnly`, `expirationDate`).
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, schemars::JsonSchema)]
+#[derive(Clone, Default, PartialEq, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(default)]
 pub struct BrowserCookie {
     pub name: String,
@@ -347,6 +351,20 @@ impl GoogleAccount {
                 .page_id
                 .as_deref()
                 .is_some_and(|p| !p.trim().is_empty())
+    }
+}
+
+impl std::fmt::Debug for BrowserCookie {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("BrowserCookie")
+            .field("name", &self.name)
+            .field("value", &"[REDACTED]")
+            .field("domain", &self.domain)
+            .field("host_only", &self.host_only)
+            .field("path", &self.path)
+            .field("secure", &self.secure)
+            .field("expires", &self.expires)
+            .finish()
     }
 }
 
@@ -409,7 +427,8 @@ pub struct VideoPick {
 impl Command {
     /// Asks for an answer (a JSON line) rather than "ok".
     pub fn wants_reply(&self) -> bool {
-        self.query.is_some()
+        self.operation.is_some()
+            || self.query.is_some()
             || self.api.is_some()
             || self.action.is_some()
             || self.pair

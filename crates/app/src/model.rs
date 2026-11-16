@@ -861,12 +861,13 @@ pub struct Item {
     /// once complete.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub replace_file: Option<PathBuf>,
-    /// The file it was to replace as it completed (`replace_file`: a Redownload, #1698, or
-    /// #1088's Replace?) that couldn't be replaced (another program had it open): it is kept,
-    /// and the new copy saved beside it, numbered (the row follows the new copy). Set as the
-    /// download completes, taken by the window, which says so. Memory only.
+    /// Old destination kept when replacing it at completion failed; the row follows the new file.
     #[serde(skip)]
     pub not_replaced: Option<PathBuf>,
+    /// Added by automation with `no_complete_dialog`: this download never opens Download
+    /// complete, whatever Options says for other downloads.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub quiet_complete: bool,
     /// The Link grabber package it came in (#37): its archives are extracted together once
     /// every volume is there.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -2014,6 +2015,7 @@ impl Item {
             number_at_start: false,
             replace_file: None,
             not_replaced: None,
+            quiet_complete: false,
             package: None,
             group: None,
             server: None,
@@ -4292,8 +4294,6 @@ mod helper_connection_tests {
             (Some(Saving), 10 * M - 1000),
             (None, 10 * M - 1000),
         ];
-        let start = std::time::Instant::now();
-        let mut quota = crate::quota::Quota::default();
         let mut shown = 0;
         for (n, (live, now)) in looks.into_iter().enumerate() {
             let before = shown;
@@ -4301,13 +4301,8 @@ mod helper_connection_tests {
             if live.is_some() {
                 assert!(shown >= before, "look {n}: {shown} < {before}");
             }
-            quota.record(start, std::iter::once((7, shown)));
         }
         assert_eq!(shown, 10 * M - 1000);
-        assert_eq!(
-            quota.used(start, std::time::Duration::from_secs(3600)),
-            10 * M
-        );
         // Not a live stream, or one not recording (yet, again): its job's own figure.
         assert_eq!(shown_downloaded(None, 0, 10 * M), 0);
     }

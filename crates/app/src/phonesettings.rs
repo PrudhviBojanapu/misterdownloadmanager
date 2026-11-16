@@ -1015,13 +1015,6 @@ impl App {
                 if !matches!(more, MoreTap::None) {
                     tap = Tap::More(more);
                 }
-                kit::divider(ui, kit::dp::MARGIN);
-                let r = Row::new(crate::i18n::t("Scheduler"))
-                    .icon(Ico::Clock)
-                    .trailing(Trailing::Chevron);
-                if kit::row(ui, id("scheduler"), &r).clicked() {
-                    tap = Tap::Cmd(Cmd::Scheduler);
-                }
             }
             Section::Torrents => {
                 switch(
@@ -1458,9 +1451,8 @@ impl App {
         let back = kit::app_bar(ui, bar, egui::Id::unique("phone-language-bar"), &spec).nav;
         // Closing, it goes back over the page under it, its names still drawn: the phone's
         // stack lets every script's font go once it has gone (phone.rs).
-        if let Some(code) = chosen {
+        if chosen.is_some() {
             kit::haptic();
-            self.run(Cmd::Language(code), None, &ctx);
             return true;
         }
         back

@@ -55,6 +55,7 @@ env:
 
 jobs:
   version:
+    if: github.repository == 'anefzaoui/misterdownloadmanager'
     # Cargo.toml's version and Cargo.lock agree; on a tag, the tag is v + that version and not a
     # pre-release. Every other job waits for it.
     runs-on: ubuntu-latest

@@ -1650,18 +1650,6 @@ impl App {
             // i18n: the phone's Home page: the phone has a network, of a kind it doesn't name
             crate::i18n::t("Connected").to_owned()
         };
-        // The soonest a queue really starts (`wake::next_start`: its weekdays or its "Once at"
-        // date, after now), with the day when it isn't today.
-        let now = crate::clock::now().naive_local();
-        let next = self
-            .queues
-            .iter()
-            .filter(|q| !q.running)
-            .filter_map(|q| crate::wake::next_start(&q.schedule, now))
-            .min()
-            .map(|at| next_run_on(at, now.date(), crate::regional::current()))
-            // i18n: the phone's Home page: no queue has a start time set
-            .unwrap_or_else(|| crate::i18n::t("None").to_owned());
         let upload: f64 = self
             .items
             .iter()
@@ -1808,32 +1796,26 @@ impl App {
                     }
                     ui.add_space(gap);
                 }
-                // ---- the facts: the storage left, the network, the next scheduled queue and
-                // the torrents' upload, four short columns (no taps: they are answers). When a
-                // label or a value doesn't fit its column in full (a large font, a long
-                // language), two columns of two rows: nothing is ever cut.
-                let facts: [(&str, &str); 4] = [
+                let facts: [(&str, &str); 3] = [
                     // i18n: the phone's Home page: the storage the downloads folder has left
                     (crate::i18n::t("Free space"), &free),
                     // i18n: the phone's Home page: the network the phone is on
                     (crate::i18n::t("Connection"), &connection),
-                    // i18n: the phone's Home page: when the next scheduled queue starts
-                    (crate::i18n::t("Next run"), &next),
                     // i18n: the phone's Home page: the speed the torrents upload at
                     (crate::i18n::t("Upload"), &upload),
                 ];
-                let cw4 = ((full - 2.0 * edge - 3.0 * gap) / 4.0).max(1.0);
+                let cw3 = ((full - 2.0 * edge - 2.0 * gap) / 3.0).max(1.0);
                 let natural = |text: &str, font: egui::FontId| {
                     kit::layout(ui, text, font, t.on_surface, 100_000.0, 1)
                         .size()
                         .x
                 };
-                let fits4 = facts.iter().all(|(label, value)| {
-                    natural(label, Type::LabelSmall.font()) <= cw4
-                        && natural(value, Type::TitleSmall.font()) <= cw4
+                let fits3 = facts.iter().all(|(label, value)| {
+                    natural(label, Type::LabelSmall.font()) <= cw3
+                        && natural(value, Type::TitleSmall.font()) <= cw3
                 });
-                let (cols, cw) = if fits4 {
-                    (4, cw4)
+                let (cols, cw) = if fits3 {
+                    (3, cw3)
                 } else {
                     (2, ((full - 2.0 * edge - gap) / 2.0).max(1.0))
                 };
@@ -3133,7 +3115,7 @@ fn when_on(
             &[("time", &time)],
         );
     }
-    let month = crate::i18n::t(crate::scheduler::MONTHS[day.month0() as usize]);
+    let month = day.format("%B").to_string();
     let date = match f.order {
         crate::regional::DateOrder::Dmy => format!("{} {month}", day.day()),
         _ => format!("{month} {}", day.day()),
@@ -4048,18 +4030,6 @@ impl App {
         self.items.iter().any(|i| i.live.is_some()) || self.queues.iter().any(|q| q.running)
     }
 
-    /// The Scheduler's clock as of `since` (local time), when it hasn't ticked yet: an app
-    /// started for a queue's alarm (android.rs `run_headless`, #2515) sees the start come even
-    /// when it came while the app was starting. An app that has ticked keeps its own clock.
-    #[cfg_attr(not(target_os = "android"), allow(dead_code))]
-    pub(crate) fn scheduler_since(&mut self, since: chrono::NaiveDateTime) {
-        use chrono::Timelike;
-        if self.clock.is_none() {
-            self.clock = Some(since.time().num_seconds_from_midnight());
-            self.clock_day = Some(since.date());
-        }
-    }
-
     /// The queue named `name` started by the user (the alarm's notice tapped, #2515), as its
     /// Start does; false when there is no such queue.
     #[cfg_attr(not(target_os = "android"), allow(dead_code))]
@@ -4163,29 +4133,6 @@ mod when_tests {
             next_run_on(at("2027-01-02 08:00"), today, f),
             "2 January 2027 08:00"
         );
-    }
-
-    /// The soonest start is the one that comes first from now, not the earliest time of day:
-    /// at 20:00, a daily 21:00 comes before a daily 08:00, and a Sunday-only queue waits for
-    /// its Sunday.
-    #[test]
-    fn the_next_run_is_the_soonest_from_now() {
-        let now = at("2026-11-30 20:00"); // a Monday
-        let daily = |h: u8| crate::queue::Schedule {
-            start_at: Some((h, 0, 0)),
-            days: [true; 7],
-            ..Default::default()
-        };
-        let sunday = crate::queue::Schedule {
-            start_at: Some((7, 0, 0)),
-            days: [true, false, false, false, false, false, false],
-            ..Default::default()
-        };
-        let soonest = [daily(8), daily(21), sunday]
-            .iter()
-            .filter_map(|s| crate::wake::next_start(s, now))
-            .min();
-        assert_eq!(soonest, Some(at("2026-11-30 21:00")));
     }
 
     /// N4: a finished row says Today, Yesterday or the day and month (the year when it isn't

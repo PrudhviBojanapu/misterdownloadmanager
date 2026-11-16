@@ -85,10 +85,11 @@ const DUPLICATE: &[(&str, &str)] = &[
     ("3", crate::options::DUPLICATE[3]),
 ];
 
-const EXTRACT_INTO: &[(&str, &str)] = &[
-    ("0", crate::options::EXTRACT_INTO[0]),
-    ("1", crate::options::EXTRACT_INTO[1]),
-    ("2", crate::options::EXTRACT_INTO[2]),
+const SOUND_EVENTS: &[&str] = &[
+    crate::i18n::mark("Download complete"),
+    crate::i18n::mark("Download failed"),
+    crate::i18n::mark("Queue processing started"),
+    crate::i18n::mark("Queue processing stopped/finished"),
 ];
 
 const DOUBLE_CLICK: &[(&str, &str)] = &[
@@ -274,7 +275,7 @@ fn dns_provider(v: &Value) -> Option<String> {
 fn sounds(v: &Value) -> Option<String> {
     let all = v.as_array()?;
     let mut out = Vec::new();
-    for (event, pair) in crate::options::SOUND_EVENTS.iter().zip(all) {
+    for (event, pair) in SOUND_EVENTS.iter().zip(all) {
         out.push(format!("{}: {}", crate::i18n::t(event), sound(pair)?));
     }
     Some(out.join("; "))
@@ -1113,11 +1114,6 @@ pub const NAMES: &[(&str, &str, How)] = &[
         How::Text(crate::i18n::mark("The one MDM finds")),
     ),
     (
-        "extract_subfolder",
-        crate::i18n::mark("What an archive holds goes:"),
-        How::Words(EXTRACT_INTO, false),
-    ),
-    (
         "test_archives",
         crate::i18n::mark("Test archives when their download completes"),
         How::Plain,
@@ -1264,7 +1260,7 @@ pub fn entry(key: &str, at: usize, v: &Value) -> (String, String) {
     let how = row(key).map_or(How::Plain, |(_, _, how)| *how);
     match (how, v) {
         (How::With(_), _) if key == "sounds" => (
-            crate::options::SOUND_EVENTS
+            SOUND_EVENTS
                 .get(at)
                 .map(|e| crate::i18n::t(e).to_owned())
                 .unwrap_or_default(),

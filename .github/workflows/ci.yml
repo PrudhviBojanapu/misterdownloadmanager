@@ -65,6 +65,7 @@ jobs:
   # What this run needs (.github/actions/affected, tools/ci/affected.py): on a pull request, the
   # crates its files reach and the systems they concern; on anything else, everything.
   plan:
+    if: github.repository == 'anefzaoui/misterdownloadmanager'
     name: what to run
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -392,6 +393,7 @@ jobs:
   # review catches checked by script, and the analyzer's own tests (every tracked file
   # classified, every file a crate reads mapped to it).
   checks:
+    if: github.repository == 'anefzaoui/misterdownloadmanager'
     name: format, catalog and CI analyzer
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -574,7 +576,7 @@ jobs:
   # marked experimental fails without failing its job). A future required check names this job.
   ci-ok:
     name: CI passed
-    if: always()
+    if: always() && github.repository == 'anefzaoui/misterdownloadmanager'
     needs: [plan, rust, checks, translations, flaky, extension, windows-7, windows-link]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -595,7 +597,7 @@ jobs:
   nightly-issue:
     name: nightly failure issue
     needs: [ci-ok]
-    if: always() && github.event_name == 'schedule' && needs.ci-ok.result != 'success'
+    if: always() && github.repository == 'anefzaoui/misterdownloadmanager' && github.event_name == 'schedule' && needs.ci-ok.result != 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

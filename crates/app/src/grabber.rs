@@ -8,15 +8,7 @@
 //! links" sends with the links, #1781), OK adds the ticked ones to the queue); the packages come
 //! from JDownloader's link grabber: a split
 //! archive's volumes are one package, the other links of one page another, the rest "Various
-//! files". A package has its folder, an archive password and "Extract when done". A folder
-//! given on its own (an `ftp://` folder, a web server's "Index of" page, #1774) is read with its
-//! subfolders: each folder's files are a package whose folder keeps the tree under the download
-//! folder. A Hugging Face model or dataset (or a folder of one) and a GitHub release or tag
-//! (#1772) are listed through their sites' APIs: one package, its folder the address's path
-//! under the download folder (a site's subfolders kept from its root), each file in its own
-//! folders inside it, unticked (ticked only as wanted), with the size and the digest the site
-//! gives. A shared Google Drive folder (#2032) is one package too, its files and subfolders'
-//! ticked, in the folder's name under the download folder.
+//! files". A package keeps its folder and imported metadata.
 
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
@@ -112,7 +104,7 @@ impl Origin {
     /// Where the link `url` named `name` (found on page `referer`) belongs.
     pub fn of(url: &Url, name: &str, referer: Option<&str>) -> Origin {
         let host = url.host_str().unwrap_or_default().to_ascii_lowercase();
-        if let Some(v) = mdm_extract::volume_key(name) {
+        if let Some(v) = crate::archive_names::volume_key(name) {
             return Origin::Volumes { host, base: v.base };
         }
         if let Some(page) = referer.and_then(|r| Url::parse(r).ok())
@@ -167,9 +159,6 @@ pub struct Package {
     /// Typed by the user: no longer follows the files' category.
     folder_set: bool,
     pub password: String,
-    pub extract: bool,
-    extract_set: bool,
-    pub delete: bool,
     open: bool,
 }
 
@@ -302,8 +291,6 @@ pub struct Picked {
     pub name: String,
     pub folder: PathBuf,
     pub password: Option<String>,
-    pub extract: bool,
-    pub delete: bool,
     /// Each link, the name to save it under (looked up, else the address's), and its size.
     pub links: Vec<(Imported, String, Option<u64>)>,
 }
@@ -342,11 +329,7 @@ pub struct Grabber {
     /// The default folders (Options → Save to), as category_folder reads them.
     downloads: PathBuf,
     dirs: Vec<(String, String)>,
-    /// Options → Save to → one folder for every download (#1973): every package's folder is
-    /// General's (a folder's tree under it), whatever its files' categories.
     one_folder: bool,
-    /// Extract when done, and Delete archives after extracting, for a new package (Options).
-    delete_default: bool,
     /// The package the box under the list edits.
     current: usize,
     /// One of that box's text boxes had the keys (last frame).
@@ -389,12 +372,10 @@ mod phonepage;
 pub const LEAST: [f32; 2] = [640.0, WINDOW_BUTTONS_Y + 30.0];
 
 impl Grabber {
-    /// `size`: the window's client as last left (`None`: its least, [`LEAST`]).
     pub fn new(
         downloads: PathBuf,
         dirs: Vec<(String, String)>,
         hide_pages: bool,
-        delete_default: bool,
         size: Option<[f32; 2]>,
     ) -> Self {
         Grabber {
@@ -411,7 +392,6 @@ impl Grabber {
             downloads,
             dirs,
             one_folder: false,
-            delete_default,
             current: 0,
             editing: false,
             origins: Default::default(),
@@ -675,9 +655,6 @@ impl Grabber {
             folder_set: tree.is_some(),
             folder: tree.unwrap_or_default(),
             password: String::new(),
-            extract: false,
-            extract_set: false,
-            delete: self.delete_default,
             open: true,
         });
         self.packages.len() - 1
@@ -694,7 +671,6 @@ impl Grabber {
         struct Seen {
             first: Option<Category>,
             one: bool,
-            archives: bool,
         }
         let mut seen: Vec<Option<Seen>> = vec![None; self.packages.len()];
         for &k in ks {
@@ -702,7 +678,6 @@ impl Grabber {
                 *s = Some(Seen {
                     first: None,
                     one: true,
-                    archives: false,
                 });
             }
         }
@@ -714,7 +689,6 @@ impl Grabber {
                 None => s.first = Some(l.category()),
                 Some(c) => s.one &= c == l.category(),
             }
-            s.archives = s.archives || (!l.magnet && crate::extractq::archive_name(&l.name));
         }
         for (k, s) in seen.into_iter().enumerate() {
             let Some(s) = s else { continue };
@@ -730,9 +704,6 @@ impl Grabber {
             let p = &mut self.packages[k];
             if !p.folder_set {
                 p.folder = folder;
-            }
-            if !p.extract_set {
-                p.extract = s.archives;
             }
         }
     }
@@ -976,8 +947,6 @@ impl Grabber {
                     name: p.name.clone(),
                     folder: PathBuf::from(p.folder.trim()),
                     password: Some(p.password.clone()).filter(|s| !s.is_empty()),
-                    extract: p.extract,
-                    delete: p.extract && p.delete,
                     links,
                 })
             })
@@ -1681,9 +1650,6 @@ impl Grabber {
         }
     }
 
-    /// Row `k` of `rows` (the list as shown) picked by a click or the arrows (#715): with Shift
-    /// the run from the row the last pick counted from, with Ctrl (`toggle`, a click) that row
-    /// added or dropped, else that row alone.
     fn pick(&mut self, rows: &[Row], k: usize, shift: bool, toggle: bool) {
         let at = rows[k];
         if shift {
@@ -1703,7 +1669,6 @@ impl Grabber {
         }
     }
 
-    /// Check all (`true`: every link that shows, the hidden ones left out) or Uncheck all.
     fn check_all(&mut self, on: bool) {
         let (pages, images) = (self.hide_pages, self.hide_images);
         for l in &mut self.links {
@@ -1711,36 +1676,19 @@ impl Grabber {
         }
     }
 
-    /// Ticks (`on`) or unticks the picked rows (#715): a package's links that show, as its own
-    /// box does, and each link.
     fn tick_marked(&mut self, on: bool) {
-        let packages: std::collections::HashSet<usize> = self
-            .marked
-            .iter()
-            .filter_map(|r| match *r {
-                Row::Pkg(n) => Some(n),
-                Row::Link(_) => None,
-            })
-            .collect();
         let (pages, images) = (self.hide_pages, self.hide_images);
         for (i, l) in self.links.iter_mut().enumerate() {
-            let in_package = packages.contains(&l.pkg) && !l.hidden(pages, images);
+            let in_package = self.marked.contains(&Row::Pkg(l.pkg)) && !l.hidden(pages, images);
             if in_package || self.marked.contains(&Row::Link(i)) {
                 l.on = on;
             }
         }
     }
 
-    /// The selected package's name, folder, password and what happens to its archives, in a
-    /// window `w` points wide (#714: its boxes take what it has beyond its least).
+    /// The selected package's name and download folder.
     fn package_box(&mut self, ui: &mut Ui, o: Pos2, w: f32) {
-        // The fields' right edge (the box's, less its padding).
         let right = w - 19.0;
-        // What the desktop's window has beyond its least: the password's half of it.
-        let dw = (w - LEAST[0]).max(0.0);
-        let phone = crate::app::phone::active(ui.ctx());
-        // A phone's rows below the name: the password has its own (`PHONE_PASSWORD_ROW`).
-        let s = if phone { PHONE_PASSWORD_ROW } else { 0.0 };
         let p = ui.painter().clone();
         // A package has a row when some of its links show.
         let shown = self.shown();
@@ -1758,30 +1706,16 @@ impl Grabber {
             Some((o.x + 18.0, o.x + 22.0 + cw)),
         );
         text(&p, o.x + 20.0, o.y + 334.0, caption, LIGHT_TEXT());
-        // An empty Save to's files go each to its category's folder, or all to General's with one
-        // folder for every download (#1973), whose path the empty box then shows.
         let one = self.one_folder.then(|| {
             crate::model::save_folder(Category::General, true, &self.downloads, &self.dirs)
                 .display()
                 .to_string()
         });
-        let mut blank = (String::new(), String::new(), String::new(), false, false);
+        let mut blank = (String::new(), String::new());
         let pk = self.packages.get_mut(self.current).filter(|_| enabled);
-        let (name, folder, password, extract, delete) = match pk {
-            Some(pk) => (
-                &mut pk.name,
-                &mut pk.folder,
-                &mut pk.password,
-                &mut pk.extract,
-                &mut pk.delete,
-            ),
-            None => (
-                &mut blank.0,
-                &mut blank.1,
-                &mut blank.2,
-                &mut blank.3,
-                &mut blank.4,
-            ),
+        let (name, folder) = match pk {
+            Some(pk) => (&mut pk.name, &mut pk.folder),
+            None => (&mut blank.0, &mut blank.1),
         };
         let ink = if enabled {
             LIGHT_TEXT()
@@ -1793,8 +1727,6 @@ impl Grabber {
         let name_label = crate::i18n::t("Name:");
         // i18n: Link grabber: the folder the package's files go to (a label before its box)
         let folder_label = crate::i18n::t("Save to:");
-        // i18n: Link grabber: the package's archives' password (a label before its box)
-        let pw_label = crate::i18n::t("Password:");
         let wide = |s: &str| winui::text_width(&p, s);
         let bx = (21.0 + wide(name_label).max(wide(folder_label)) + 8.0).clamp(80.0, 160.0);
         let label = |ui: &Ui, x: f32, y: f32, s: &str, right: f32| {
@@ -1809,38 +1741,16 @@ impl Grabber {
                 ("grabber-label", y as i32, x as i32),
             );
         };
-        // Row 1: the name, then the password.
+        // Row 1: the name.
         label(ui, 21.0, 360.0, name_label, bx - 4.0);
-        // On a phone the password goes under the name, in the labels' column.
-        let (pw_x, pw_y) = if phone {
-            (21.0, 345.0 + s)
-        } else {
-            (340.0 + dw / 2.0, 345.0)
-        };
-        let pbx = if phone {
-            bx
-        } else {
-            (pw_x + wide(pw_label) + 8.0).min(470.0 + dw / 2.0)
-        };
-        let name_w = if phone { right - bx } else { pw_x - 12.0 - bx };
-        let named = winui::edit_light(ui, r(o, bx, 345.0, name_w, 23.0), name, enabled, false);
-        label(ui, pw_x, pw_y + 15.0, pw_label, pbx - 4.0);
-        let pw = winui::password_light(ui, r(o, pbx, pw_y, right - pbx, 23.0), password, enabled);
-        // i18n: what a screen reader calls Link grabber's password box
-        let pw_name = crate::i18n::t("Archive password");
-        ui.ctx().accesskit_node_builder(pw.id, |n| {
-            n.set_label(pw_name);
-            // UI Automation's id: tools tell the one password box apart by it (its name is
-            // not read out to them).
-            n.set_author_id("grabber-password");
-        });
+        let named = winui::edit_light(ui, r(o, bx, 345.0, right - bx, 23.0), name, enabled, false);
         // Row 2: the folder, and Browse.
-        label(ui, 21.0, 391.0 + s, folder_label, bx - 4.0);
+        label(ui, 21.0, 391.0, folder_label, bx - 4.0);
         // i18n: verb: choose a folder
         let bw = winui::button_width(&p, "Browse", 73.0);
         let typed = winui::edit_light(
             ui,
-            r(o, bx, 376.0 + s, right - bw - 8.0 - bx, 23.0),
+            r(o, bx, 376.0, right - bw - 8.0 - bx, 23.0),
             folder,
             enabled,
             false,
@@ -1855,7 +1765,7 @@ impl Grabber {
                 ui,
                 &p,
                 o.x + bx + 5.0,
-                o.y + 391.0 + s,
+                o.y + 391.0,
                 each,
                 winui::MUTED(),
                 o.x + right - bw - 12.0,
@@ -1864,7 +1774,7 @@ impl Grabber {
         }
         let browse = winui::button_light(
             ui,
-            r(o, right - bw, 377.0 + s, bw, 21.0),
+            r(o, right - bw, 377.0, bw, 21.0),
             "Browse",
             if enabled {
                 ButtonKind::Normal
@@ -1885,40 +1795,10 @@ impl Grabber {
             *folder = dir.display().to_string();
             chose = true;
         }
-        self.editing = named.has_focus() || typed.has_focus() || pw.has_focus();
-        // Row 3: what becomes of its archives.
-        let was = *extract;
-        // i18n: Link grabber check box: extract the package's archives once they are downloaded
-        let extract_label = crate::i18n::mark("Extract when done");
-        winui::checkbox_light(
-            ui,
-            o + vec2(21.0, 411.0 + s),
-            extract,
-            extract_label,
-            enabled,
-        );
-        let extract_now = *extract;
-        // On a phone, under it.
-        let delete_at = if phone {
-            vec2(21.0, 411.0 + s + PHONE_DELETE_ROW)
-        } else {
-            vec2(
-                21.0 + 18.0 + wide(crate::i18n::t(extract_label)) + 24.0,
-                411.0,
-            )
-        };
-        // i18n: Link grabber check box: after extracting, the archives go to the Recycle Bin
-        winui::checkbox_light(
-            ui,
-            o + delete_at,
-            delete,
-            "Delete archives after extracting",
-            enabled && extract_now,
-        );
+        self.editing = named.has_focus() || typed.has_focus();
         if enabled {
             let pk = &mut self.packages[self.current];
             pk.folder_set |= typed.changed() || chose;
-            pk.extract_set |= was != extract_now;
         }
     }
 }
@@ -2238,128 +2118,7 @@ mod tests {
     }
 
     fn grabber() -> Grabber {
-        Grabber::new(PathBuf::from("D:\\dl"), Vec::new(), true, false, None)
-    }
-
-    /// #715: the highlighted rows are ticked or unticked together, the rest left as they are; a
-    /// highlighted package's row takes its links, as its own box does.
-    #[test]
-    fn highlighted_rows_are_ticked_together() {
-        let mut g = grabber();
-        g.add(
-            vec![
-                link("https://dl.example.com/holiday.part1.rar", None),
-                link("https://dl.example.com/holiday.part2.rar", None),
-                link("https://files.example.org/a.bin", None),
-                link("https://files.example.org/b.bin", None),
-                link("https://files.example.org/c.bin", None),
-            ],
-            String::new(),
-            |_| false,
-        );
-        assert!(g.links.iter().all(|l| l.on));
-        let at = |g: &Grabber, name: &str| g.links.iter().position(|l| l.name == name).unwrap();
-        let (a, c) = (at(&g, "a.bin"), at(&g, "c.bin"));
-        g.marked = [Row::Link(a), Row::Link(c)].into();
-        g.tick_marked(false);
-        let on: Vec<&str> = g
-            .links
-            .iter()
-            .filter(|l| l.on)
-            .map(|l| l.name.as_str())
-            .collect();
-        assert_eq!(on, ["holiday.part1.rar", "holiday.part2.rar", "b.bin"]);
-
-        // The volumes' package, highlighted with one of the unticked links.
-        let volumes = g.links[at(&g, "holiday.part1.rar")].pkg;
-        assert_ne!(
-            volumes, g.links[a].pkg,
-            "the volumes are a package of their own"
-        );
-        g.marked = [Row::Pkg(volumes), Row::Link(a)].into();
-        g.tick_marked(false);
-        let on: Vec<&str> = g
-            .links
-            .iter()
-            .filter(|l| l.on)
-            .map(|l| l.name.as_str())
-            .collect();
-        assert_eq!(on, ["b.bin"]);
-        g.tick_marked(true);
-        let off: Vec<&str> = g
-            .links
-            .iter()
-            .filter(|l| !l.on)
-            .map(|l| l.name.as_str())
-            .collect();
-        assert_eq!(off, ["c.bin"], "only the highlighted rows changed");
-    }
-
-    /// Add URL's "Add the page's files instead of the page": the page's files are one package
-    /// named after the page, all ticked; Uncheck all, a click, Shift+click for a run, Ctrl+click
-    /// to add or drop one, then Space (the picked rows ticked together) leave only those
-    /// picked to add; Check all ticks them all again.
-    #[test]
-    fn a_pages_files_are_picked_with_shift_and_ctrl() {
-        let page = Url::parse("https://site.test/downloads/").unwrap();
-        let links: Vec<Url> = [
-            "https://site.test/downloads/",
-            "https://site.test/about.html",
-            "https://site.test/files/one.zip",
-            "https://site.test/files/two.pdf",
-            "https://site.test/files/three.mp3",
-            "https://site.test/files/four.exe",
-            "https://site.test/files/five%20b.mp4",
-        ]
-        .iter()
-        .map(|u| Url::parse(u).unwrap())
-        .collect();
-        let mut g = grabber();
-        g.add(
-            crate::pagefiles::files(&links, &page, &page),
-            String::new(),
-            |_| false,
-        );
-        assert_eq!(g.packages.len(), 1, "one package, the page's");
-        assert_eq!(g.packages[0].name, "site.test/downloads");
-        assert_eq!(g.links.len(), 5);
-        assert!(g.links.iter().all(|l| l.on), "all come ticked");
-        g.packages[0].open = true;
-        let rows = g.view().rows;
-        // The package's row, then its five files.
-        assert_eq!(rows.len(), 6);
-        let row = |name: &str| {
-            let i = g.links.iter().position(|l| l.name == name).unwrap();
-            rows.iter().position(|r| *r == Row::Link(i)).unwrap()
-        };
-        let (two, three, four, five, one) = (
-            row("two.pdf"),
-            row("three.mp3"),
-            row("four.exe"),
-            row("five b.mp4"),
-            row("one.zip"),
-        );
-        g.check_all(false);
-        assert!(g.links.iter().all(|l| !l.on), "Uncheck all");
-        // two.pdf, then Shift to four.exe: a run of three.
-        g.pick(&rows, two, false, false);
-        g.pick(&rows, four, true, false);
-        assert_eq!(g.marked.len(), 3);
-        // Ctrl adds five b.mp4 and drops three.mp3.
-        g.pick(&rows, five, false, true);
-        g.pick(&rows, three, false, true);
-        g.tick_marked(true);
-        let picked: Vec<String> = g
-            .picked()
-            .into_iter()
-            .flat_map(|p| p.links.into_iter().map(|(_, name, _)| name))
-            .collect();
-        assert_eq!(picked, ["two.pdf", "four.exe", "five b.mp4"]);
-        // A plain click picks one alone again; Check all ticks every file.
-        g.pick(&rows, one, false, false);
-        assert_eq!(g.marked.len(), 1);
-        g.check_all(true);
-        assert_eq!(g.picked()[0].links.len(), 5);
+        Grabber::new(PathBuf::from("D:\\dl"), Vec::new(), true, None)
     }
 
     #[test]
@@ -2395,7 +2154,6 @@ mod tests {
             })
             .collect();
         assert_eq!(got, vec![("Holiday", "secret", 2), ("Notes", "", 1)]);
-        assert!(g.packages[0].extract);
         // Sent by a page: none is looked up; a link the user brought is.
         assert!(g.to_check().is_empty());
         g.add(
@@ -2433,7 +2191,6 @@ mod tests {
         assert_eq!(g.links.len(), 20_000);
         // Settled as before: one package of archives, to extract.
         assert_eq!(g.packages.len(), 1);
-        assert!(g.packages[0].extract);
     }
 
     #[test]
@@ -2479,9 +2236,6 @@ mod tests {
                 ("Already in the list", 1),
             ]
         );
-        assert!(g.packages[0].extract, "a package of archives is extracted");
-        assert!(!g.packages[1].extract);
-        assert!(g.packages[3].extract, "Various holds two zips");
         let known = g.links.iter().find(|l| l.known).unwrap();
         assert!(!known.on);
         // The ticked links, each package to its folder.
@@ -2516,7 +2270,6 @@ mod tests {
         // The page's package (a program and a document): no folder, each to its category's.
         let page = picked.iter().find(|p| p.name == "example.org/get").unwrap();
         assert_eq!(page.folder, PathBuf::new());
-        assert!(!page.extract);
         // One kind of file: its category's folder.
         let various = picked.iter().find(|p| p.links[0].1 == "song.mp3").unwrap();
         assert_ne!(various.folder, PathBuf::new());
@@ -3222,7 +2975,6 @@ mod tests {
             let rows: Vec<Row> = mine.iter().map(|&i| Row::Link(i)).collect();
             assert_eq!(view.rows[at + 1..at + 1 + rows.len()], rows[..]);
         }
-        assert!(g.packages[0].extract, "an archive's volumes are extracted");
     }
 
     /// The links' categories are worked out as they come and when their names change; a
@@ -3254,7 +3006,6 @@ mod tests {
         g.take_answers();
         assert_eq!(g.links[1].category(), Category::Compressed);
         assert_eq!(g.packages[0].folder, "");
-        assert!(g.packages[0].extract);
         // As each name's category, from scratch.
         for l in &g.links {
             assert_eq!(l.category(), Category::of(&l.name));

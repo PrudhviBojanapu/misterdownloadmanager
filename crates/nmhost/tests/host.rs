@@ -86,9 +86,8 @@ fn run(
     (replies, ok)
 }
 
-/// #382: nothing edited in Options. A model is taken, a picture stays with the browser.
 #[test]
-fn the_default_list_takes_a_model_and_leaves_a_picture() {
+fn default_rules_hand_off_unknown_and_extensionless_files() {
     let dir = data_dir("default-types", serde_json::json!({}));
     let app = fake_app(&dir, "ok");
     let offer = |name: &str| {
@@ -97,18 +96,15 @@ fn the_default_list_takes_a_model_and_leaves_a_picture() {
             "userAgent": UA, "filename": format!("C:/dl/{name}"),
         })
     };
-    let (replies, ok) = run(
-        &dir,
-        CALLER,
-        &[offer("model.Q4_K_M.gguf"), offer("photo.jpg")],
-    );
+    let (replies, ok) = run(&dir, CALLER, &[offer("archive.custom"), offer("archive")]);
     assert!(ok);
-    assert_eq!(replies[0]["ok"], true, "{:?}", replies[0]);
-    assert_eq!(
-        app.recv_timeout(Duration::from_secs(5)).unwrap()["name"],
-        "model.Q4_K_M.gguf"
-    );
-    assert_ne!(replies[1]["ok"], true, "{:?}", replies[1]);
+    for (reply, name) in replies.iter().zip(["archive.custom", "archive"]) {
+        assert_eq!(reply["ok"], true, "{reply:?}");
+        assert_eq!(
+            app.recv_timeout(Duration::from_secs(5)).unwrap()["name"],
+            name
+        );
+    }
     assert!(app.recv_timeout(Duration::from_millis(300)).is_err());
 }
 

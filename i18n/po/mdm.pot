@@ -33,15 +33,6 @@ msgid_plural "Also delete the {n} files from disk"
 msgstr[0] ""
 msgstr[1] ""
 
-#. count in cnl.rs
-#. Click'n'Load window: a page whose web site the browser doesn't name, so MDM can't tell which site it is
-#. {n} = a number (keep the braces as they are)
-msgctxt "@plural"
-msgid "An unknown site wants to send {n} link to Link grabber."
-msgid_plural "An unknown site wants to send {n} links to Link grabber."
-msgstr[0] ""
-msgstr[1] ""
-
 #. count in traypanel.rs
 #. the notification-area icon's panel (#1365), under the downloads it lists: how many others are running; {n} a number
 #. {n} = a number (keep the braces as they are)
@@ -106,15 +97,6 @@ msgid_plural "Delete {n} downloads?"
 msgstr[0] ""
 msgstr[1] ""
 
-#. count in extracting archives (a download's log, the Archive password window)
-#. in a download's log: {n} is a number of files, {folder} where they went
-#. {n} = a number (keep the braces as they are)
-msgctxt "@plural"
-msgid "Extracted {n} file to {folder}"
-msgid_plural "Extracted {n} files to {folder}"
-msgstr[0] ""
-msgstr[1] ""
-
 #. count in the Add torrent window
 #. while a magnet link's file list is fetched; {n} = peers found so far (none answered yet)
 #. {n} = a number (keep the braces as they are)
@@ -134,15 +116,6 @@ msgid_plural "Import adds {n} downloads to the list."
 msgstr[0] ""
 msgstr[1] ""
 
-#. count in rssdlg.rs
-#. RSS feeds window, Download rules: how many articles the feeds hold now that the rule matches (it adds only new ones)
-#. {n} = a number (keep the braces as they are)
-msgctxt "@plural"
-msgid "Matches {n} article now (it adds new ones only):"
-msgid_plural "Matches {n} articles now (it adds new ones only):"
-msgstr[0] ""
-msgstr[1] ""
-
 #. count in the main window
 #. tip beside the pointer while downloads are dragged onto a queue in the Categories pane: what letting go does; {queue} is the queue's name
 #. {n} = a number; {queue} = a queue name such as "Main queue" (keep the braces as they are)
@@ -158,15 +131,6 @@ msgstr[1] ""
 msgctxt "@plural"
 msgid "Remove {n} missing download from the list? Only the list entry will be removed; no files on disk will be deleted."
 msgid_plural "Remove {n} missing downloads from the list? Only the list entries will be removed; no files on disk will be deleted."
-msgstr[0] ""
-msgstr[1] ""
-
-#. count in archtest.rs
-#. in a download's log: the archive test found files in it that don't read back whole; {n} how many, {files} their names
-#. {n} = a number (keep the braces as they are)
-msgctxt "@plural"
-msgid "The archive test found {n} damaged file: {files}"
-msgid_plural "The archive test found {n} damaged files: {files}"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -243,15 +207,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. count in a dialog box
-#. the Turn off computer / Exit when done window: it waits until no download is still running or finishing (writing its file, being extracted…); {n} = how many are left
-#. {n} = a number (keep the braces as they are)
-msgctxt "@plural"
-msgid "Waiting for {n} download to finish."
-msgid_plural "Waiting for {n} downloads to finish."
-msgstr[0] ""
-msgstr[1] ""
-
-#. count in a dialog box
 #. under the first failed downloads in the summary of a group of downloads: {n} more failed (Show in list shows them all)
 #. {n} = a number (keep the braces as they are)
 msgctxt "@plural"
@@ -302,14 +257,6 @@ msgstr[1] ""
 msgctxt "@plural"
 msgid "{n} account"
 msgid_plural "{n} accounts"
-msgstr[0] ""
-msgstr[1] ""
-
-#. count in rssdlg.rs
-#. {n} = a number (keep the braces as they are)
-msgctxt "@plural"
-msgid "{n} article"
-msgid_plural "{n} articles"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -444,15 +391,6 @@ msgid_plural "{n} downloading"
 msgstr[0] ""
 msgstr[1] ""
 
-#. count in extracting archives (a download's log, the Archive password window)
-#. in a download's log, after extracting: entries of the archive not written (links, names that would leave the folder, entries under a file of the archive where a folder should be)
-#. {n} = a number (keep the braces as they are)
-msgctxt "@plural"
-msgid "{n} entry was left out (a link, a name leading outside the folder, or a file in its way)"
-msgid_plural "{n} entries were left out (links, names leading outside the folder, or files in their way)"
-msgstr[0] ""
-msgstr[1] ""
-
 #. count in a dialog box; count in phone.rs
 #. the summary of downloads added together; after "12 downloads finished": {n} of them failed
 #. the phone's summary card: how many downloads failed
@@ -480,15 +418,6 @@ msgstr[1] ""
 msgctxt "@plural"
 msgid "{n} file chosen to download"
 msgid_plural "{n} files chosen to download"
-msgstr[0] ""
-msgstr[1] ""
-
-#. count in extracting archives (a download's log, the Archive password window)
-#. in a download's log, after extracting
-#. {n} = a number (keep the braces as they are)
-msgctxt "@plural"
-msgid "{n} file had the name of a file there already and was numbered"
-msgid_plural "{n} files had the name of a file there already and were numbered"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -594,15 +523,6 @@ msgstr[1] ""
 msgctxt "@plural"
 msgid "{n} rule"
 msgid_plural "{n} rules"
-msgstr[0] ""
-msgstr[1] ""
-
-#. count in the Options window
-#. Options → Archives: beside the Archive passwords button: how many are saved
-#. {n} = a number (keep the braces as they are)
-msgctxt "@plural"
-msgid "{n} saved"
-msgid_plural "{n} saved"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -739,15 +659,6 @@ msgid_plural "{package}: {n} items left out, Google Forms, shortcuts and Sites a
 msgstr[0] ""
 msgstr[1] ""
 
-#. count in cnl.rs
-#. Click'n'Load window: {site} is a web site's name such as "example.com"
-#. {site} = a web site's name such as "example.com"; {n} = a number (keep the braces as they are)
-msgctxt "@plural"
-msgid "{site} wants to send {n} link to Link grabber."
-msgid_plural "{site} wants to send {n} links to Link grabber."
-msgstr[0] ""
-msgstr[1] ""
-
 #. count in preview.rs
 #. the preview pane, several downloads selected: their total size, then how many of them have no known size yet; {size} e.g. "4.20 GB"
 #. {size} = a file size such as "4.2 MB"; {n} = a number (keep the braces as they are)
@@ -791,12 +702,6 @@ msgstr ""
 msgid "&Add trackers..."
 msgstr ""
 
-#. text in the Scheduler window
-#. verb: save the changes
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgid "&Apply"
-msgstr ""
-
 #. text in a download's progress window
 #. a torrent's Peers tab, right-click menu: never connect to this peer's address again (any torrent)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -809,16 +714,9 @@ msgstr ""
 msgid "&Check"
 msgstr ""
 
-#. text in the Scheduler window; button in standard windows
-#. verb: close the window
+#. button in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgid "&Close"
-msgstr ""
-
-#. button in the Scheduler window
-#. verb: delete the queue
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgid "&Delete"
 msgstr ""
 
 #. text in a download's progress window
@@ -826,12 +724,6 @@ msgstr ""
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it is still going on: keep it
 msgid "&Edit tracker..."
-msgstr ""
-
-#. text in the Scheduler window
-#. noun: button that opens the help
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgid "&Help"
 msgstr ""
 
 #. text in filetreeview.rs
@@ -844,11 +736,6 @@ msgstr ""
 #. View menu: a check item; mini mode, a small window of the running downloads that can stay while the main window is hidden
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgid "&Mini mode"
-msgstr ""
-
-#. button in the Scheduler window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgid "&New queue"
 msgstr ""
 
 #. text in filetreeview.rs
@@ -879,11 +766,6 @@ msgstr ""
 #. a torrent's files, right-click menu: don't download the highlighted files (untick them)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgid "&Skip"
-msgstr ""
-
-#. text in the Scheduler window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgid "&Start now"
 msgstr ""
 
 #. text in phonesystem.rs
@@ -932,11 +814,6 @@ msgstr ""
 msgid "(separate names by spaces)"
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: shown in the empty Save to box
-msgid "(the Torrents category's folder)"
-msgstr ""
-
 #. text in remote.rs
 #. remote control page (on a phone): button that picks a .torrent file on the phone
 msgid ".torrent file"
@@ -952,17 +829,6 @@ msgstr ""
 msgid "24-hour (21:41)"
 msgstr ""
 
-#. text in archtest.rs
-#. why an archive wasn't tested (after "Couldn't test {name}: "); 7-Zip is a program's name, {error} its words, in English
-#. {error} = an error message (keep the braces as they are)
-msgid "7-Zip couldn't test it ({error})"
-msgstr ""
-
-#. window title in extracting archives (a download's log, the Archive password window); text in extracting archives (a download's log, the Archive password window)
-#. window title: 7-Zip (a program's name) must be installed
-msgid "7-Zip needed"
-msgstr ""
-
 #. text in settingsnames.rs
 #. Import settings: the setting Options → Archives → Use another program... chooses
 msgid "7-Zip program"
@@ -970,25 +836,6 @@ msgstr ""
 
 #. tab in the main window
 msgid "720p"
-msgstr ""
-
-#. text in the Options window
-#. Options → Archives: {path} is where 7-Zip's program is
-msgid "7z and RAR archives are extracted by 7-Zip ({path})."
-msgstr ""
-
-#. text in the Options window
-#. Options → Archives, when Extract in place with HatchZip (a program's name) is on: {path} is where its program is
-msgid "7z and RAR archives are extracted by HatchZip ({path})."
-msgstr ""
-
-#. text in the Options window
-#. Options → Archives, when 7-Zip isn't installed
-msgid "7z and RAR archives need 7-Zip (7-zip.org), which isn't installed."
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-msgid "7z and RAR archives need 7-Zip, which isn't installed"
 msgstr ""
 
 #. text in a download's progress window
@@ -1095,11 +942,6 @@ msgstr ""
 msgid "A profile's name or its folder. Empty: the profile used last. For a browser built on Chromium that isn't listed (Helium, Thorium...), choose Chromium and its profile's folder."
 msgstr ""
 
-#. text in whereis.rs
-#. the tooltip of where a download's server is, when a proxy carries the download
-msgid "A proxy carries this download: the place and the time are the proxy's, not the server's."
-msgstr ""
-
 #. text in netcheck.rs
 #. added to a download's error (#2545): a proxy that reads secure (HTTPS) connections
 msgid "a proxy may be reading HTTPS"
@@ -1123,11 +965,6 @@ msgstr ""
 #. text in crashui.rs
 #. crash report window: what the report is and what Send does
 msgid "A report was saved. Sending it to the developers on GitHub helps them fix this; you can read everything it holds below first. Nothing is sent by itself: Send opens the report form in your browser, filled in, for you to check and submit."
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: shown when there are no rules yet
-msgid "A rule adds the new articles whose titles it matches, as they come."
 msgstr ""
 
 #. text in the Options window
@@ -1186,16 +1023,6 @@ msgstr ""
 msgid "A video or a gallery can be moved once it's finished: until then its helper programs keep their unfinished files in its folder"
 msgstr ""
 
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: ")
-msgid "a volume of it is missing"
-msgstr ""
-
-#. text in archtest.rs
-#. why a split archive (in several files, its volumes) isn't tested yet, in "{name} isn't complete ({why})": one of its files isn't downloaded yet
-msgid "a volume of it isn't there yet"
-msgstr ""
-
 #. text in the Download video window; text in videophone.rs
 #. why the thumbnail-as-cover checkbox is greyed in Download video: the choice is the site's sound in a WebM file, which can't hold a picture
 msgid "A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC"
@@ -1220,11 +1047,6 @@ msgstr ""
 msgid "About Mister Download Manager"
 msgstr ""
 
-#. text in whereis.rs
-#. a download's server's round trip: {ms} a number of milliseconds, {reach} near, medium or far
-msgid "about {ms} ms ({reach})"
-msgstr ""
-
 #. text in the Download video window; text in videophone.rs
 #. in Download video beside the part's From and To: the part's size, estimated from the whole video's; {size} is "12.3 MB"
 #. a file size that is only an estimate, as a screen reader says it in the Download video window's list of qualities; {size} is "532 MB"
@@ -1238,8 +1060,7 @@ msgstr ""
 msgid "about {time} left"
 msgstr ""
 
-#. text in the Options window; text in settingsnames.rs
-#. Options → Archives → Link grabber check box: Click'n'Load, a link site's button that sends its links to a program on this computer (port 9666, as JDownloader)
+#. text in settingsnames.rs
 msgid "Accept Click'n'Load from web pages (port 9666)"
 msgstr ""
 
@@ -1254,7 +1075,7 @@ msgid "Account"
 msgstr ""
 
 #. text in the Options window; text in phoneoptions.rs; text in phonesettings.rs
-#. tab title: the user's debrid service accounts (Real-Debrid…)
+#. tab title: the user's debrid service accounts
 msgid "Accounts"
 msgstr ""
 
@@ -1330,18 +1151,8 @@ msgid "Add a numbered series of files at once (img001.jpg, img002.jpg… img100.
 msgstr ""
 
 #. text in phoneoptions.rs
-msgid "Add a password"
-msgstr ""
-
-#. text in phoneoptions.rs
 #. the phone's Settings → Site rules: a row that adds a rule for a site
 msgid "Add a rule"
-msgstr ""
-
-#. message or event log entry in the main window
-#. title of the file dialog of View → Theme → Add a theme file
-#. title of the message when View → Theme → Add a theme file fails
-msgid "Add a theme file"
 msgstr ""
 
 #. window title in the Options window; text in phoneoptions.rs; text in phonesettings.rs
@@ -1374,11 +1185,6 @@ msgstr ""
 #. text in phonesystem.rs
 #. the phone's Help page: the answer to "How do I download at night?"
 msgid "Add downloads with Download later, then in Queues open the queue and set its start time."
-msgstr ""
-
-#. button in rssdlg.rs
-#. RSS feeds window: button that subscribes to the feed whose address is typed
-msgid "Add feed"
 msgstr ""
 
 #. text in phonesettings.rs
@@ -1483,11 +1289,6 @@ msgstr ""
 msgid "Add them without asking (every file, to the Torrents folder)"
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: add the torrents to the list without starting them
-msgid "Add them without starting them"
-msgstr ""
-
 #. text in the Batch download window
 #. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
 msgid "Add to list"
@@ -1538,11 +1339,6 @@ msgstr ""
 #. button: add a debrid service account (opens the sign-in)
 #. the trailing ... means it opens a window: keep it
 msgid "Add..."
-msgstr ""
-
-#. message or event log entry in the main window
-#. event log entry: an RSS download rule added this torrent; {rule} is the rule's name, {feed} the feed's
-msgid "Added by the RSS rule {rule} from {feed}"
 msgstr ""
 
 #. message or event log entry in the main window
@@ -1604,11 +1400,6 @@ msgstr ""
 msgid "Address:"
 msgstr ""
 
-#. text in whereis.rs
-#. the tooltip of where a download's server is: its IP address
-msgid "Address: {address}"
-msgstr ""
-
 #. window title in the Options window
 #. window title: the addresses whose downloads stay with the browser
 msgid "Addresses left to the browser"
@@ -1637,59 +1428,6 @@ msgstr ""
 #. text in extension.rs
 #. a check of Test browser integration (Options → General)
 msgid "Advanced browser integration is on"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Afghanistan"
-msgstr ""
-
-#. text in the Options window; text in phoneoptions.rs
-#. Options → Add an account: a note under the user name and password fields (Mega-Debrid bans the address for some minutes after a few wrong passwords)
-msgid "After a few wrong passwords the service blocks this connection for some minutes."
-msgstr ""
-
-#. text in a dialog box
-#. the Exit when done window, under "Waiting for 2 downloads to finish.": after they finish, MDM closes
-msgid "After that, Mister Download Manager will exit."
-msgstr ""
-
-#. text in a dialog box
-#. the Turn off computer window, under "Waiting for 2 downloads to finish.": after they finish, a countdown of {n} seconds, then sleep
-#. {n} = a number (keep the braces as they are)
-msgid "After that, the computer will go to sleep in {n} seconds."
-msgstr ""
-
-#. text in a dialog box
-#. the Turn off computer window, under "Waiting for 2 downloads to finish.": after they finish, a countdown of {n} seconds, then hibernate
-#. {n} = a number (keep the braces as they are)
-msgid "After that, the computer will hibernate in {n} seconds."
-msgstr ""
-
-#. text in a dialog box
-#. the Turn off computer window, under "Waiting for 2 downloads to finish.": after they finish, a countdown of {n} seconds, then shut down
-#. {n} = a number (keep the braces as they are)
-msgid "After that, the computer will shut down in {n} seconds."
-msgstr ""
-
-#. text in a dialog box
-#. the Hang up modem when done window, under "Waiting for 2 downloads to finish.": after they finish, the dial-up connection is ended
-msgid "After that, the dial-up connection will be ended."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Aland Islands"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Albania"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Algeria"
 msgstr ""
 
 #. text in phone.rs; text in remote.rs
@@ -1743,9 +1481,8 @@ msgstr ""
 msgid "All time"
 msgstr ""
 
-#. message or event log entry in the main window; text in cnl.rs; text in phonesystem.rs
+#. message or event log entry in the main window; text in phonesystem.rs
 #. the Windows Firewall question: the button that adds the rule (asks Windows for an administrator's permission)
-#. button in the Click'n'Load window: let this site send links (remembered)
 #. the phone's notice's button: turn MDM's notifications on in Android's settings
 msgid "Allow"
 msgstr ""
@@ -1781,11 +1518,6 @@ msgstr ""
 msgid "Allow more than {n} connections"
 msgstr ""
 
-#. text in cnl.rs
-#. Click'n'Load window, under the question: nothing happens to the links before the user adds them in Link grabber
-msgid "Allow only sites you use. Nothing is looked up or downloaded before you add it in Link grabber."
-msgstr ""
-
 #. text in the Add torrent window
 #. Torrent settings: button that adds MDM's Windows Firewall rule (asks Windows for an administrator's permission)
 #. the trailing ... means it is still going on: keep it
@@ -1798,7 +1530,6 @@ msgid "Allowed"
 msgstr ""
 
 #. text in the Options window; window title in the Options window; text in phoneoptions.rs; text in phonesettings.rs
-#. window title: HTTPS sites whose certificate the user chose to trust
 msgid "Allowed certificates"
 msgstr ""
 
@@ -1864,8 +1595,7 @@ msgstr ""
 msgid "Always connect the way a browser does"
 msgstr ""
 
-#. message or event log entry in the main window; text in settingsnames.rs
-#. View menu: a check item; dark mode on, whatever the system's setting
+#. text in settingsnames.rs
 msgid "Always dark"
 msgstr ""
 
@@ -1873,8 +1603,7 @@ msgstr ""
 msgid "Always for this site"
 msgstr ""
 
-#. text in the Options window; text in phoneoptions.rs
-#. Options → Archives: where extracted files go
+#. text in phoneoptions.rs
 msgid "Always into a folder named after it"
 msgstr ""
 
@@ -1882,14 +1611,8 @@ msgstr ""
 msgid "Always turn on Speed Limiter on Mister Download Manager startup"
 msgstr ""
 
-#. text in regional.rs; text in the Scheduler window
-#. before noon, after a time of day (12-hour clock). Its pair is "PM": write both the same way (this language's own short marks, or both kept as AM and PM)
+#. text in regional.rs
 msgid "AM"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "American Samoa"
 msgstr ""
 
 #. text in phonebrowser.rs
@@ -1902,28 +1625,8 @@ msgstr ""
 msgid "An older registry entry is in the way:"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Andorra"
-msgstr ""
-
-#. text in a dialog box
-#. why the phone could not be turned off after the queue (fills {error}, Android)
-msgid "Android doesn't let apps turn the phone off"
-msgstr ""
-
 #. text in phonesettings.rs
 msgid "Android's notification settings"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Angola"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Anguilla"
 msgstr ""
 
 #. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
@@ -1984,16 +1687,6 @@ msgstr ""
 msgid "Answered in {ms} ms: {ip}"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Antarctica"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Antigua and Barbuda"
-msgstr ""
-
 #. text in the Options window; text in settingsnames.rs
 #. Options → Network adapter: the first choice: no adapter is chosen, the system picks one for each connection
 msgid "Any (the system chooses)"
@@ -2015,52 +1708,18 @@ msgstr ""
 msgid "Apply {n} of {total}"
 msgstr ""
 
-#. text in the Scheduler window
-msgid "April"
-msgstr ""
-
-#. window title in extracting archives (a download's log, the Archive password window); text in extracting archives (a download's log, the Archive password window); text in the Link grabber window; text in grabberphone.rs
-#. what a screen reader calls the Archive password window's box
-#. what a screen reader calls Link grabber's password box
+#. text in grabberphone.rs
 msgid "Archive password"
 msgstr ""
 
-#. window title in the Options window
-#. window title: the passwords tried on encrypted archives
-msgid "Archive passwords"
-msgstr ""
-
-#. text in the settings
-#. the list of archive passwords in the system's keychain (Credential Manager, the keyring): its name there
-msgid "archive passwords"
-msgstr ""
-
-#. button in the Options window; text in phoneoptions.rs
-#. Options → Archives: button: edit the list of passwords tried on encrypted archives
-#. the trailing ... means it opens a window: keep it
-msgid "Archive passwords..."
-msgstr ""
-
-#. group box title in the Options window; text in the Options window; text in phonefiletree.rs; text in phonesettings.rs
-#. Options → Archives: group box title
-#. tab title: extracting downloaded archives, and Link grabber
+#. text in phonefiletree.rs; text in phonesettings.rs
 #. the phone's torrent files: a filter chip that shows only archives (zip, rar, disc images)
 msgid "Archives"
-msgstr ""
-
-#. text in the Options window
-#. Options page title: extracting downloaded archives, and Link grabber
-msgid "Archives and Link grabber"
 msgstr ""
 
 #. text in a dialog box; text in phonekit.rs
 #. {name} = a file name (keep the braces as they are)
 msgid "Are you sure you want to delete \"{name}\" from Mister Download Manager list of downloads?"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Argentina"
 msgstr ""
 
 #. window title in the Options window
@@ -2073,29 +1732,10 @@ msgstr ""
 msgid "aria2 RPC port"
 msgstr ""
 
-#. text in the settings
-#. the aria2 RPC's secret (Options → Remote → aria2 RPC) in the system's keychain (Credential Manager, the keyring): its name there
-msgid "aria2 RPC secret"
-msgstr ""
-
 #. button in the Options window
 #. Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
 #. the trailing ... means it opens a window: keep it
 msgid "aria2 RPC..."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Armenia"
-msgstr ""
-
-#. text in rssdlg.rs
-msgid "Articles"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Aruba"
 msgstr ""
 
 #. text in requestedit.rs
@@ -2175,20 +1815,6 @@ msgstr ""
 msgid "Audio only, original {type}"
 msgstr ""
 
-#. text in the Scheduler window
-msgid "August"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Australia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Austria"
-msgstr ""
-
 #. checkbox in the Options window; text in the Options window; text in settingsnames.rs
 #. Options → Download panels → Button size: the round button in a feed and over a small video, the button with its words over a big one (the default)
 #. checkbox: the User-Agent is the default browser's, which MDM finds itself
@@ -2214,6 +1840,11 @@ msgstr ""
 msgid "Automatically start downloading the following file types:"
 msgstr ""
 
+#. checkbox in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. check box in the update window: look for a new version every time MDM starts
+msgid "Automatically update app and extension"
+msgstr ""
+
 #. text in settingsnames.rs
 #. Import settings: the local automation API (status queries over MDM's command channel)
 msgid "Automation API"
@@ -2235,35 +1866,15 @@ msgstr ""
 msgid "Average speed:"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Azerbaijan"
-msgstr ""
-
 #. text in phone.rs; text in phonebrowser.rs; text in phonekit.rs; button in setup.rs
 #. the phone's browser: a button, back to the page before
 #. button of the first start's setup window: the step before
 msgid "Back"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Bahamas"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Bahrain"
-msgstr ""
-
 #. text in the Add torrent window
 #. Banned peers: under the box; a peer banned from a torrent's Peers tab lands in this list
 msgid "Ban this peer in a torrent's Peers tab adds one. A line taken away is lifted when no torrent is running."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Bangladesh"
 msgstr ""
 
 #. text in settingsnames.rs; text in the Add torrent window
@@ -2289,53 +1900,13 @@ msgstr ""
 msgid "Banned, but a torrent couldn't let the peer go: {error}"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Barbados"
-msgstr ""
-
 #. message or event log entry in the main window; window title in the Batch download window; text in batchphone.rs; text in the Link grabber window
 msgid "Batch download"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Belarus"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Belgium"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Belize"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Benin"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Bermuda"
 msgstr ""
 
 #. text in playlistdlg.rs
 #. a quality in Download video for a whole playlist: each video's best
 msgid "Best quality"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Bhutan"
-msgstr ""
-
-#. text in cnl.rs
-#. button in the Click'n'Load window: refuse this site's links (remembered)
-msgid "Block"
 msgstr ""
 
 #. text in phone.rs
@@ -2363,21 +1934,6 @@ msgstr ""
 msgid "Blocked"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Bolivia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Bonaire, Sint Eustatius and Saba"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Bosnia and Herzegovina"
-msgstr ""
-
 #. text in helpers.rs
 #. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
 msgid "Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once."
@@ -2387,21 +1943,6 @@ msgstr ""
 msgid "Both are open source. MDM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once."
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Botswana"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Bouvet Island"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Brazil"
-msgstr ""
-
 #. text in the Options window
 msgid "Bring back {names} as they were shipped: their names, file types and folders? Your own categories, General and Torrents stay as they are. Downloads already moved to General stay there."
 msgstr ""
@@ -2409,11 +1950,6 @@ msgstr ""
 #. text in the Options window
 #. Options → Export / Import settings: above Import from a file... and Paste text
 msgid "Bring settings from another Mister Download Manager: choose its file, or copy its text there and paste it here. You see every change before it is made."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "British Indian Ocean Territory"
 msgstr ""
 
 #. text in a dialog box; text in the Link grabber window; button in the Link grabber window; button in the Options window
@@ -2426,7 +1962,7 @@ msgstr ""
 msgid "Browse with the built-in browser"
 msgstr ""
 
-#. button in categories.rs; button in the Options window; button in partpack.rs
+#. button in categories.rs; button in partpack.rs
 #. the trailing ... means it opens a window: keep it
 msgid "Browse..."
 msgstr ""
@@ -2465,29 +2001,9 @@ msgstr ""
 msgid "Browser/System Integration"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Brunei"
-msgstr ""
-
 #. text in settingsnames.rs
 #. Import settings: the built-in categories the user renamed, gave other file types or deleted
 msgid "Built-in categories"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Bulgaria"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Burkina Faso"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Burundi"
 msgstr ""
 
 #. text in statswin.rs
@@ -2523,21 +2039,6 @@ msgstr ""
 msgid "by Link grabber"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Cabo Verde"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Cambodia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Cameroon"
-msgstr ""
-
 #. text in settingsio.rs
 #. Import settings: a setting whose new value this version can't read; the setting stays as it is
 msgid "Can't be read here: left as it is"
@@ -2553,12 +2054,7 @@ msgstr ""
 msgid "can't resume: a stop starts it over"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Canada"
-msgstr ""
-
-#. text in android/notices.rs; button in the Batch download window; text in batchphone.rs; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; button in extracting archives (a download's log, the Archive password window); text in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; text in phonebrowser.rs; text in phonedl.rs; text in phonekit.rs; text in phonesettings.rs; text in a download's progress window; button in the Refresh download address window; text in remote.rs; button in the Scheduler window; button in sharelimits.rs; text in sharelimits.rs; button in softgl.rs; button in the Add torrent window; button in torrentfiles.rs; text in torrentphone.rs; button in traypanel.rs; text in the Download video window; text in zipphone.rs; text in zippreview.rs
+#. text in android/notices.rs; button in the Batch download window; text in batchphone.rs; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Options window; text in phonebrowser.rs; text in phonedl.rs; text in phonekit.rs; text in phonesettings.rs; text in a download's progress window; button in the Refresh download address window; text in remote.rs; button in sharelimits.rs; text in sharelimits.rs; button in softgl.rs; button in the Add torrent window; button in torrentfiles.rs; text in torrentphone.rs; button in traypanel.rs; text in the Download video window; text in zipphone.rs; text in zippreview.rs
 #. button: stop downloading the update
 #. the phone's browser: a button, cancel
 msgid "Cancel"
@@ -2637,23 +2133,12 @@ msgstr ""
 msgid "Category properties"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Cayman Islands"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Central African Republic"
-msgstr ""
-
 #. text in phonebrowser.rs
 #. the phone's browser, the lock's sheet: the heading over the site's certificate's details
 msgid "Certificate"
 msgstr ""
 
 #. text in the Options window
-#. column title: SHA-256 certificate fingerprint
 msgid "Certificate (SHA-256)"
 msgstr ""
 
@@ -2683,16 +2168,6 @@ msgstr ""
 #. the phone's browser, the lock's sheet: how many certificates the chain has; {n} a number
 #. {n} = a number (keep the braces as they are)
 msgid "Certificates: {n}"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Chad"
-msgstr ""
-
-#. text in the Scheduler window
-#. link after "Windows' power options don't allow wake timers": opens Power Options' advanced settings, where it can be changed
-msgid "Change"
 msgstr ""
 
 #. text in the Options window
@@ -2735,19 +2210,9 @@ msgstr ""
 msgid "Check all"
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window, at the bottom: "Check feeds every [30] minutes"
-msgid "Check feeds every"
-msgstr ""
-
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in helpers.rs; text in helpersphone.rs; text in phoneoptions.rs; text in settingsnames.rs
 #. Helpers: button: look for newer versions of MDM's own helpers now, and install them
 msgid "Check for updates"
-msgstr ""
-
-#. checkbox in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. check box in the update window: look for a new version every time MDM starts
-msgid "Check for updates at every start"
 msgstr ""
 
 #. text in phonesystem.rs
@@ -2885,24 +2350,9 @@ msgstr ""
 msgid "Checksum warning"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Chile"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "China"
-msgstr ""
-
 #. text in remote.rs
 #. remote control page (on a phone): what the ".torrent file" button does (screen readers)
 msgid "Choose a .torrent file"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window: in the empty list of articles, under its title
-msgid "Choose a feed to see its articles."
 msgstr ""
 
 #. message or event log entry in the main window
@@ -2916,7 +2366,7 @@ msgstr ""
 msgid "Choose a JavaScript runtime (Node.js, Deno, QuickJS or Bun)"
 msgstr ""
 
-#. text in langpick.rs; text in setup.rs
+#. text in setup.rs
 msgid "Choose a language"
 msgstr ""
 
@@ -2940,10 +2390,6 @@ msgstr ""
 msgid "Choose the cookie file: until then, no cookies are used."
 msgstr ""
 
-#. text in langpick.rs
-msgid "Choose the language Mister Download Manager shows its windows in:"
-msgstr ""
-
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the title of the window, and the tooltip of the button, that pick a browser profile's folder
 msgid "Choose the profile's folder"
@@ -2959,16 +2405,10 @@ msgstr ""
 msgid "Choose the system's DNS, or another one, in Options → Connection → DNS."
 msgstr ""
 
-#. text in helpers.rs; text in the Options window
+#. text in helpers.rs
 #. file picker title; {name} = yt-dlp or ffmpeg
-#. file picker title; {name} = the program to choose (yt-dlp, ffmpeg, 7-Zip)
 #. {name} = a file name (keep the braces as they are)
 msgid "Choose {name}"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Christmas Island"
 msgstr ""
 
 #. button in the download list; button in the Options window; text in phonekit.rs
@@ -3006,23 +2446,6 @@ msgstr ""
 msgid "Click LuLu's icon in the menu bar → Rules → Show..., find Mister Download Manager, and edit its rule (Edit Rule) to Allow."
 msgstr ""
 
-#. message or event log entry in the main window; window title in cnl.rs
-#. title of the notice when Click'n'Load couldn't start
-#. window title: a web page used Click'n'Load (a link site's button that sends its links to this program)
-msgid "Click'n'Load"
-msgstr ""
-
-#. text in cnl.rs
-#. notice: Click'n'Load couldn't start; {port} is 9666; JDownloader is another download manager that uses the same port
-msgid "Click'n'Load can't start: another program (JDownloader?) is using port {port}. Close it, then turn Click'n'Load off and on again in Options."
-msgstr ""
-
-#. text in cnl.rs
-#. notice: Click'n'Load couldn't start; {error} the system's reason
-#. {error} = an error message (keep the braces as they are)
-msgid "Click'n'Load can't start: {error}"
-msgstr ""
-
 #. text in settingsnames.rs
 #. Import settings: the sites allowed or blocked from sending links by Click'n'Load
 msgid "Click'n'Load sites"
@@ -3042,7 +2465,7 @@ msgstr ""
 msgid "Clock:"
 msgstr ""
 
-#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); text in crashui.rs; button in a dialog box; text in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; text in minimode.rs; button in the Options window; text in phone.rs; text in phonebrowser.rs; text in phonekit.rs; button in rssdlg.rs; button in setup.rs; button in statswin.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
+#. text in the Checksum window; text in the main window (menus, toolbar, Categories pane); text in crashui.rs; button in a dialog box; text in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; text in minimode.rs; button in the Options window; text in phone.rs; text in phonebrowser.rs; text in phonekit.rs; button in setup.rs; button in statswin.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
 #. both verbs: Verify = check the file now; Close = close the window
 #. tooltip of the × that closes the Categories pane
 #. verb: closes this window
@@ -3082,11 +2505,6 @@ msgstr ""
 msgid "CN: {cn}"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Cocos (Keeling) Islands"
-msgstr ""
-
 #. text in remote.rs
 #. remote control page (on a phone): label of the pairing code's box (8 digits)
 msgid "Code"
@@ -3097,19 +2515,9 @@ msgstr ""
 msgid "Code:"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Colombia"
-msgstr ""
-
 #. window title in a dialog box; text in a dialog box
 #. what a screen reader calls the Columns dialog's list of the download list's columns
 msgid "Columns"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Comoros"
 msgstr ""
 
 #. text in the Options window
@@ -3148,11 +2556,6 @@ msgstr ""
 
 #. text in a dialog box; window title in a dialog box
 msgid "Confirm deletion of missing downloads"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Congo"
 msgstr ""
 
 #. text in phoneoptions.rs
@@ -3274,11 +2677,6 @@ msgstr ""
 msgid "contributors"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Cook Islands"
-msgstr ""
-
 #. text in settingsnames.rs
 #. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
 msgid "Cookie file for video sites"
@@ -3355,17 +2753,6 @@ msgstr ""
 msgid "Copy the address"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Costa Rica"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window: the selected feed's last fetch failed, with why
-#. {error} = an error message (keep the braces as they are)
-msgid "Could not be read: {error}"
-msgstr ""
-
 #. text in the Refresh download address window
 #. error in the Refresh download address window when checking a candidate link failed; {error} = the reason
 #. {error} = an error message (keep the braces as they are)
@@ -3406,22 +2793,10 @@ msgstr ""
 msgid "Couldn't check for updates: MDM tries again later"
 msgstr ""
 
-#. text in extracting archives (a download's log, the Archive password window)
-#. in a download's log: {name} is the archive's file name, {why} the reason
-#. {name} = a file name (keep the braces as they are)
-msgid "Couldn't extract {name}: {why}"
-msgstr ""
-
 #. message or event log entry in the main window
 #. a video's or gallery's log: MDM couldn't look for a newer yt-dlp (or gallery-dl); {name} = its name, {error} = why
 #. {name} = a file name; {error} = an error message (keep the braces as they are)
 msgid "Couldn't look for a newer {name}: {error}"
-msgstr ""
-
-#. text in archtest.rs
-#. in a download's log: {name} is the archive's file name, {why} the reason it wasn't tested (as after "Couldn't extract {name}: ")
-#. {name} = a file name (keep the braces as they are)
-msgid "Couldn't test {name}: {why}"
 msgstr ""
 
 #. text in phonesystem.rs
@@ -3447,21 +2822,6 @@ msgstr ""
 msgid "Create folder"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Croatia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Cuba"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Curaçao"
-msgstr ""
-
 #. text in the Options window
 msgid "Customize \"Download progress\" dialog"
 msgstr ""
@@ -3483,34 +2843,9 @@ msgstr ""
 msgid "Cut"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Cyprus"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Czech Republic"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Côte d'Ivoire"
-msgstr ""
-
-#. text in the Scheduler window; option (radio button) in the Scheduler window
-#. adverb: every day (the other choice is once, on a date)
-msgid "Daily"
-msgstr ""
-
 #. text in the download list (sizes, speeds, status)
 #. a download's status: its archive's test (Options → Archives) found it damaged. One short word: the list's Status column is narrow
 msgid "Damaged"
-msgstr ""
-
-#. window title in archtest.rs; text in archtest.rs
-#. window title: an archive (zip, 7z, rar) that was downloaded is damaged
-msgid "Damaged archive"
 msgstr ""
 
 #. text in android/notices.rs
@@ -3564,10 +2899,6 @@ msgstr ""
 msgid "Debrid service accounts"
 msgstr ""
 
-#. text in the Scheduler window
-msgid "December"
-msgstr ""
-
 #. text in standard windows
 #. a spin box's arrow, for screen readers: one less
 msgid "Decrease"
@@ -3591,7 +2922,7 @@ msgstr ""
 msgid "Default max. conn. number"
 msgstr ""
 
-#. text in the main window's messages (deleting downloads' files); text in a dialog box; button in a dialog box; button in the Options window; text in phonedl.rs; text in phonekit.rs; text in phoneoptions.rs; text in phonesystem.rs; button in rssdlg.rs; text in torrent downloads
+#. text in the main window's messages (deleting downloads' files); text in a dialog box; button in a dialog box; button in the Options window; text in phonedl.rs; text in phonekit.rs; text in phoneoptions.rs; text in phonesystem.rs; text in torrent downloads
 #. button: deletes the category
 #. verb: delete the item
 #. the phone's dialog's button: delete (the queue)
@@ -3601,11 +2932,6 @@ msgstr ""
 #. text in phonedl.rs
 #. the phone's ⋮ menu: delete every finished download (asks about their files, then Undo)
 msgid "Delete all completed"
-msgstr ""
-
-#. checkbox in the Link grabber window; text in grabberphone.rs
-#. Link grabber check box: after extracting, the archives go to the Recycle Bin
-msgid "Delete archives after extracting"
 msgstr ""
 
 #. text in a dialog box; window title in a dialog box
@@ -3637,7 +2963,7 @@ msgstr ""
 msgid "Delete missing"
 msgstr ""
 
-#. message or event log entry in the main window; text in phonesystem.rs; text in the Scheduler window
+#. message or event log entry in the main window; text in phonesystem.rs
 #. the phone's queue page: delete this queue (its downloads stay)
 msgid "Delete queue"
 msgstr ""
@@ -3653,8 +2979,7 @@ msgstr ""
 msgid "Delete the file too"
 msgstr ""
 
-#. message or event log entry in the main window; text in phonesystem.rs; text in the Scheduler window
-#. asked before deleting a queue; its downloads stay in the list
+#. message or event log entry in the main window; text in phonesystem.rs
 #. {queue} = a queue name such as "Main queue" (keep the braces as they are)
 msgid "Delete the queue \"{queue}\"? Its downloads stay in the list."
 msgstr ""
@@ -3686,11 +3011,6 @@ msgstr ""
 #. the phone's message after a download and its file were deleted, with Undo
 #. {name} = a file name (keep the braces as they are)
 msgid "Deleted \"{name}\" and its file"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Denmark"
 msgstr ""
 
 #. text in a dialog box
@@ -3749,15 +3069,6 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#. text in the Scheduler window
-msgid "displayed in the list of queues"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Djibouti"
-msgstr ""
-
 #. text in the settings; text in settingsnames.rs
 #. a way of asking a DNS, in its name in messages: "Cloudflare (DNS over HTTPS)"
 msgid "DNS over HTTPS"
@@ -3804,16 +3115,6 @@ msgstr ""
 msgid "Documents"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Dominica"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Dominican Republic"
-msgstr ""
-
 #. button in extension.rs
 #. button in the browser extension's window: stop offering it at each start
 msgid "Don't ask again"
@@ -3841,7 +3142,7 @@ msgstr ""
 msgid "Don't show this again"
 msgstr ""
 
-#. checkbox in a dialog box; checkbox in extracting archives (a download's log, the Archive password window); text in extracting archives (a download's log, the Archive password window)
+#. checkbox in a dialog box
 msgid "Don't show this dialog again"
 msgstr ""
 
@@ -3904,7 +3205,7 @@ msgstr ""
 msgid "Download button: always full"
 msgstr ""
 
-#. text in android/notices.rs; window title in a dialog box; text in a dialog box; text in the Options window
+#. text in android/notices.rs; window title in a dialog box; text in a dialog box; text in settingsnames.rs
 msgid "Download complete"
 msgstr ""
 
@@ -3919,7 +3220,11 @@ msgstr ""
 msgid "Download complete is snoozed until {time}"
 msgstr ""
 
-#. text in android/notices.rs; text in the Options window
+#. text in filecollision.rs
+msgid "Download error"
+msgstr ""
+
+#. text in android/notices.rs; text in settingsnames.rs
 #. a notification's title: a download that failed (its name under it)
 msgid "Download failed"
 msgstr ""
@@ -3972,8 +3277,7 @@ msgstr ""
 msgid "Download later, a few at a time, on a schedule."
 msgstr ""
 
-#. window title in a dialog box; text in a dialog box; text in the Options window; checkbox in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
-#. the Scheduler's page (and checkbox) that caps how much is downloaded in a time
+#. text in phoneoptions.rs; text in settingsnames.rs
 msgid "Download limits"
 msgstr ""
 
@@ -3985,12 +3289,6 @@ msgstr ""
 #. text in phonebrowser.rs
 #. the phone's browser: a link's long-press sheet: download it with MDM
 msgid "Download link"
-msgstr ""
-
-#. text in the Scheduler's download limits
-#. {mb} and {hours} are input boxes, drawn where they stand in the translation; keep the one line break: the second line sits under the first box
-#. {mb} = a number of megabytes; {hours} = a number of hours (keep the braces as they are)
-msgid "Download no more than {mb} MBytes\nevery {hours} hours"
 msgstr ""
 
 #. button in gallerydlg.rs; button in the Add torrent window; text in the Download video window
@@ -4028,11 +3326,6 @@ msgstr ""
 #. text in settingsnames.rs
 #. Import settings: a download's progress window opens minimized, on the taskbar
 msgid "Download progress: start minimized"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window: the tab of the rules that add articles by themselves
-msgid "Download rules"
 msgstr ""
 
 #. text in the Options window
@@ -4079,20 +3372,8 @@ msgstr ""
 msgid "Download {choice} · {size}"
 msgstr ""
 
-#. text in the Scheduler window
-#. {files} is a number box (with up/down arrows), drawn where it stands in the translation
-msgid "Download {files} files at the same time"
-msgstr ""
-
-#. button in rssdlg.rs
-#. RSS feeds window: add the selected article's torrent (opens Add torrent)
-#. the trailing ... means it opens a window: keep it
-msgid "Download..."
-msgstr ""
-
 #. text in phonetorrent.rs; text in a download's progress window
 #. label before the amount received so far
-#. column title: bytes this connection received
 msgid "Downloaded"
 msgstr ""
 
@@ -4170,12 +3451,6 @@ msgstr ""
 msgid "Downloading Microsoft's {kb}... {percent}%"
 msgstr ""
 
-#. text in archtest.rs
-#. in a download's log: after its archive test found damaged files, only their bytes are downloaded again from the same server; {size} like "1.20 MB"
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-msgid "Downloading the damaged parts again ({size})"
-msgstr ""
-
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates, while Update now downloads; {percent} like "42%"
 msgid "Downloading the update... {percent}"
@@ -4201,11 +3476,6 @@ msgstr ""
 #. tab title: download settings
 #. the phone's browser's menu: back to MDM's downloads
 msgid "Downloads"
-msgstr ""
-
-#. text in the Scheduler window
-#. Scheduler → Files in the queue: in the empty list, under its title
-msgid "Downloads added to this queue show here."
 msgstr ""
 
 #. text in phonesystem.rs
@@ -4242,25 +3512,6 @@ msgstr ""
 #. message or event log entry in the main window
 #. the phone's empty Downloading filter: under its title
 msgid "Downloads show here while they run."
-msgstr ""
-
-#. text in a dialog box
-#. {time} = a time of day (keep the braces as they are)
-msgid "Downloads stopped and will resume automatically at {time}."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "DR Congo"
-msgstr ""
-
-#. text in droptarget.rs
-#. the drop target's tooltip on macOS and Linux (they hand over files only)
-msgid "Drag .torrent files or lists of addresses here"
-msgstr ""
-
-#. text in droptarget.rs
-msgid "Drag links here to download them"
 msgstr ""
 
 #. text in a dialog box
@@ -4311,11 +3562,6 @@ msgstr ""
 msgid "Each video's original"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Ecuador"
-msgstr ""
-
 #. button in the Options window
 #. verb: edit the item
 msgid "Edit"
@@ -4348,16 +3594,6 @@ msgstr ""
 #. verb: edit the item
 #. the trailing ... means it opens a window: keep it
 msgid "Edit..."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Egypt"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "El Salvador"
 msgstr ""
 
 #. button in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -4405,10 +3641,6 @@ msgstr ""
 msgid "Enter a magnet link or choose a .torrent file"
 msgstr ""
 
-#. text in the Scheduler window
-msgid "Enter a name for the new queue that will be"
-msgstr ""
-
 #. text in sharelimits.rs
 #. Share limits: a minutes box holds no whole number above 0
 msgid "Enter a number of minutes above 0"
@@ -4433,30 +3665,6 @@ msgstr ""
 msgid "Enter new address to download"
 msgstr ""
 
-#. window title in the Scheduler window
-msgid "Enter queue name"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: which episodes to take (season x episode)
-msgid "Episodes:"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: the episode filter can't be read
-msgid "Episodes: like 1x2;1x5-8;2x1- (season x episode)"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Equatorial Guinea"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Eritrea"
-msgstr ""
-
 #. text in a dialog box; item in the Categories tree in the download list; value in a column's filter list in the download list; text in the download list (sizes, speeds, status); text in phonetorrent.rs; text in a download's progress window; text in remote.rs
 #. in Download File Info, where the size goes: the address didn't answer
 #. a download's status (state it is in, not a command)
@@ -4468,25 +3676,6 @@ msgstr ""
 #. a download's status: it failed, with the reason
 #. {error} = an error message (keep the braces as they are)
 msgid "Error: {error}"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Estonia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Eswatini"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Ethiopia"
-msgstr ""
-
-#. text in the Options window
-msgid "Event"
 msgstr ""
 
 #. text in the Options window
@@ -4563,15 +3752,6 @@ msgstr ""
 msgid "Exit MDM when all downloads finish"
 msgstr ""
 
-#. checkbox in a download's progress window; checkbox in the Scheduler window
-msgid "Exit Mister Download Manager when done"
-msgstr ""
-
-#. text in a dialog box
-#. button, the Exit when done window's countdown (#2487): MDM exits at once
-msgid "Exit now"
-msgstr ""
-
 #. text in the Checksum window
 msgid "Expected checksum (MD5, SHA-1, SHA-256, SHA-512 or CRC32):"
 msgstr ""
@@ -4588,7 +3768,6 @@ msgid "Experimental: built from the services' public API documentation, not yet 
 msgstr ""
 
 #. text in the Options window; text in phoneoptions.rs
-#. Allowed certificates table: short reason label
 msgid "Expired"
 msgstr ""
 
@@ -4639,7 +3818,7 @@ msgstr ""
 msgid "Export..."
 msgstr ""
 
-#. text in the Options window; text in settingsnames.rs
+#. text in settingsnames.rs
 msgid "Extend the availability of Manifest 2 Chrome extensions"
 msgstr ""
 
@@ -4647,40 +3826,12 @@ msgstr ""
 msgid "Extensions separated by spaces, for example MP4 MKV R0*"
 msgstr ""
 
-#. button in extracting archives (a download's log, the Archive password window); text in extracting archives (a download's log, the Archive password window); text in phonedl.rs
-#. button: extract the archive with the password typed
-msgid "Extract"
-msgstr ""
-
-#. checkbox in the Options window; text in phoneoptions.rs; text in settingsnames.rs
-#. Options → Archives check box (a Link grabber package has its own "Extract when done")
+#. text in phoneoptions.rs; text in settingsnames.rs
 msgid "Extract archives when their download completes"
 msgstr ""
 
-#. text in the Options window
-#. Options → Archives check box, greyed: HatchZip (a program's name, hatchzip.dev its site) isn't installed
-msgid "Extract in place with HatchZip (hatchzip.dev, not installed)"
-msgstr ""
-
-#. text in the Options window; text in settingsnames.rs
-#. Options → Archives check box: HatchZip (a program's name) removes the archive while extracting it, so only the extracted files need disk space
+#. text in settingsnames.rs
 msgid "Extract in place with HatchZip: only the files need room"
-msgstr ""
-
-#. text in the Link grabber window; text in grabberphone.rs
-#. Link grabber check box: extract the package's archives once they are downloaded
-msgid "Extract when done"
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. the trailing ... means it is still going on: keep it
-msgid "Extracting the archive..."
-msgstr ""
-
-#. message or event log entry in the main window
-#. a download's status: its archive is being extracted (#37)
-#. the trailing ... means it is still going on: keep it
-msgid "Extracting..."
 msgstr ""
 
 #. text in phone.rs
@@ -4693,21 +3844,6 @@ msgstr ""
 #. label over the list of the downloads of the group that failed
 #. Statistics window, Reliability: downloads that failed in the period (each failure counts)
 msgid "Failed:"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Falkland Islands"
-msgstr ""
-
-#. text in whereis.rs
-#. how far a download's server is, by its round trip (over 150 ms)
-msgid "far"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Faroe Islands"
 msgstr ""
 
 #. text in phonesystem.rs
@@ -4730,25 +3866,6 @@ msgstr ""
 msgid "Fastest first"
 msgstr ""
 
-#. text in the Scheduler window
-msgid "February"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window: label before the box where a feed's web address is typed
-msgid "Feed address:"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window: the tab of the feeds and their articles
-msgid "Feeds"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: the feeds the rule watches
-msgid "Feeds:"
-msgstr ""
-
 #. text in the Add torrent window
 #. Torrent settings, under the blocklist's address
 msgid "Fetched again every 7 days. Changes apply when no torrent is running."
@@ -4767,11 +3884,6 @@ msgstr ""
 #. text in playlistdlg.rs
 #. hover text over the file name template of a playlist's videos; keep the fields in braces as they are
 msgid "Fields: {number} {title} {channel} {date} {id}, with any text between them"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Fiji"
 msgstr ""
 
 #. text in a download's Properties window
@@ -4794,7 +3906,7 @@ msgstr ""
 msgid "File managers show where the files marked this way came from. Unticked, no download is marked."
 msgstr ""
 
-#. text in a download's progress window; text in the Scheduler window
+#. text in a download's progress window
 #. Zip preview's column: the file's name (its path inside the ZIP)
 msgid "File Name"
 msgstr ""
@@ -4867,10 +3979,6 @@ msgstr ""
 msgid "Files go to: {folder}"
 msgstr ""
 
-#. text in the Scheduler window; tab in the Scheduler window
-msgid "Files in the queue"
-msgstr ""
-
 #. text in the Add torrent window
 #. Excluded names: above the multi-line box; keep *.lnk and *.exe as they are
 msgid "Files named like these start unticked (*.lnk, *.exe), one a line:"
@@ -4895,11 +4003,6 @@ msgstr ""
 #. button in the Find window; text in phonesettings.rs
 #. verb: button that starts the search
 msgid "Find"
-msgstr ""
-
-#. text in the Options window
-#. Options → Archives: button, shown once a 7-Zip program was chosen with "Use another program...": go back to the 7-Zip MDM finds on the computer by itself
-msgid "Find 7-Zip automatically"
 msgstr ""
 
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -4976,11 +4079,6 @@ msgstr ""
 #. text in the download list (sizes, speeds, status)
 #. a video download's status once every byte is in, during the video tool's last steps
 msgid "Finishing…"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Finland"
 msgstr ""
 
 #. text in netcheck.rs
@@ -5085,10 +4183,6 @@ msgstr ""
 msgid "For your Windows account only. Another app chosen in \"Open with\" stays first."
 msgstr ""
 
-#. checkbox in a download's progress window; checkbox in the Scheduler window
-msgid "Force processes to terminate"
-msgstr ""
-
 #. text in remote.rs
 #. remote control page (on a phone): menu command: unpair this phone or computer from MDM
 msgid "Forget this device"
@@ -5107,16 +4201,6 @@ msgstr ""
 #. text in the Options window
 #. Options → Remote → Send to devices: label above the list of MDMs found on the local network (not paired yet)
 msgid "Found on this network:"
-msgstr ""
-
-#. text in the Scheduler window
-#. Friday, as short as a calendar's column head (two letters in English)
-msgid "Fr"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "France"
 msgstr ""
 
 #. text in debrid.rs
@@ -5143,25 +4227,6 @@ msgstr ""
 #. Download File Info, under the file's size: the free space in the folder it is saved to; {size} a size ("12.3 GB")
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 msgid "Free: {size}"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "French Guiana"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "French Polynesia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "French Southern Territories"
-msgstr ""
-
-#. text in the Scheduler window
-msgid "Friday"
 msgstr ""
 
 #. text in videophone.rs
@@ -5203,7 +4268,6 @@ msgid "from a page (yt-dlp)"
 msgstr ""
 
 #. message or event log entry in the main window
-#. where a download came from (its Properties): a phone or computer paired in Options → Remote
 #. where a download came from (its Properties): a file a paired phone or computer handed over
 msgid "from a paired device"
 msgstr ""
@@ -5235,6 +4299,11 @@ msgstr ""
 #. text in phonesystem.rs
 #. the phone's first start: under "Share a link to it"
 msgid "From any app, Share a link and choose Mister Download Manager."
+msgstr ""
+
+#. message or event log entry in the main window
+#. where a download came from: local automation or a paired device
+msgid "from automation"
 msgstr ""
 
 #. option (radio button) in the Options window
@@ -5288,11 +4357,6 @@ msgstr ""
 msgid "Full"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Gabon"
-msgstr ""
-
 #. text in stats.rs
 #. Statistics window: a kind of download: image galleries (gallery-dl)
 msgid "Galleries"
@@ -5332,31 +4396,11 @@ msgstr ""
 msgid "gallery-dl {version}, built into the app"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Gambia"
-msgstr ""
-
 #. message or event log entry in the main window; text in the download list (sizes, speeds, status); text in the Options window; text in phonesettings.rs; text in phonetorrent.rs; text in a download's progress window
 #. category name: files of no particular kind
 #. tab title: general settings
 #. tab title: general information
 msgid "General"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Georgia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Germany"
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. button: opens 7-Zip's website (7-Zip is a program's name)
-msgid "Get 7-Zip"
 msgstr ""
 
 #. text in phonesystem.rs
@@ -5390,16 +4434,6 @@ msgstr ""
 msgid "Getting torrent info..."
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Ghana"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Gibraltar"
-msgstr ""
-
 #. text in helpers.rs; text in helpersphone.rs
 #. Helpers: button: use the previous version of a helper again (if the new one misbehaves); {version} = that version
 #. {version} = a version number (keep the braces as they are)
@@ -5427,73 +4461,9 @@ msgstr ""
 msgid "Google Drive won't give this file now: {message} (signing in to Google in your browser often helps; otherwise, try again later)"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Greece"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Greenland"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Grenada"
-msgstr ""
-
 #. text in phonebrowser.rs
 #. the phone's browser: a button in the tab switcher, show the tabs as a grid
 msgid "Grid"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Guadeloupe"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Guam"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Guatemala"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Guernsey"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Guinea"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Guinea-Bissau"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Guyana"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Haiti"
-msgstr ""
-
-#. checkbox in a download's progress window; checkbox in the Scheduler window
-msgid "Hang up modem when done"
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. in a download's log: HatchZip (a program's name) extracted the archive in place, removing it as it went
-msgid "HatchZip extracted it in place: the archive was removed as its files came out"
 msgstr ""
 
 #. text in a download's progress window
@@ -5509,11 +4479,6 @@ msgstr ""
 #. text in phoneoptions.rs
 #. the phone's Site rule: the request headers it adds, one "Name: value" a line
 msgid "Headers (one \"Name: value\" a line)"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Heard Island and McDonald Islands"
 msgstr ""
 
 #. button in the Options window; text in phoneoptions.rs; text in phonesystem.rs; text in startcheck.rs
@@ -5537,11 +4502,6 @@ msgstr ""
 #. button in Download video: where MDM takes yt-dlp and ffmpeg from
 #. the trailing ... means it opens a window: keep it
 msgid "Helpers..."
-msgstr ""
-
-#. text in the queues
-#. what the computer does when the queue is done (verb: hibernate it)
-msgid "Hibernate"
 msgstr ""
 
 #. message or event log entry in the main window
@@ -5574,7 +4534,7 @@ msgstr ""
 msgid "Hide to the notification area"
 msgstr ""
 
-#. checkbox in the Link grabber window; text in the Link grabber window; text in grabberphone.rs; checkbox in the Options window; text in phoneoptions.rs; text in settingsnames.rs
+#. checkbox in the Link grabber window; text in the Link grabber window; text in grabberphone.rs; text in phoneoptions.rs; text in settingsnames.rs
 #. Link grabber check box (IDM's "Hide HTML files"): links to web pages are not shown
 msgid "Hide web pages"
 msgstr ""
@@ -5603,16 +4563,6 @@ msgstr ""
 #. the phone's Settings → Browser: the page a new tab opens
 #. the phone's browser's settings: the page new tabs open
 msgid "Home page"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Honduras"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Hong Kong"
 msgstr ""
 
 #. text in phoneoptions.rs
@@ -5646,11 +4596,6 @@ msgstr ""
 msgid "How to Add the extension to {name}"
 msgstr ""
 
-#. text in the Scheduler window
-#. link after why the computer can't be woken (Linux, macOS): opens the guide's page that shows how an administrator can allow it
-msgid "How to allow it"
-msgstr ""
-
 #. button in the Options window
 #. button in Test browser integration: open the help page's section for the problem
 msgid "How to fix it"
@@ -5670,18 +4615,8 @@ msgstr ""
 msgid "https"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Hungary"
-msgstr ""
-
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 msgid "I download with Mister Download Manager: fast, free, and it looks like the download manager you already know. {link}"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Iceland"
 msgstr ""
 
 #. text in the Options window; text in settingsnames.rs
@@ -5824,18 +4759,7 @@ msgstr ""
 msgid "Increase"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "India"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Indonesia"
-msgstr ""
-
 #. text in a download's progress window
-#. column title: what the connection is doing
 msgid "Info"
 msgstr ""
 
@@ -5847,11 +4771,6 @@ msgstr ""
 #. text in the Download video window
 #. the phone's Download video page: Instagram gave nothing, which it does both when it wants the viewer signed in and when it limits requests for a while
 msgid "Instagram didn't give this video: it may want you signed in, or it is limiting requests for a while. Sign in with MDM's browser, or look it up again later."
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. in the "7-Zip needed" window, under why
-msgid "Install 7-Zip (free), then right-click the download and choose Extract."
 msgstr ""
 
 #. text in winupdate.rs
@@ -5889,11 +4808,6 @@ msgstr ""
 msgid "Install what's missing from your distribution's packages."
 msgstr ""
 
-#. text in extracting archives (a download's log, the Archive password window)
-#. in the "7-Zip needed" window, under why (Linux: 7-Zip comes from the distribution's packages, named 7zip or p7zip)
-msgid "Install your system's 7zip (or p7zip) package, then right-click the download and choose Extract."
-msgstr ""
-
 #. text in helpers.rs; text in the Download video window
 #. button: download and install the yt-dlp program
 msgid "Install yt-dlp"
@@ -5926,13 +4840,16 @@ msgstr ""
 msgid "Interface size"
 msgstr ""
 
-#. text in the Options window; text in phoneoptions.rs
-#. Options → Archives: where extracted files go
+#. text in phoneoptions.rs
 msgid "Into a folder named after it, when it holds several things"
 msgstr ""
 
 #. text in a dialog box
 msgid "Invalid address"
+msgstr ""
+
+#. text in filecollision.rs
+msgid "Invalid destination"
 msgstr ""
 
 #. text in phonefiletree.rs
@@ -5943,31 +4860,6 @@ msgstr ""
 #. text in the Options window
 #. Options → DNS over HTTPS: label before the server's IP addresses, which may be left empty
 msgid "IP addresses (optional):"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Iran"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Iraq"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Ireland"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Isle of Man"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Israel"
 msgstr ""
 
 #. text in phonebrowser.rs
@@ -6026,34 +4918,14 @@ msgstr ""
 msgid "It holds request headers or cookies (private data, sign-ins) from the computer it was exported on: they are used for this download only."
 msgstr ""
 
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: ")
-msgid "it holds too many files or folders"
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: ")
-msgid "it is damaged, or not the archive its name says"
-msgstr ""
-
 #. text in a dialog box; text in phonedl.rs
 #. the phone's delete sheet: under "Delete the file too"
 msgid "It is deleted from this phone"
 msgstr ""
 
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: ")
-msgid "it is not an archive MDM extracts"
-msgstr ""
-
 #. message or event log entry in the main window
 #. Send to device: why it was not sent: the address isn't on the local network
 msgid "it is not on the local network."
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: ")
-msgid "it needs a password"
 msgstr ""
 
 #. text in the Options window
@@ -6073,11 +4945,6 @@ msgstr ""
 
 #. text in the Options window
 msgid "It shows no code now. Click Pair a device there first."
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
-msgid "it stopped partway. The files extracted so far are in {folder}, the rest is still in the archive: Extract continues"
 msgstr ""
 
 #. message or event log entry in the main window
@@ -6116,35 +4983,14 @@ msgstr ""
 msgid "It uses at most half of your upload speed, so browsing and calls stay fast."
 msgstr ""
 
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: ")
-msgid "it was stopped"
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: "); sizes like "4.00 GB"
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-msgid "it would write {size}, more than the {limit} there is room or reason for"
-msgstr ""
-
 #. text in the Batch download window
 #. \\n starts a new line: break lines where they fit the translation
 msgid "It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to MDM download queue. Use the asterisk wildcard for the file name pattern."
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Italy"
-msgstr ""
-
 #. text in partpack.rs
 #. Import unfinished download refuses the file: its address isn't http, https or ftp (a file: or javascript: address, for example)
 msgid "Its address isn't a web or FTP address (http, https, ftp), so it isn't imported."
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window: in the empty list of articles of a feed not read yet
-msgid "Its articles show here once the feed is read."
 msgstr ""
 
 #. message or event log entry in the main window
@@ -6164,12 +5010,6 @@ msgstr ""
 #. text in phonesystem.rs
 #. the phone's first start: under "Browse with the built-in browser"
 msgid "Its downloads and videos come straight here, with ads blocked."
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); HatchZip took its files out (the archive is gone), but moving them stopped: {to} holds those moved, {left} the others, {error} the system's reason
-#. {error} = an error message (keep the braces as they are)
-msgid "its files came out, but moving them stopped ({error}). Those moved are in {to}, the others still in {left}; nothing was deleted"
 msgstr ""
 
 #. text in errors.rs
@@ -6228,50 +5068,13 @@ msgstr ""
 msgid "Its sizes don't add up (the parts it lists don't match the data in it), so it isn't imported."
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Jamaica"
-msgstr ""
-
-#. text in the Scheduler window
-msgid "January"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Japan"
-msgstr ""
-
 #. text in helpers.rs
 #. Video helpers: the row of the JavaScript runtime (Node.js, Deno...) yt-dlp needs for YouTube's videos
 msgid "JavaScript runtime (for YouTube)"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Jersey"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Jordan"
-msgstr ""
-
-#. text in the Scheduler window
-msgid "July"
-msgstr ""
-
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 msgid "Jump to the download whose name starts with it"
-msgstr ""
-
-#. text in the Scheduler window
-msgid "June"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Kazakhstan"
 msgstr ""
 
 #. text in phonesettings.rs
@@ -6312,11 +5115,6 @@ msgstr ""
 msgid "Keep the one in the list, resumed if unfinished"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Kenya"
-msgstr ""
-
 #. text in statswin.rs
 #. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
 msgid "Kept on this computer only."
@@ -6346,32 +5144,12 @@ msgstr ""
 msgid "Keys..."
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Kiribati"
-msgstr ""
-
 #. text in a download's Properties window
 #. Properties, where a download's server is: not seen yet (it hasn't run)
 msgid "known once it has run"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Kosovo"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Kuwait"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Kyrgyzstan"
-msgstr ""
-
-#. text in langpick.rs; text in phonekit.rs; text in phonesettings.rs; text in phonesystem.rs; text in settingsnames.rs; text in setup.rs
+#. text in phonekit.rs; text in phonesettings.rs; text in phonesystem.rs; text in settingsnames.rs; text in setup.rs
 #. window title (the interface language)
 msgid "Language"
 msgstr ""
@@ -6379,16 +5157,6 @@ msgstr ""
 #. text in settingsnames.rs
 #. Import settings: the subtitles' languages last chosen (codes such as en, de; "all" for every one)
 msgid "Languages"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Laos"
-msgstr ""
-
-#. message or event log entry in the main window
-#. RSS: a feed bigger than MDM reads (5 MB)
-msgid "larger than a feed can be"
 msgstr ""
 
 #. text in statswin.rs
@@ -6436,11 +5204,6 @@ msgstr ""
 msgid "Later"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Latvia"
-msgstr ""
-
 #. text in the Options window; text in settingsnames.rs
 msgid "Launch Mister Download Manager on startup"
 msgstr ""
@@ -6454,16 +5217,6 @@ msgstr ""
 #. a torrent's files: a button that leaves out every file the search shows
 #. the phone's torrent files: a button that leaves out every file the search and the kind filter show
 msgid "Leave these out"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Lebanon"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Lesotho"
 msgstr ""
 
 #. message or event log entry in the main window
@@ -6501,23 +5254,8 @@ msgstr ""
 msgid "Letters"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Liberia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Libya"
-msgstr ""
-
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 msgid "Licenses and credits"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Liechtenstein"
 msgstr ""
 
 #. text in phonesettings.rs
@@ -6576,8 +5314,7 @@ msgstr ""
 msgid "Line {line}: write a header as Name: value"
 msgstr ""
 
-#. message or event log entry in the main window; window title in the Link grabber window; text in grabberphone.rs; group box title in the Options window; text in phonedl.rs; text in phonesettings.rs
-#. Options → Archives: group box title
+#. message or event log entry in the main window; window title in the Link grabber window; text in grabberphone.rs; text in phonedl.rs; text in phonesettings.rs
 msgid "Link grabber"
 msgstr ""
 
@@ -6641,11 +5378,6 @@ msgstr ""
 msgid "Lists of addresses"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Lithuania"
-msgstr ""
-
 #. text in playlistdlg.rs; text in playlistphone.rs
 #. button in Download video for a channel: list its next videos
 msgid "Load more"
@@ -6677,8 +5409,7 @@ msgstr ""
 msgid "Look"
 msgstr ""
 
-#. checkbox in the Options window; text in phoneoptions.rs; text in settingsnames.rs
-#. Options → Archives → Link grabber check box (IDM's Download all links looks every link up)
+#. text in phoneoptions.rs; text in settingsnames.rs
 msgid "Look links up when they arrive (name, size, online)"
 msgstr ""
 
@@ -6741,20 +5472,10 @@ msgstr ""
 msgid "Looking..."
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Luxembourg"
-msgstr ""
-
 #. text in filetreeview.rs
 #. a torrent's files, right-click menu: give the highlighted files (and folders) the highest download priority
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgid "Ma&ximum"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Macau"
 msgstr ""
 
 #. text in the Options window
@@ -6770,11 +5491,6 @@ msgstr ""
 #. text in extension.rs
 #. a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write {browser}'s folder (where the browser finds MDM's helper); {browser} is a browser's name
 msgid "macOS keeps Mister Download Manager out of {browser}'s folder."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Madagascar"
 msgstr ""
 
 #. text in the Link grabber window
@@ -6804,31 +5520,6 @@ msgstr ""
 msgid "Making the report readable: fetching the symbols ({done} of {total} MB)…"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Malawi"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Malaysia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Maldives"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Mali"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Malta"
-msgstr ""
-
 #. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 msgid "Manual proxy/socks configuration"
 msgstr ""
@@ -6843,22 +5534,8 @@ msgstr ""
 msgid "Map the port on the router (UPnP)"
 msgstr ""
 
-#. text in the Scheduler window
-msgid "March"
-msgstr ""
-
 #. checkbox in the Options window; text in settingsnames.rs
 msgid "Mark downloaded files as coming from the internet"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Marshall Islands"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Martinique"
 msgstr ""
 
 #. checkbox in the Find window
@@ -6867,16 +5544,6 @@ msgstr ""
 
 #. checkbox in the Find window
 msgid "Match whole string only"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Mauritania"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Mauritius"
 msgstr ""
 
 #. group box title in the Options window
@@ -6905,16 +5572,6 @@ msgstr ""
 #. text in a download's progress window
 #. a torrent's progress window, Speed Limiter tab: label above the upload speed box
 msgid "Maximum upload speed:"
-msgstr ""
-
-#. text in the Scheduler window
-#. the month (the fifth of the year)
-msgid "May"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Mayotte"
 msgstr ""
 
 #. text in the Options window
@@ -7153,11 +5810,6 @@ msgstr ""
 msgid "Measured: {speed}. Torrents upload at most {cap}."
 msgstr ""
 
-#. text in whereis.rs
-#. how far a download's server is, by its round trip (60 to 150 ms)
-msgid "medium"
-msgstr ""
-
 #. text in minimode.rs; text in phonebrowser.rs
 #. the phone's browser: a button, its menu
 msgid "Menu"
@@ -7195,16 +5847,6 @@ msgstr ""
 msgid "Mesa's software renderer is installed. MDM draws with it from its next start."
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Mexico"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Micronesia"
-msgstr ""
-
 #. text in minimode.rs; text in the tray icon's menu
 #. mini mode (#2689): a small window of the running downloads, its title (also the View menu's and the tray menu's item)
 msgid "Mini mode"
@@ -7224,8 +5866,7 @@ msgstr ""
 msgid "Minimized, the window waits on the taskbar and doesn't take the focus."
 msgstr ""
 
-#. text in phonesettings.rs; text in rssdlg.rs; text in sharelimits.rs; text in the Add torrent window
-#. RSS feeds window: the unit after the minutes box
+#. text in phonesettings.rs; text in sharelimits.rs; text in the Add torrent window
 #. Torrent settings: the unit after the minutes box
 msgid "minutes"
 msgstr ""
@@ -7290,8 +5931,7 @@ msgstr ""
 msgid "Mister Download Manager closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
 msgstr ""
 
-#. text in the Options window
-#. window title: the Options window
+#. window title in the Options window
 msgid "Mister Download Manager Configuration"
 msgstr ""
 
@@ -7302,17 +5942,6 @@ msgstr ""
 #. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. crash report window heading: an internal error, MDM still running
 msgid "Mister Download Manager hit an internal error"
-msgstr ""
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-msgid "Mister Download Manager is downloading"
-msgstr ""
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-msgid "Mister Download Manager is running the queue \"{queue}\""
 msgstr ""
 
 #. text in setup.rs
@@ -7327,12 +5956,6 @@ msgstr ""
 
 #. text in crashui.rs
 msgid "Mister Download Manager stopped responding for a while"
-msgstr ""
-
-#. text in a dialog box
-#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps MDM open
-#. {n} = a number (keep the braces as they are)
-msgid "Mister Download Manager will exit in {n} seconds."
 msgstr ""
 
 #. text in the Options window
@@ -7366,11 +5989,6 @@ msgstr ""
 msgid "MKV keeps every sound and subtitle track as it comes, without converting; MP4 plays on more devices"
 msgstr ""
 
-#. text in the Scheduler window
-#. Monday, as short as a calendar's column head (two letters in English)
-msgid "Mo"
-msgstr ""
-
 #. text in phone.rs
 #. the phone's Home page: the phone is on its carrier's data, counted by the plan
 msgid "Mobile data"
@@ -7381,38 +5999,13 @@ msgstr ""
 msgid "Modified"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Moldova"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Monaco"
-msgstr ""
-
-#. text in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
+#. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 msgid "Monday"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Mongolia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Montenegro"
 msgstr ""
 
 #. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 #. a date's order: month first (10/30/2026)
 msgid "Month, day, year"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Montserrat"
 msgstr ""
 
 #. text in remote.rs
@@ -7427,11 +6020,6 @@ msgstr ""
 #. text in phonebrowser.rs
 #. the phone's browser: Video found's sheet: open Download video for the page's qualities and formats (yt-dlp)
 msgid "More qualities and formats"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Morocco"
 msgstr ""
 
 #. text in statswin.rs
@@ -7467,7 +6055,7 @@ msgstr ""
 msgid "Move between the toolbar, the categories and the download list"
 msgstr ""
 
-#. text in a dialog box; text in the Scheduler window
+#. text in a dialog box
 #. button in the Columns dialog: move the selected column one place towards the end of the list
 msgid "Move down"
 msgstr ""
@@ -7494,9 +6082,8 @@ msgstr ""
 msgid "Move to queue"
 msgstr ""
 
-#. text in a dialog box; text in the Scheduler window
+#. text in a dialog box
 #. button in the Columns dialog: move the selected column one place towards the start of the list
-#. tooltip of an icon button in the Scheduler's list of files
 msgid "Move up"
 msgstr ""
 
@@ -7534,11 +6121,6 @@ msgstr ""
 msgid "Moving..."
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Mozambique"
-msgstr ""
-
 #. text in the Download video window; text in videophone.rs
 #. why "Embed chapters" is greyed in Download video: the choice is a sound converted to MP3, Opus or FLAC, which MDM saves without chapters
 msgid "MP3, Opus and FLAC files are saved without chapters"
@@ -7558,16 +6140,6 @@ msgstr ""
 msgid "Music: {folder}"
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: words the article's title must contain
-msgid "Must contain:"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: words that make the rule skip an article
-msgid "Must not contain:"
-msgstr ""
-
 #. text in settingsnames.rs
 #. Import settings: Options → Regional: dates and times written the way chosen below
 msgid "My own way"
@@ -7577,17 +6149,12 @@ msgstr ""
 msgid "My own way:"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Myanmar"
-msgstr ""
-
 #. text in a download's progress window
 #. column title: connection number (abbreviation of Number)
 msgid "N."
 msgstr ""
 
-#. message or event log entry in the main window; text in filetreeview.rs; text in the Link grabber window; text in phonesystem.rs; text in a download's Properties window; text in settingsnames.rs; text in torrentfiles.rs
+#. text in filetreeview.rs; text in the Link grabber window; text in phonesystem.rs; text in a download's Properties window; text in settingsnames.rs; text in torrentfiles.rs
 #. the phone's dialog: a queue's name
 #. a request header's name (X-Token), in its form on a phone
 msgid "Name"
@@ -7613,30 +6180,14 @@ msgstr ""
 msgid "Name, *.srt or /regex/"
 msgstr ""
 
-#. text in categories.rs; text in the Link grabber window; text in rssdlg.rs
+#. text in categories.rs; text in the Link grabber window
 #. Link grabber: the package's name (a label before its box)
-#. RSS feeds window, Download rules: the rule's name
 msgid "Name:"
 msgstr ""
 
 #. text in the Options window
 #. Options → DNS settings: what the DNS choice covers and what it doesn't
 msgid "Names in your hosts file and local names (single words, .local, .lan) stay with the system's DNS. Video pages and torrent trackers use the system's DNS for now."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Namibia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Nauru"
-msgstr ""
-
-#. text in whereis.rs
-#. how far a download's server is, by its round trip (under 60 ms)
-msgid "near"
 msgstr ""
 
 #. text in phoneoptions.rs
@@ -7657,16 +6208,6 @@ msgstr ""
 #. text in winupdate.rs
 #. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
 msgid "Needs Microsoft's update {kb} first"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Nepal"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Netherlands"
 msgstr ""
 
 #. text in phoneoptions.rs
@@ -7730,11 +6271,6 @@ msgstr ""
 msgid "New address from the clipboard ({host}): going on from it"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "New Caledonia"
-msgstr ""
-
 #. button in the Options window
 #. Options → Remote → Pair a device: button: show a new code
 msgid "New code"
@@ -7769,19 +6305,13 @@ msgstr ""
 msgid "New private tab"
 msgstr ""
 
-#. message or event log entry in the main window; text in phonesystem.rs
+#. text in phonesystem.rs
 msgid "New queue"
 msgstr ""
 
 #. text in listbackup.rs
 #. Import download list: the queues and categories Import adds; {queues} and {categories} are counts
 msgid "New queues: {queues}. New categories: {categories}."
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window: the name a new download rule starts with
-#. RSS feeds window, Download rules: make a new rule
-msgid "New rule"
 msgstr ""
 
 #. button in the Options window
@@ -7800,11 +6330,6 @@ msgstr ""
 msgid "New tab"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "New Zealand"
-msgstr ""
-
 #. text in phonedl.rs
 msgid "Newest first"
 msgstr ""
@@ -7815,34 +6340,9 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#. text in phone.rs
-#. the phone's Home page: when the next scheduled queue starts
-msgid "Next run"
-msgstr ""
-
 #. text in settingsnames.rs
 #. Import settings: Options → Connection → DNS settings: the NextDNS configuration's ID
 msgid "NextDNS ID"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Nicaragua"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Niger"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Nigeria"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Niue"
 msgstr ""
 
 #. button in a dialog box; text in a dialog box; text in a download's progress window
@@ -7865,11 +6365,6 @@ msgstr ""
 
 #. text in android.rs
 msgid "no app on this phone opens it"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window: the title in the empty list of articles of a feed that has none
-msgid "No articles"
 msgstr ""
 
 #. text in extension.rs
@@ -7906,16 +6401,6 @@ msgstr ""
 #. text in phonesystem.rs
 #. the phone's queue: no day is chosen, so the schedule never starts it
 msgid "No day chosen"
-msgstr ""
-
-#. text in the Scheduler window
-#. tooltip on the Scheduler's weekdays when none is ticked
-msgid "No day is ticked: the queue will not start"
-msgstr ""
-
-#. text in a dialog box
-#. the Turn off computer window, once every download running has finished (or failed, or was stopped): the countdown follows
-msgid "No download is running any more."
 msgstr ""
 
 #. message or event log entry in the main window
@@ -7967,21 +6452,6 @@ msgstr ""
 msgid "No failed downloads"
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window: the title in the empty list of articles, no feed chosen
-msgid "No feed chosen"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window: the title in the empty list of feeds
-msgid "No feeds yet"
-msgstr ""
-
-#. text in the Scheduler window
-#. Scheduler → Files in the queue: the title in the empty list
-msgid "No files in this queue"
-msgstr ""
-
 #. text in phonefiletree.rs
 #. the phone's torrent files: the search and the kind filter show no file
 msgid "No files match"
@@ -8009,15 +6479,6 @@ msgstr ""
 #. text in phonesystem.rs
 #. why a download failed (phone): no network at all
 msgid "No internet connection. It goes on when you're back online."
-msgstr ""
-
-#. tooltip (why a control is greyed) in langpick.rs
-#. tooltip of the greyed OK button in the language picker
-msgid "No language matches the search"
-msgstr ""
-
-#. text in langpick.rs
-msgid "No language matches."
 msgstr ""
 
 #. text in the Link grabber window
@@ -8132,6 +6593,10 @@ msgstr ""
 msgid "No trackers"
 msgstr ""
 
+#. text in filecollision.rs
+msgid "No valid unfinished download was found."
+msgstr ""
+
 #. text in the Download video window
 #. the phone's Download video page: yt-dlp found no video on the page; "Video found" is the name of the button MDM's browser shows over a page that plays a video
 msgid "No video found on this page. Open it in MDM's browser, play the video, then tap Video found."
@@ -8161,7 +6626,6 @@ msgid "Node.js: unlocks YouTube's qualities"
 msgstr ""
 
 #. text in the Options window; text in phone.rs; text in settingsnames.rs; text in the Add torrent window; text in torrentphone.rs; text in the Download video window
-#. the phone's Home page: no queue has a start time set
 #. the phone's Home page: nothing is uploading (a speed's place)
 #. Import settings: no watched folder
 #. Torrent settings: the watched folder's box when it is empty
@@ -8175,11 +6639,6 @@ msgstr ""
 msgid "None on this page"
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: no feed ticked means the rule watches all of them
-msgid "None ticked: every feed."
-msgstr ""
-
 #. text in statswin.rs
 #. Statistics window: no speed to show (nothing timed in the period)
 msgid "None yet"
@@ -8189,34 +6648,9 @@ msgstr ""
 msgid "None: peers come from the DHT and other peers"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Norfolk Island"
-msgstr ""
-
 #. text in phonefiletree.rs
 #. a torrent file's download priority: the usual one
 msgid "Normal"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "North Korea"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "North Macedonia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Northern Mariana Islands"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Norway"
 msgstr ""
 
 #. text in the Checksum window
@@ -8226,12 +6660,6 @@ msgstr ""
 #. text in the Add torrent window
 #. Add peers: a line that isn't a peer's address with its port (203.0.113.5:6881)
 msgid "Not a peer's address and port: {line}"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: a regular expression that can't be read, with why
-#. {error} = an error message (keep the braces as they are)
-msgid "Not a regular expression: {error}"
 msgstr ""
 
 #. text in the Add torrent window
@@ -8298,11 +6726,6 @@ msgstr ""
 msgid "not enough disk space: {needed} needed, {free} free"
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window: the selected feed hasn't been fetched yet
-msgid "Not fetched yet"
-msgstr ""
-
 #. text in the Link grabber window
 #. Link grabber, a link's status: a Hugging Face repository or folder, or a GitHub release or tag, that isn't there. The sentence is the cell's hover tip
 msgid "Not found"
@@ -8341,9 +6764,8 @@ msgstr ""
 msgid "Not looked up"
 msgstr ""
 
-#. message or event log entry in the main window; text in cnl.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in softgl.rs; text in startcheck.rs
+#. message or event log entry in the main window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in softgl.rs; text in startcheck.rs
 #. the Windows Firewall question: the button that leaves Windows Firewall as it is (never asked again)
-#. button in the Click'n'Load window: refuse these links, ask again next time
 #. button: keep MDM's Windows 7 copy (the offer to switch isn't made again)
 msgid "Not now"
 msgstr ""
@@ -8377,19 +6799,7 @@ msgstr ""
 msgid "not supported by this service"
 msgstr ""
 
-#. text in archtest.rs
-#. in a download's log and the Test archive message: a split archive is tested only once every volume is downloaded; {name} is its file name, {why} which volume is missing
-#. {name} = a file name (keep the braces as they are)
-msgid "Not tested yet: {name} isn't complete ({why})"
-msgstr ""
-
-#. text in archtest.rs
-#. in a download's log: an archive larger than Options → Archives' limit for its test wasn't tested; {limit} like "4.00 GB"; "Test archive" is the right-click command
-msgid "Not tested: it is larger than {limit} (Options → Archives). Right-click → Test archive tests it"
-msgstr ""
-
 #. text in the Options window; text in phoneoptions.rs
-#. Allowed certificates table: short reason label
 msgid "Not trusted"
 msgstr ""
 
@@ -8398,7 +6808,6 @@ msgid "Not used: file parts are written next to the file"
 msgstr ""
 
 #. text in the Options window; text in phoneoptions.rs
-#. Allowed certificates table: short reason label
 msgid "Not yet valid"
 msgstr ""
 
@@ -8470,10 +6879,6 @@ msgstr ""
 msgid "Notifications are off. You won't see how downloads go, and Android may stop them when you leave the app."
 msgstr ""
 
-#. text in the Scheduler window
-msgid "November"
-msgstr ""
-
 #. text in the Options window
 #. column title: Import settings: the setting's value now
 msgid "Now"
@@ -8499,17 +6904,9 @@ msgstr ""
 msgid "Number of connections:"
 msgstr ""
 
-#. checkbox in the Scheduler window
-msgid "Number of retries for each file if downloading failed :"
-msgstr ""
-
 #. option (radio button) in the Batch download window; text in batchphone.rs
 #. the * in the address runs through numbers
 msgid "Numbers"
-msgstr ""
-
-#. text in the Scheduler window
-msgid "October"
 msgstr ""
 
 #. option (radio button) in the Options window; text in settingsnames.rs
@@ -8547,17 +6944,12 @@ msgstr ""
 msgid "Off: nothing on the network can reach MDM."
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
-msgid "Off: the feeds it watched were removed."
-msgstr ""
-
 #. text in phonesettings.rs
 #. the phone's Settings → Notifications: they are off, and what that means
 msgid "Off: you won't see how downloads go, and Android may stop them when you leave the app"
 msgstr ""
 
-#. text in the Options window; text in phonesettings.rs; text in settingsnames.rs
+#. text in phonesettings.rs; text in settingsnames.rs
 msgid "Offer to download links copied to the clipboard"
 msgstr ""
 
@@ -8571,14 +6963,9 @@ msgstr ""
 msgid "Offline ({status})"
 msgstr ""
 
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; text in moved.rs; button in the Options window; text in phonebrowser.rs; text in phonekit.rs; button in a download's Properties window; button in the Scheduler window; button in sharelimits.rs; text in sharelimits.rs; button in softgl.rs; button in the Add torrent window; button in torrentfiles.rs; text in zipphone.rs; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in moved.rs; button in the Options window; text in phonebrowser.rs; text in phonekit.rs; button in a download's Properties window; button in sharelimits.rs; text in sharelimits.rs; button in softgl.rs; button in the Add torrent window; button in torrentfiles.rs; text in zipphone.rs; text in zippreview.rs
 #. the phone's browser: OK
 msgid "OK"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Oman"
 msgstr ""
 
 #. text in settingsnames.rs
@@ -8591,11 +6978,6 @@ msgstr ""
 msgid "On at {address}"
 msgstr ""
 
-#. text in the Scheduler window
-#. the Scheduler, under "Wake the computer to run this queue" (Windows): its power option "Allow wake timers" is off, on battery
-msgid "On battery, Windows' power options don't allow wake timers"
-msgstr ""
-
 #. text in settingsnames.rs
 msgid "On Double click"
 msgstr ""
@@ -8606,11 +6988,6 @@ msgstr ""
 
 #. text in phonesystem.rs
 msgid "On GitHub, with the app's version filled in."
-msgstr ""
-
-#. text in the Scheduler window
-#. the Scheduler, under "Wake the computer to run this queue" (macOS): scheduling a wake needs an administrator's password
-msgid "On macOS, only an administrator can schedule a wake"
 msgstr ""
 
 #. text in galleryphone.rs
@@ -8627,11 +7004,6 @@ msgstr ""
 msgid "On the phone, scan this code with the camera, or open the address and enter the code."
 msgstr ""
 
-#. text in whereis.rs
-#. where a download's server is, on a phone: on this very phone (no country)
-msgid "on this phone (local)"
-msgstr ""
-
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites, a Chrome-like browser chosen on Windows
 msgid "On Windows, Chrome, Edge and Brave may lock their cookies. Firefox works."
@@ -8645,10 +7017,6 @@ msgstr ""
 #. text in phonesettings.rs
 #. the phone's Settings → Notifications: the downloads' notifications show
 msgid "On: how downloads go, and when they finish or fail"
-msgstr ""
-
-#. text in the Scheduler window; option (radio button) in the Scheduler window
-msgid "Once at"
 msgstr ""
 
 #. text in extension.rs
@@ -8669,23 +7037,9 @@ msgstr ""
 msgid "One folder for every download"
 msgstr ""
 
-#. text in the Options window
-#. Archive passwords window: how the list is used
-msgid "One password per line, tried in this order on an encrypted archive before MDM asks. The one that fits moves to the top."
-msgstr ""
-
-#. option (radio button) in the Scheduler window
-msgid "One-time downloading"
-msgstr ""
-
 #. text in the Link grabber window
 #. Link grabber, a link's status: the server has the file
 msgid "Online"
-msgstr ""
-
-#. text in the Options window
-#. Options → Archives → Link grabber: the hover tip of the types box in "Folders: {depth} levels deep, types: {types}": only a folder's files of these types go into Link grabber; written as the File types page writes them
-msgid "Only a folder's files of these types, written as on the File types page (ISO ZIP R0*). Empty: every type."
 msgstr ""
 
 #. text in the Download video window; text in videophone.rs
@@ -8696,11 +7050,6 @@ msgstr ""
 #. text in the Download video window
 #. why the file type (MP4 or MKV) is greyed in Download video: the choice is a sound alone or the subtitles alone, which keep their own file types
 msgid "Only a video can be saved as MKV: a sound alone and subtitles keep their own files"
-msgstr ""
-
-#. text in the Scheduler window
-#. the Scheduler, under "Wake the computer to run this queue" (Linux): the computer's wake alarm can be set by an administrator only
-msgid "Only an administrator can allow this"
 msgstr ""
 
 #. text in the Download video window; text in videophone.rs
@@ -8843,6 +7192,10 @@ msgstr ""
 msgid "Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow."
 msgstr ""
 
+#. text in a dialog box
+msgid "Open or resume the existing download"
+msgstr ""
+
 #. button in the Refresh download address window
 #. verb: open the download's web page in the browser
 msgid "Open page"
@@ -8877,14 +7230,6 @@ msgstr ""
 #. a finished download's own button in the phone's list; {name} its file's name
 #. {name} = a file name (keep the braces as they are)
 msgid "Open the folder of {name}"
-msgstr ""
-
-#. text in the Scheduler window
-msgid "Open the following file when done"
-msgstr ""
-
-#. checkbox in the Scheduler window
-msgid "Open the following file when done:"
 msgstr ""
 
 #. button in the Options window; text in phoneoptions.rs
@@ -8951,11 +7296,6 @@ msgid "Options on completion"
 msgstr ""
 
 #. text in the Options window; text in phoneoptions.rs
-#. Options → Add an account: label before the field for an API key the user made at the service (Mega-Debrid: My Account → API Key; the other way to sign in)
-msgid "Or paste an application's API key:"
-msgstr ""
-
-#. text in the Options window; text in phoneoptions.rs
 #. Options → Add an account: label before the field for the service's API token (the other way to sign in)
 msgid "Or paste your API token:"
 msgstr ""
@@ -8994,6 +7334,10 @@ msgstr ""
 #. text in settingsio.rs
 #. Import settings: heading over the rest of the changes
 msgid "Other settings"
+msgstr ""
+
+#. text in filecollision.rs
+msgid "Overwrite discards partial data; completed files stay until success."
 msgstr ""
 
 #. text in the Add torrent window
@@ -9064,36 +7408,6 @@ msgstr ""
 msgid "Pairing..."
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Pakistan"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Palau"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Palestine"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Panama"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Papua New Guinea"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Paraguay"
-msgstr ""
-
 #. text in the Download video window
 #. label in Download video before the choice to download only a part of the video or sound (from one time to another)
 msgid "Part"
@@ -9108,9 +7422,7 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
-#. text in the Link grabber window; text in the Options window; text in phoneoptions.rs; text in requestedit.rs
-#. Link grabber: the package's archives' password (a label before its box)
-#. Options → Add an account: label before the field for the password at the debrid service
+#. text in the Options window; text in requestedit.rs
 #. Site rule: label before the proxy's password, beside its user name
 msgid "Password:"
 msgstr ""
@@ -9240,20 +7552,6 @@ msgstr ""
 msgid "Period:"
 msgstr ""
 
-#. option (radio button) in the Scheduler window
-msgid "Periodic synchronization"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Peru"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Philippines"
-msgstr ""
-
 #. text in settingsnames.rs
 #. Import settings: the phone's delete sheet's last answer: the finished files are deleted too
 msgid "Phone: delete the finished files too"
@@ -9267,11 +7565,6 @@ msgstr ""
 #. text in a download's progress window
 #. tab title: the parts the torrent is made of
 msgid "Pieces"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Pitcairn"
 msgstr ""
 
 #. text in settingsnames.rs
@@ -9289,24 +7582,13 @@ msgstr ""
 msgid "Plan with queues"
 msgstr ""
 
-#. button in the Options window
-#. verb: plays the sound
-msgid "Play"
-msgstr ""
-
 #. text in settingsnames.rs
 #. Import settings: the template a playlist's videos are named with (Download video, File names)
 msgid "Playlist file names"
 msgstr ""
 
-#. text in regional.rs; text in the Scheduler window
-#. after noon, after a time of day (12-hour clock). Its pair is "AM": write both the same way (this language's own short marks, or both kept as AM and PM)
+#. text in regional.rs
 msgid "PM"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Poland"
 msgstr ""
 
 #. label in the Options window
@@ -9329,11 +7611,6 @@ msgstr ""
 msgid "Portable copy"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Portugal"
-msgstr ""
-
 #. text in the Add torrent window
 #. Torrent settings → Encryption: encrypt connections to peers, but connect to peers without encryption too
 msgid "Prefer encrypted connections"
@@ -9347,6 +7624,11 @@ msgstr ""
 #. text in debrid.rs
 #. Options → Accounts: a debrid account's state; {days} the days of premium left
 msgid "premium, {days} days left"
+msgstr ""
+
+#. text in filecollision.rs
+#. the trailing ... means it is still going on: keep it
+msgid "Preparing download..."
 msgstr ""
 
 #. text in the Options window
@@ -9536,11 +7818,6 @@ msgstr ""
 msgid "Public trackers list"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Puerto Rico"
-msgstr ""
-
 #. text in the Batch download window
 #. why Batch download's OK is greyed
 msgid "Put a * in the address where the numbers or letters go"
@@ -9561,28 +7838,22 @@ msgstr ""
 msgid "Put them into the video"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Qatar"
-msgstr ""
-
 #. text in the Download video window; text in videophone.rs
 #. what a screen reader calls the list of a video's formats (1080p, 720p, audio only…)
 #. label before the quality chosen for all of a playlist's videos
 msgid "Quality"
 msgstr ""
 
-#. text in phonesystem.rs; text in the Scheduler window
-#. the name proposed for a new queue; {n} = its number
+#. text in phonesystem.rs
 #. {n} = a number (keep the braces as they are)
 msgid "Queue # {n}"
 msgstr ""
 
-#. text in the Options window
+#. text in settingsnames.rs
 msgid "Queue processing started"
 msgstr ""
 
-#. text in the Options window
+#. text in settingsnames.rs
 msgid "Queue processing stopped/finished"
 msgstr ""
 
@@ -9596,7 +7867,7 @@ msgstr ""
 msgid "Queued"
 msgstr ""
 
-#. item in the Categories tree in the main window; text in phone.rs; text in the Scheduler window
+#. item in the Categories tree in the main window; text in phone.rs
 #. plural noun: the download queues
 msgid "Queues"
 msgstr ""
@@ -9671,7 +7942,6 @@ msgid "Reannounce failed: {error}"
 msgstr ""
 
 #. text in the Options window
-#. column title: certificate refusal reason allowed
 msgid "Reason"
 msgstr ""
 
@@ -9714,28 +7984,13 @@ msgstr ""
 msgid "Records"
 msgstr ""
 
-#. message or event log entry in the main window; text in archtest.rs
+#. message or event log entry in the main window
 #. window title, verb: download the file again from the start
 msgid "Redownload"
 msgstr ""
 
-#. text in archtest.rs
-#. in the "Damaged archive" window, under what was found; "Redownload" is the button beside
-msgid "Redownload downloads every volume again from the start."
-msgstr ""
-
-#. text in archtest.rs
-#. in the "Damaged archive" window, under what was found; "Redownload" is the button beside
-msgid "Redownload downloads it again from the start."
-msgstr ""
-
 #. text in a download's Properties window
 msgid "Referer:"
-msgstr ""
-
-#. button in rssdlg.rs
-#. RSS feeds window: fetch the selected feed again now
-msgid "Refresh"
 msgstr ""
 
 #. window title in the Refresh download address window
@@ -9753,11 +8008,6 @@ msgstr ""
 msgid "Regional"
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: the two boxes above hold regular expressions
-msgid "Regular expressions"
-msgstr ""
-
 #. text in statswin.rs
 #. Statistics window: the tab with finished, failed and cancelled downloads, failure reasons and records
 msgid "Reliability"
@@ -9766,11 +8016,6 @@ msgstr ""
 #. text in phonebrowser.rs
 #. the phone's browser: a button, load the page again
 msgid "Reload"
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. in Archive password: check box: keep the password typed in Options → Archives → Archive passwords, to try it on the next encrypted archives
-msgid "Remember it for other archives"
 msgstr ""
 
 #. text in a download's progress window
@@ -9802,10 +8047,9 @@ msgstr ""
 msgid "Remote control port"
 msgstr ""
 
-#. text in a dialog box; button in the Options window; text in phoneoptions.rs; text in remote.rs; button in rssdlg.rs
+#. text in a dialog box; button in the Options window; text in phoneoptions.rs; text in remote.rs
 #. verb: remove the item
 #. remote control page (on a phone): button: remove a download from the list
-#. RSS feeds window: unsubscribe from the selected feed
 msgid "Remove"
 msgstr ""
 
@@ -9822,10 +8066,6 @@ msgstr ""
 #. text in a dialog box; text in phonedl.rs
 #. the phone's delete sheet: a choice that keeps the downloaded file
 msgid "Remove from the list only"
-msgstr ""
-
-#. text in the Scheduler window
-msgid "Remove from the queue"
 msgstr ""
 
 #. text in sharelimits.rs
@@ -9996,6 +8236,10 @@ msgstr ""
 msgid "Resume even if the file changed on the server"
 msgstr ""
 
+#. text in a dialog box
+msgid "Resume existing unfinished download"
+msgstr ""
+
 #. text in the Options window
 #. link after "Download complete is snoozed until 14:30": ends the snooze now
 msgid "Resume now"
@@ -10004,6 +8248,10 @@ msgstr ""
 #. text in phone.rs
 #. the phone's row: a paused download whose server can't resume: Resume starts it from the beginning
 msgid "Resume starts it over"
+msgstr ""
+
+#. text in filecollision.rs
+msgid "Resume unavailable: missing, invalid or mismatched partial download."
 msgstr ""
 
 #. text in phone.rs
@@ -10045,15 +8293,6 @@ msgstr ""
 msgid "Retrying: {error}"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Romania"
-msgstr ""
-
-#. window title in rssdlg.rs
-msgid "RSS feeds"
-msgstr ""
-
 #. text in phonesystem.rs
 #. the phone's queue page: the queue runs, "Running · 2 downloading"
 #. {n} = a number (keep the braces as they are)
@@ -10070,79 +8309,8 @@ msgstr ""
 msgid "Runs through"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Russia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Rwanda"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Réunion"
-msgstr ""
-
-#. text in the Scheduler window
-#. verb: stop the queue
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgid "S&top"
-msgstr ""
-
-#. text in the Scheduler window
-#. Saturday, as short as a calendar's column head (two letters in English)
-msgid "Sa"
-msgstr ""
-
 #. text in extension.rs
 msgid "Safari turns \"Allow unsigned extensions\" off each time it quits: do steps 1 to 6 again after restarting it."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Saint Barthélemy"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Saint Helena, Ascension and Tristan da Cunha"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Saint Kitts and Nevis"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Saint Lucia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Saint Martin"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Saint Pierre and Miquelon"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Saint Vincent and the Grenadines"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Samoa"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "San Marino"
 msgstr ""
 
 #. text in a dialog box
@@ -10150,18 +8318,8 @@ msgstr ""
 msgid "SAN: {san}"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Sao Tome and Principe"
-msgstr ""
-
-#. text in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
+#. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 msgid "Saturday"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Saudi Arabia"
 msgstr ""
 
 #. text in categories.rs; text in phoneoptions.rs; text in a download's Properties window; text in the Add torrent window
@@ -10221,11 +8379,10 @@ msgstr ""
 msgid "Save To:"
 msgstr ""
 
-#. text in the Batch download window; text in the Link grabber window; text in partpack.rs; text in rssdlg.rs
+#. text in the Batch download window; text in the Link grabber window; text in partpack.rs
 #. Batch download: the folder every file goes to (a label before its box)
 #. Link grabber: the folder the package's files go to (a label before its box)
 #. Import unfinished download: the label of the folder the file is saved to
-#. RSS feeds window, Download rules: the folder the rule's torrents go to
 msgid "Save to:"
 msgstr ""
 
@@ -10262,16 +8419,9 @@ msgstr ""
 msgid "Saving..."
 msgstr ""
 
-#. text in phonesystem.rs; tab in the Scheduler window
+#. text in phonesystem.rs
 #. the phone's queue page: the section of when the queue runs by itself
-#. noun: tab title; when the queue starts and stops
 msgid "Schedule"
-msgstr ""
-
-#. text in phonedl.rs; text in phonesettings.rs; window title in the Scheduler window; text in the tray icon's menu
-#. noun: the tool that starts and stops queues on time
-#. noun: opens the Scheduler (the tool that starts queues on time)
-msgid "Scheduler"
 msgstr ""
 
 #. text in phoneoptions.rs
@@ -10295,7 +8445,7 @@ msgstr ""
 msgid "Search or type an address"
 msgstr ""
 
-#. text in filetreeview.rs; text in langpick.rs
+#. text in filetreeview.rs
 #. the label before a search box
 msgid "Search:"
 msgstr ""
@@ -10368,10 +8518,6 @@ msgstr ""
 
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 msgid "Select or unselect the download with the dotted outline"
-msgstr ""
-
-#. group box title in the Options window
-msgid "Select sounds for Mister Download Manager events"
 msgstr ""
 
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -10464,11 +8610,6 @@ msgstr ""
 msgid "Sending the report…"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Senegal"
-msgstr ""
-
 #. text in a download's progress window
 #. column title: how much went to the peer
 #. how much was sent to other peers
@@ -10477,15 +8618,6 @@ msgstr ""
 
 #. text in crashui.rs
 msgid "Sent: the developers have it. Thank you."
-msgstr ""
-
-#. text in the Scheduler window
-msgid "September"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Serbia"
 msgstr ""
 
 #. text in a dialog box; text in the Options window; text in phoneoptions.rs; text in a download's progress window
@@ -10562,11 +8694,6 @@ msgstr ""
 #. button: opens the DNS's details (how it's asked, its servers, a test)
 #. the trailing ... means it opens a window: keep it
 msgid "Settings..."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Seychelles"
 msgstr ""
 
 #. text in phonebrowser.rs
@@ -10821,7 +8948,7 @@ msgstr ""
 msgid "Show start download dialog"
 msgstr ""
 
-#. checkbox in the Options window; text in phoneoptions.rs; checkbox in the Scheduler window; text in settingsnames.rs
+#. text in phoneoptions.rs; text in settingsnames.rs
 msgid "Show warning before stopping downloads"
 msgstr ""
 
@@ -10829,18 +8956,7 @@ msgstr ""
 msgid "Shown while the torrent is downloading."
 msgstr ""
 
-#. text in the queues
-#. what the computer does when the queue is done (verb: shut down the computer)
-msgid "Shut down"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Sierra Leone"
-msgstr ""
-
-#. button in the Options window; text in phone.rs; text in phonedl.rs; text in phoneoptions.rs
-#. button: sign in to the debrid service with the user name and password typed in
+#. text in phone.rs; text in phonedl.rs
 msgid "Sign in"
 msgstr ""
 
@@ -10905,44 +9021,8 @@ msgstr ""
 msgid "Signs you out of sites, and forgets the history and the open tabs' pages."
 msgstr ""
 
-#. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system doesn't draw MDM; {date}: the day that was found
-msgid "Since {date}"
-msgstr ""
-
-#. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries it again once the graphics driver is updated
-msgid "Since {date}: MDM tries it again after a driver update"
-msgstr ""
-
-#. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries that graphics system again when it next starts
-msgid "Since {date}: MDM tries it again at its next start"
-msgstr ""
-
-#. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again
-msgid "Since {date}: MDM tries it again on {retry}"
-msgstr ""
-
-#. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again, unless the graphics driver is updated before
-msgid "Since {date}: MDM tries it again on {retry}, or after a driver update"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Singapore"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Sint Maarten"
-msgstr ""
-
 #. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 #. Site rules: column title: the site pattern
-#. column title: site name and port
 msgid "Site"
 msgstr ""
 
@@ -11016,7 +9096,6 @@ msgid "Sites whose certificate you chose to trust"
 msgstr ""
 
 #. text in the Options window
-#. Allowed certificates window: explanation
 msgid "Sites whose security certificate you chose to trust. Each entry is pinned to that certificate's SHA-256 fingerprint."
 msgstr ""
 
@@ -11030,9 +9109,8 @@ msgstr ""
 msgid "Sites:"
 msgstr ""
 
-#. text in filetreeview.rs; text in the Link grabber window; text in a download's progress window; text in the Scheduler window
+#. text in filetreeview.rs; text in the Link grabber window; text in a download's progress window
 #. column title: file size
-#. column title: the file's size
 msgid "Size"
 msgstr ""
 
@@ -11055,24 +9133,13 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
+#. text in a dialog box
+msgid "Skip this download"
+msgstr ""
+
 #. text in torrentfiles.rs
 #. status of a torrent file the user chose not to download
 msgid "Skipped"
-msgstr ""
-
-#. text in the queues
-#. what the computer does when the queue is done (verb: put it to sleep)
-msgid "Sleep"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Slovakia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Slovenia"
 msgstr ""
 
 #. text in settingsnames.rs
@@ -11100,24 +9167,9 @@ msgstr ""
 msgid "Software renderer"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Solomon Islands"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Somalia"
-msgstr ""
-
 #. text in a download's progress window
 #. legend: pieces partly downloaded
 msgid "Some"
-msgstr ""
-
-#. text in archtest.rs
-#. why a split archive (in several files, its volumes) isn't tested yet, in "{name} isn't complete ({why})": some of its files are still downloading or waiting in the list
-msgid "some of its volumes are still downloading"
 msgstr ""
 
 #. text in a dialog box
@@ -11150,21 +9202,11 @@ msgid "Sound"
 msgstr ""
 
 #. text in the Options window
-msgid "Sound file"
-msgstr ""
-
-#. text in the Options window
 #. Options → Regional → Videos' sound: label before the list of languages
 msgid "Sound language:"
 msgstr ""
 
-#. page title in the Options window
-msgid "Sound settings"
-msgstr ""
-
-#. text in the Options window; text in settingsnames.rs
-#. the kind of file the Open dialog lists (sound files)
-#. tab title: sound settings
+#. text in settingsnames.rs
 msgid "Sounds"
 msgstr ""
 
@@ -11181,31 +9223,6 @@ msgstr ""
 #. Link grabber: {source} is where the links came from ("Links from the browser", a file's name, "Pasted")
 #. {source} = how the download was added, e.g. "from the browser" (keep the braces as they are)
 msgid "Source: {source}"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "South Africa"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "South Georgia and the South Sandwich Islands"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "South Korea"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "South Sudan"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Spain"
 msgstr ""
 
 #. text in a download's progress window; text in settingsnames.rs; text in the tray icon's menu
@@ -11256,11 +9273,6 @@ msgstr ""
 msgid "Split into chapters"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Sri Lanka"
-msgstr ""
-
 #. checkbox in the Options window
 #. Options → Downloads → Edit...: progress and Download complete windows open one beside the other in the bottom corner of the screen, not over the main window
 msgid "Stack download windows in a corner of the screen"
@@ -11285,14 +9297,6 @@ msgstr ""
 #. text in a dialog box
 #. the phone's Add a link sheet: its go button
 msgid "Start download"
-msgstr ""
-
-#. text in the Scheduler window; checkbox in the Scheduler window
-msgid "Start download at"
-msgstr ""
-
-#. checkbox in the Scheduler window
-msgid "Start download on Mister Download Manager startup"
 msgstr ""
 
 #. checkbox in the Options window; text in settingsnames.rs
@@ -11432,10 +9436,9 @@ msgstr ""
 msgid "Statistics are off: new downloads aren't counted."
 msgstr ""
 
-#. text in the Link grabber window; group box title in the Options window; text in phonedl.rs; text in a download's progress window; text in the Scheduler window; text in torrentfiles.rs
+#. text in the Link grabber window; group box title in the Options window; text in phonedl.rs; text in a download's progress window; text in torrentfiles.rs
 #. the phone's sort dialog: grouped by status (downloading, paused, finished...)
 #. noun: label before the download's state
-#. column title: the download's state
 msgid "Status"
 msgstr ""
 
@@ -11504,10 +9507,6 @@ msgstr ""
 #. checkbox in sharelimits.rs
 #. Share limits: stop once its share ratio (sent ÷ what it has) reaches the number in the box after it
 msgid "Stop at a share ratio of"
-msgstr ""
-
-#. text in the Scheduler window; checkbox in the Scheduler window
-msgid "Stop download at"
 msgstr ""
 
 #. text in playlistdlg.rs; text in playlistphone.rs
@@ -11596,14 +9595,8 @@ msgstr ""
 msgid "Stops when the download finishes"
 msgstr ""
 
-#. text in the Options window; text in phoneoptions.rs
-#. Options → Archives: where extracted files go
+#. text in phoneoptions.rs
 msgid "Straight into the archive's folder"
-msgstr ""
-
-#. text in the Scheduler window
-#. Sunday, as short as a calendar's column head (two letters in English)
-msgid "Su"
 msgstr ""
 
 #. text in settingsnames.rs
@@ -11653,37 +9646,17 @@ msgstr ""
 msgid "Subtitles only saves them as files, without the video"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Sudan"
-msgstr ""
-
 #. text in statswin.rs
 #. Statistics window: the tab with the totals and the chart of data per day
 msgid "Summary"
 msgstr ""
 
-#. text in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
+#. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 msgid "Sunday"
 msgstr ""
 
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 msgid "Support MDM on GitHub Sponsors"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Suriname"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Svalbard and Jan Mayen"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Sweden"
 msgstr ""
 
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -11712,28 +9685,8 @@ msgstr ""
 msgid "Switch to the regular copy ({version})? Your list and settings stay."
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Switzerland"
-msgstr ""
-
-#. message or event log entry in the main window
-msgid "Synchronization queue"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Syria"
-msgstr ""
-
-#. text in langpick.rs; text in phonesettings.rs
-#. the language list's first row: follow the system's language, whichever system it is
+#. text in phonesettings.rs
 msgid "System default"
-msgstr ""
-
-#. text in langpick.rs
-#. the language list's first row: follow the system's language (Windows', macOS', Linux's or Android's), named after it
-msgid "System default ({language})"
 msgstr ""
 
 #. text in settingsnames.rs
@@ -11746,16 +9699,6 @@ msgstr ""
 msgid "Tabs"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Taiwan"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Tajikistan"
-msgstr ""
-
 #. text in grabberphone.rs
 #. the phone's Link grabber: takes the page or links typed in the box above
 msgid "Take its links"
@@ -11764,11 +9707,6 @@ msgstr ""
 #. text in the Options window; text in phonesettings.rs
 #. Options → Export / Import settings: above Export to a file... and Copy as text
 msgid "Take these settings to another computer or phone: save them in a file, or copy them as text to paste in a message or a note."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Tanzania"
 msgstr ""
 
 #. text in android/notices.rs
@@ -11799,10 +9737,6 @@ msgstr ""
 msgid "Test"
 msgstr ""
 
-#. message or event log entry in the main window; text in phonedl.rs
-msgid "Test archive"
-msgstr ""
-
 #. text in phoneoptions.rs; text in settingsnames.rs
 msgid "Test archives up to"
 msgstr ""
@@ -11827,13 +9761,7 @@ msgstr ""
 msgid "Test browser integration..."
 msgstr ""
 
-#. text in archtest.rs
-#. in a download's log: the archive's damaged parts were downloaded again, and its test now finds no error
-msgid "Tested again: the archive has no errors now"
-msgstr ""
-
-#. text in archtest.rs; text in the download list (sizes, speeds, status)
-#. in a download's log: its archive is being tested (read back and checked) before the download counts as done
+#. text in the download list (sizes, speeds, status)
 #. the trailing ... means it is still going on: keep it
 msgid "Testing the archive..."
 msgstr ""
@@ -11848,16 +9776,6 @@ msgstr ""
 msgid "Text size"
 msgstr ""
 
-#. text in the Scheduler window
-#. Thursday, as short as a calendar's column head (two letters in English)
-msgid "Th"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Thailand"
-msgstr ""
-
 #. text in the Batch download window
 #. why Batch download's OK is greyed
 msgid "That is more than 100,000 files: make the range smaller"
@@ -11866,11 +9784,6 @@ msgstr ""
 #. text in the Refresh download address window
 #. error in the Refresh download address window when the copied link is the expired one
 msgid "That is the same address. Get a fresh link from the page."
-msgstr ""
-
-#. text in the Options window
-#. Options → Archives, in red: the program chosen with "Use another program..." isn't 7-Zip's command line program (an archiver's window was picked instead); 7z.exe is that program's file name
-msgid "That isn't 7-Zip's command line program (7z.exe)."
 msgstr ""
 
 #. message or event log entry in the main window
@@ -11906,34 +9819,6 @@ msgstr ""
 #. text in phonesystem.rs
 #. the phone's first start: under "Copy a link, tap Add link"
 msgid "The address you copied is filled in for you."
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-msgid "The archive could not be moved to the Recycle Bin: it was kept"
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-msgid "The archive could not be moved to the Trash: it was kept"
-msgstr ""
-
-#. text in archtest.rs
-#. in a download's log: the archive's own structure doesn't read back (its headers, its end), or it isn't the archive its name says
-msgid "The archive test failed: it is damaged, or not the archive its name says"
-msgstr ""
-
-#. text in archtest.rs
-#. in a download's log: the archive was read back whole and checked
-msgid "The archive test found no errors"
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. in a download's log: the downloaded archive, after it was extracted
-msgid "The archive was moved to the Recycle Bin"
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. in a download's log (Linux and macOS): the downloaded archive, after it was extracted
-msgid "The archive was moved to the Trash"
 msgstr ""
 
 #. text in the Download video window
@@ -12070,37 +9955,6 @@ msgstr ""
 msgid "The column filters hide every download in this view."
 msgstr ""
 
-#. text in a dialog box
-#. {error} = an error message (keep the braces as they are)
-msgid "The computer could not be turned off: {error}"
-msgstr ""
-
-#. text in the Scheduler window
-#. tooltip on the Scheduler's "Wake the computer to run this queue"
-msgid "The computer is woken a minute before the start time and kept awake while the queue runs. Mister Download Manager has to be running (it can wait in the notification area)."
-msgstr ""
-
-#. text in the Scheduler window
-#. the Scheduler, under "Wake the computer to run this queue": when it will happen; {date} = e.g. 06/11/2026, {time} = e.g. 22:59:00
-#. {time} = a time of day (keep the braces as they are)
-msgid "The computer will be woken on {date} at {time}"
-msgstr ""
-
-#. text in a dialog box
-#. {n} = a number (keep the braces as they are)
-msgid "The computer will go to sleep in {n} seconds."
-msgstr ""
-
-#. text in a dialog box
-#. {n} = a number (keep the braces as they are)
-msgid "The computer will hibernate in {n} seconds."
-msgstr ""
-
-#. text in a dialog box
-#. {n} = a number (keep the braces as they are)
-msgid "The computer will shut down in {n} seconds."
-msgstr ""
-
 #. text in errors.rs
 msgid "the connection closed before the part was complete"
 msgstr ""
@@ -12148,12 +10002,6 @@ msgstr ""
 msgid "the connection was lost while receiving data"
 msgstr ""
 
-#. text in archtest.rs
-#. in a download's log: the bytes of the archive's damaged files couldn't be downloaded again; {error} why
-#. {error} = an error message (keep the braces as they are)
-msgid "The damaged parts couldn't be downloaded again: {error}"
-msgstr ""
-
 #. text in torrent downloads
 #. files kept appearing while the user was confirming a torrent start; stop rather than repeat questions indefinitely
 msgid "The destination keeps changing. Stop changes to its files and try starting the torrent again."
@@ -12198,11 +10046,6 @@ msgstr ""
 msgid "The download isn't complete yet"
 msgstr ""
 
-#. text in a dialog box
-#. {mb} = a number of megabytes; {hours} = a number of hours (keep the braces as they are)
-msgid "The download limit ({mb} MBytes every {hours} hours) has been reached."
-msgstr ""
-
 #. text in errors.rs
 msgid "the download link has expired (refresh the download address)"
 msgstr ""
@@ -12244,9 +10087,8 @@ msgstr ""
 msgid "the drive or network share is no longer available"
 msgstr ""
 
-#. text in extracting archives (a download's log, the Archive password window)
-#. in a download's log, after HatchZip (a program's name) extracted in place: the entries left out (links, unsafe names) were not deleted, they are still in {folder}
-msgid "The entries left out are still in {folder}"
+#. text in filecollision.rs
+msgid "The existing download is running. It will not be overwritten."
 msgstr ""
 
 #. text in extension.rs
@@ -12422,10 +10264,6 @@ msgstr ""
 msgid "The list could not be saved: {error}"
 msgstr ""
 
-#. text in whereis.rs
-msgid "the local network"
-msgstr ""
-
 #. text in moving downloads to another folder
 #. why a download could not be moved (after "The file could not be moved: "): MDM's own thread for moves failed; the user can try the move again
 msgid "the move stopped unexpectedly, try again"
@@ -12466,9 +10304,8 @@ msgstr ""
 msgid "The output folder is invalid"
 msgstr ""
 
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: ")
-msgid "the password is wrong"
+#. text in filecollision.rs
+msgid "The partial download does not match this file."
 msgstr ""
 
 #. text in errors.rs
@@ -12659,7 +10496,7 @@ msgid "the server sent the file compressed ({coding}) and it doesn't uncompress:
 msgstr ""
 
 #. text in debrid.rs
-#. Options → Accounts: the service doesn't say whether the account is premium (Mega-Debrid, signed in with an API key); a free account's links are refused when downloading
+#. Options → Accounts: the service doesn't say whether the account is premium
 msgid "the service doesn't say whether it is premium"
 msgstr ""
 
@@ -12830,11 +10667,6 @@ msgstr ""
 msgid "The test page didn't say the address it saw."
 msgstr ""
 
-#. text in whereis.rs
-#. the tooltip of where a download's server is: how the time shown is measured
-msgid "The time is a round trip, measured as this download's own connections opened."
-msgstr ""
-
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 msgid "The torrent could not be saved: {error}"
@@ -12933,19 +10765,8 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
-#. message or event log entry in the main window
-#. the kind of file View → Theme → Add a theme file lists: MDM's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
-msgid "Themes and colour schemes"
-msgstr ""
-
-#. text in the Options window; text in settingsnames.rs
-#. Options → Archives check box
+#. text in settingsnames.rs
 msgid "Then move the archives to the Recycle Bin"
-msgstr ""
-
-#. text in the Options window
-#. Options → Archives check box (Linux and macOS)
-msgid "Then move the archives to the Trash"
 msgstr ""
 
 #. text in netcheck.rs
@@ -12955,11 +10776,6 @@ msgstr ""
 
 #. text in categories.rs
 msgid "There is already a category with this name"
-msgstr ""
-
-#. text in the Scheduler window
-#. why OK is greyed when naming a new queue
-msgid "There is already a queue with this name"
 msgstr ""
 
 #. message or event log entry in the main window
@@ -12977,11 +10793,6 @@ msgstr ""
 msgid "There is nothing to import: the text is empty."
 msgstr ""
 
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: "); HatchZip is a program's name
-msgid "there isn't enough free space for its files, HatchZip says; nothing was changed"
-msgstr ""
-
 #. text in relocate.rs
 #. why a download's file could not be moved to another drive (after "The file could not be moved: "); {needed} and {free} are sizes ("1.2 GB")
 msgid "there isn't enough free space there ({needed} needed, {free} free)"
@@ -12994,10 +10805,6 @@ msgstr ""
 
 #. text in settingsio.rs
 msgid "These settings are already the same here."
-msgstr ""
-
-#. text in a download's progress window
-msgid "These settings are unavailable when \"Show download complete dialog\" is turned on"
 msgstr ""
 
 #. text in the Options window; text in phonesettings.rs
@@ -13042,23 +10849,9 @@ msgstr ""
 msgid "This code can't be used any more."
 msgstr ""
 
-#. text in whereis.rs
-msgid "this computer"
-msgstr ""
-
-#. text in win32.rs
-#. the Scheduler, under "Wake the computer to run this queue": Windows set the timer but can't wake this computer with it
-msgid "This computer can't be woken by a timer"
-msgstr ""
-
 #. text in errors.rs
 #. a download's error on a computer (a minimal Linux) without the certificates that secure connections check servers with; "ca-certificates" is the package's name, left as is
 msgid "this computer has no certificates to check the server with: install the ca-certificates package, then try again"
-msgstr ""
-
-#. text in the Scheduler window
-#. the Scheduler, under "Wake the computer to run this queue" (Linux): the computer has no clock chip with a wake alarm that Linux shows
-msgid "This computer has no wake alarm that programs can set"
 msgstr ""
 
 #. text in the Options window; text in settingsnames.rs
@@ -13079,11 +10872,6 @@ msgstr ""
 #. text in extension.rs
 #. a check of Test browser integration: MDM was started from inside a zip (or from the temporary folder), which is deleted after it quits, so it can't be connected to the browsers
 msgid "This copy runs from a temporary folder that will be deleted"
-msgstr ""
-
-#. text in the Scheduler window
-#. tooltip on the Scheduler's date when it is in the past
-msgid "This date has passed: the queue will not start"
 msgstr ""
 
 #. text in remote.rs
@@ -13112,25 +10900,22 @@ msgstr ""
 msgid "This download list was saved by a newer Mister Download Manager ({version}), and this version can't read its downloads. Update MDM, then import it again."
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window: in the empty list of articles of a feed that has none
-msgid "This feed has no articles right now."
-msgstr ""
-
 #. message or event log entry in the main window
 #. the message when a file picked in View → Font isn't a TrueType or OpenType font MDM can read
 msgid "This file can't be used as a font."
 msgstr ""
 
-#. message or event log entry in the main window
-#. {error} is why, in English (a file that isn't a theme or a colour scheme, a colour missing)
-#. {error} = an error message (keep the braces as they are)
-msgid "This file can't be used as a theme: {error}"
+#. text in filecollision.rs
+msgid "This file cannot be overwritten."
 msgstr ""
 
 #. text in errors.rs
 #. why a file can't be taken out of a ZIP on its server (#1775): it is encrypted (password-protected) in the ZIP
 msgid "this file is encrypted in the ZIP: download the whole archive and open it with its password"
+msgstr ""
+
+#. text in filecollision.rs
+msgid "This file is in use. Wait for its download to stop."
 msgstr ""
 
 #. text in errors.rs
@@ -13171,6 +10956,10 @@ msgstr ""
 #. Import unfinished download: the file was made by a newer MDM; {version} is its version number (like 0.7.0)
 #. {version} = a version number (keep the braces as they are)
 msgid "This file was exported by a newer Mister Download Manager ({version}): update this one to import it."
+msgstr ""
+
+#. text in a dialog box
+msgid "This filename is already on disk or in the download list:"
 msgstr ""
 
 #. message or event log entry in the main window
@@ -13435,16 +11224,6 @@ msgstr ""
 msgid "Three free helpers make it work. Get them now, and saving a video is one click away when you find one."
 msgstr ""
 
-#. text in whereis.rs
-#. where a download's server is, when a proxy carries it (the proxy's place not known)
-msgid "through a proxy"
-msgstr ""
-
-#. text in whereis.rs
-#. where a download's server is, when a proxy carries it: {country} is the proxy's country
-msgid "through a proxy in {country}"
-msgstr ""
-
 #. text in a download's Properties window
 #. File Properties: a check box beside the login, ticked when the download goes through the user's debrid account; {service} the service, "Real-Debrid". Unticked: downloaded directly
 msgid "Through {service}"
@@ -13455,22 +11234,13 @@ msgstr ""
 msgid "Through {service}: the service downloads the torrent, then MDM its files"
 msgstr ""
 
-#. text in the Scheduler window
-msgid "Thursday"
-msgstr ""
-
-#. text in the Scheduler window
-#. tooltip on the Scheduler's "Wake the computer to run this queue" while "Start download at" is off
-msgid "Tick \"Start download at\" first: the computer is woken for the start time"
-msgstr ""
-
 #. text in zipphone.rs; text in zippreview.rs
 #. Zip preview, under the list: {files} how many files are ticked ("3 files"), {size} their size together ("12.4 MB")
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 msgid "Ticked: {files}, {size}"
 msgstr ""
 
-#. text in a download's progress window; text in the Scheduler window
+#. text in a download's progress window
 msgid "Time left"
 msgstr ""
 
@@ -13503,11 +11273,6 @@ msgstr ""
 #. text in sharelimits.rs
 #. the phone's Share limits page: how long a finished torrent may share without sending anything to anyone
 msgid "Time without uploading"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Timor-Leste"
 msgstr ""
 
 #. text in playlistdlg.rs
@@ -13555,30 +11320,10 @@ msgstr ""
 msgid "Today {time}"
 msgstr ""
 
-#. text in the Scheduler window
-#. link under the calendar: {date} = today's date
-msgid "Today: {date}"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Togo"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Tokelau"
-msgstr ""
-
 #. text in phone.rs
 #. the phone's Home page: when the next scheduled queue starts, tomorrow; {time} = 08:00 or 8:00 AM
 #. {time} = a time of day (keep the braces as they are)
 msgid "Tomorrow {time}"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Tonga"
 msgstr ""
 
 #. text in errors.rs
@@ -13715,11 +11460,6 @@ msgstr ""
 msgid "Tries for a failed download"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Trinidad and Tobago"
-msgstr ""
-
 #. text in a dialog box; text in phonebrowser.rs; text in videophone.rs
 #. the phone's Add a link sheet: looks at the address again after it failed
 #. the phone's browser: a button, try loading the page again
@@ -13747,51 +11487,9 @@ msgstr ""
 msgid "Try another word, or clear the search."
 msgstr ""
 
-#. text in extracting archives (a download's log, the Archive password window)
-#. the trailing ... means it is still going on: keep it
-msgid "Trying the saved archive passwords..."
-msgstr ""
-
-#. text in the Scheduler window
-#. Tuesday, as short as a calendar's column head (two letters in English)
-msgid "Tu"
-msgstr ""
-
-#. text in the Scheduler window
-msgid "Tuesday"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Tunisia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Turkmenistan"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Turks and Caicos Islands"
-msgstr ""
-
 #. text in the tray icon's menu
 #. verb: turn the Speed Limiter off
 msgid "Turn off"
-msgstr ""
-
-#. text in a dialog box
-#. title of the message when shutting down / sleep / hibernate failed
-msgid "Turn off computer"
-msgstr ""
-
-#. checkbox in a download's progress window; checkbox in the Scheduler window
-msgid "Turn off computer when done"
-msgstr ""
-
-#. text in a dialog box
-msgid "Turn off now"
 msgstr ""
 
 #. text in statswin.rs; button in statswin.rs; text in the tray icon's menu
@@ -13835,11 +11533,6 @@ msgstr ""
 msgid "Turned off, the trackers already added stay."
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Tuvalu"
-msgstr ""
-
 #. text in helpers.rs
 msgid "Two free helpers make it work. Get them now, and saving a video is one click away when you find one."
 msgstr ""
@@ -13847,11 +11540,6 @@ msgstr ""
 #. label in the Options window; text in the Options window; text in phoneoptions.rs
 #. Options → Proxy / Socks → Manual: label before the kind of proxy (HTTP, HTTPS, SOCKS5, SOCKS4)
 msgid "Type"
-msgstr ""
-
-#. text in rssdlg.rs
-#. RSS feeds window: shown when there are no feeds yet
-msgid "Type a feed's address above and click Add feed."
 msgstr ""
 
 #. text in the Batch download window
@@ -13909,11 +11597,6 @@ msgstr ""
 msgid "Type the proxy's user name too, or leave its password empty"
 msgstr ""
 
-#. text in the Scheduler window
-#. why OK is greyed when naming a new queue
-msgid "Type the queue's name"
-msgstr ""
-
 #. text in the Download video window
 #. why Download Now is greyed in Download video: a Part box holds something that isn't a time
 msgid "Type the times as 1:30 or 1:02:03"
@@ -13934,24 +11617,9 @@ msgstr ""
 msgid "Type:"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Türkiye"
-msgstr ""
-
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for ufw (Linux), whose default blocks outgoing connections; the commands stay as they are
 msgid "ufw blocks outgoing connections here. In a terminal: sudo ufw allow out proto tcp to any port 80,443 (or sudo ufw default allow outgoing)."
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Uganda"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Ukraine"
 msgstr ""
 
 #. text in netcheck.rs
@@ -13984,26 +11652,6 @@ msgstr ""
 msgid "Unfinished download"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "United Arab Emirates"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "United Kingdom"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "United States"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "United States Minor Outlying Islands"
-msgstr ""
-
 #. text in phone.rs; text in phonebrowser.rs; text in a download's Properties window
 #. the phone's Home page: the storage's free space could not be read
 #. the phone's browser, the lock's sheet: a value that couldn't be read
@@ -14013,8 +11661,6 @@ msgstr ""
 
 #. text in a dialog box; text in a download's progress window; text in whereis.rs
 #. the reason a download failed is not known
-#. where a download's server is: not known (no address seen)
-#. where a download's server is: an address the location table doesn't place
 msgid "unknown"
 msgstr ""
 
@@ -14141,11 +11787,6 @@ msgstr ""
 msgid "URL"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Uruguay"
-msgstr ""
-
 #. text in the Options window; text in settingsnames.rs
 msgid "Use advanced browser integration"
 msgstr ""
@@ -14163,9 +11804,8 @@ msgstr ""
 msgid "Use another program for {name}..."
 msgstr ""
 
-#. text in errors.rs; button in helpers.rs; text in the Options window
+#. text in errors.rs; button in helpers.rs
 #. Video helpers: button: pick a program (yt-dlp or ffmpeg) already on the computer
-#. Options → Archives: button: pick the 7-Zip command line program to extract 7z and RAR archives with (PeaZip's own 7z.exe, a portable copy), instead of the one MDM finds
 #. the trailing ... means it opens a window: keep it
 msgid "Use another program..."
 msgstr ""
@@ -14269,11 +11909,6 @@ msgstr ""
 msgid "Use this folder from now on"
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: the rule is on
-msgid "Use this rule"
-msgstr ""
-
 #. text in the Options window
 msgid "Used by the list of downloads and the Scheduler."
 msgstr ""
@@ -14288,8 +11923,7 @@ msgstr ""
 msgid "User guide"
 msgstr ""
 
-#. text in the Options window; text in phonedl.rs; text in phoneoptions.rs
-#. Options → Add an account: label before the field for the user name at the debrid service
+#. text in phonedl.rs
 msgid "User name:"
 msgstr ""
 
@@ -14324,11 +11958,6 @@ msgstr ""
 msgid "uTP uses the port for incoming connections: turn on Accept incoming connections"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Uzbekistan"
-msgstr ""
-
 #. text in phonebrowser.rs
 #. the phone's browser, the lock's sheet: the first day the certificate is valid
 msgid "Valid from"
@@ -14359,24 +11988,9 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Vanuatu"
-msgstr ""
-
 #. text in the Link grabber window
 #. Link grabber: the package of links that belong to no other
 msgid "Various files"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Vatican City"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Venezuela"
 msgstr ""
 
 #. text in the Checksum window
@@ -14477,40 +12091,13 @@ msgstr ""
 msgid "Videos' sound"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Vietnam"
-msgstr ""
-
 #. text in phonebrowser.rs
 #. the phone's browser: the snackbar's button after a download started: show it in MDM's Downloads
 msgid "View"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Virgin Islands (British)"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Virgin Islands (U.S.)"
-msgstr ""
-
 #. text in the Options window
 msgid "Virus checking settings"
-msgstr ""
-
-#. text in archtest.rs
-#. why a split archive (in several files, its volumes) isn't tested yet, in "{name} isn't complete ({why})"; {n} is the number of the volume not downloaded yet
-#. {n} = a number (keep the braces as they are)
-msgid "volume {n} isn't there yet"
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: "); {n} is the volume's number
-#. {n} = a number (keep the braces as they are)
-msgid "volume {n} of it is missing"
 msgstr ""
 
 #. text in the Options window; text in remote.rs
@@ -14594,20 +12181,6 @@ msgid "Waiting in {queue}"
 msgstr ""
 
 #. message or event log entry in the main window
-msgid "Waiting: the download limit is reached (Scheduler)"
-msgstr ""
-
-#. text in the Scheduler window
-#. checkbox in the Scheduler, under the start time: wake the computer from sleep shortly before the queue starts, and keep it awake while the queue runs
-msgid "Wake the computer to run this queue"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Wallis and Futuna"
-msgstr ""
-
-#. message or event log entry in the main window
 #. the title of the message saying a .torrent from the watched folder (Torrent settings) wasn't added
 msgid "Watched folder"
 msgstr ""
@@ -14615,11 +12188,6 @@ msgstr ""
 #. text in settingsnames.rs
 #. Import settings: Torrent settings: the folder MDM watches for .torrent files
 msgid "Watched folder for .torrent files"
-msgstr ""
-
-#. text in the Scheduler window
-#. Wednesday, as short as a calendar's column head (two letters in English)
-msgid "We"
 msgstr ""
 
 #. value in a column's filter list in the download list
@@ -14647,10 +12215,6 @@ msgstr ""
 msgid "Web seed, dropped"
 msgstr ""
 
-#. text in the Scheduler window
-msgid "Wednesday"
-msgstr ""
-
 #. text in phonesystem.rs
 #. the phone's queue: the schedule runs Monday to Friday
 msgid "Weekdays"
@@ -14666,13 +12230,7 @@ msgstr ""
 msgid "Welcome to Mister Download Manager"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Western Sahara"
-msgstr ""
-
-#. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
-#. Options → Archives: a label before the list of where extracted files go
+#. text in phoneoptions.rs
 msgid "What an archive holds goes:"
 msgstr ""
 
@@ -14805,11 +12363,6 @@ msgstr ""
 msgid "Wildcard size"
 msgstr ""
 
-#. text in the Scheduler window
-#. the Scheduler, under "Wake the computer to run this queue" (Windows): "Allow wake timers" is on when plugged in, off on battery
-msgid "Windows allows wake timers only while plugged in"
-msgstr ""
-
 #. text in the Options window
 #. Options → General → Shortcut to show or hide window: shown in the disabled shortcut box on Linux (#558)
 msgid "Windows and macOS"
@@ -14856,11 +12409,6 @@ msgstr ""
 msgid "Windows is installing {kb}: follow its window."
 msgstr ""
 
-#. text in a dialog box
-#. why the computer could not be put to sleep (fills {error})
-msgid "Windows refused"
-msgstr ""
-
 #. text in netcheck.rs
 #. the network notice's headline (#2545): Windows itself refused MDM's connection (error 10013), as a security program's or a firewall's block does
 msgid "Windows refused MDM's connection: a security program or a firewall is blocking MDM."
@@ -14874,11 +12422,6 @@ msgstr ""
 #. message or event log entry in the main window
 #. after ticking "Open magnet links and .torrent files with Mister Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
 msgid "Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Mister Download Manager for MAGNET and .torrent."
-msgstr ""
-
-#. text in the Scheduler window
-#. the Scheduler, under "Wake the computer to run this queue" (Windows): its power option "Allow wake timers" is off
-msgid "Windows' power options don't allow wake timers"
 msgstr ""
 
 #. message or event log entry in the main window
@@ -14900,11 +12443,6 @@ msgstr ""
 msgid "Without Alarms & reminders, the queue starts by itself only while the app is open; otherwise a notice around the start time lets you start it."
 msgstr ""
 
-#. text in rssdlg.rs
-#. RSS feeds window, Download rules: under the boxes; | separates alternatives, * and ? are wildcards, 1x2 is season 1 episode 2
-msgid "Words: all of them; | between alternatives; * and ?. Episodes: 1x2;1x5-8;2x1-. Each episode once."
-msgstr ""
-
 #. group box title in the Options window; text in phoneoptions.rs
 #. Options → Regional: group box title
 msgid "Write dates and times"
@@ -14923,14 +12461,7 @@ msgid "Wrong code. Tries left: {n}"
 msgstr ""
 
 #. text in the Options window; text in phoneoptions.rs
-#. Allowed certificates table: short reason label
 msgid "Wrong name"
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. in Archive password: {name} is the archive's file name
-#. {name} = a file name (keep the braces as they are)
-msgid "Wrong password for {name}. Type it again:"
 msgstr ""
 
 #. text in the main window (menus, toolbar, Categories pane)
@@ -14940,11 +12471,6 @@ msgstr ""
 #. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 #. a date's order: year first (2026-10-30)
 msgid "Year, month, day"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Yemen"
 msgstr ""
 
 #. button in a dialog box; text in a dialog box; text in the Options window; text in a download's progress window; text in torrent downloads
@@ -15157,24 +12683,9 @@ msgstr ""
 msgid "yt-dlp: finds the video"
 msgstr ""
 
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Zambia"
-msgstr ""
-
-#. text in countries.rs
-#. a country's name (where a download's server is)
-msgid "Zimbabwe"
-msgstr ""
-
 #. text in zipphone.rs; text in zippreview.rs
 #. title of the window that lists the files inside a ZIP on its server, to tick those to download (#1775)
 msgid "Zip preview"
-msgstr ""
-
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-msgid "ZIP, 7Z, RAR, TAR, GZ and XZ; a split archive (.part1.rar, .7z.001) once\nevery volume is in. A file there already is kept: the new one is numbered."
 msgstr ""
 
 #. text in the Options window
@@ -15216,11 +12727,6 @@ msgstr ""
 #. a check of Test browser integration: {browser} is a browser's name, {version} the extension's version number
 #. {version} = a version number (keep the braces as they are)
 msgid "{browser}: the extension {version} connected"
-msgstr ""
-
-#. text in whereis.rs
-#. the tooltip of where a download's server is: {cdn} is a content delivery network's name (Cloudflare…)
-msgid "{cdn} serves this file: the place is its server's, often near you, not the site owner's."
 msgstr ""
 
 #. text in torrent downloads
@@ -15557,11 +13063,6 @@ msgstr ""
 msgid "{live} connected, {known} known"
 msgstr ""
 
-#. text in the Scheduler window
-#. the calendar's title: {month} = a month's name, {year} = its year
-msgid "{month} {year}"
-msgstr ""
-
 #. text in the download list (sizes, speeds, status)
 #. the phone's short time: minutes, as "52 min" (a time left); {m} = minutes
 #. {m} = minutes (keep the braces as they are)
@@ -15603,34 +13104,10 @@ msgstr ""
 msgid "{name} has finished. Keep sharing it?"
 msgstr ""
 
-#. text in extracting archives (a download's log, the Archive password window)
-#. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
-#. {name} = a file name (keep the braces as they are)
-msgid "{name} is a 7z or RAR archive. MDM extracts those with 7-Zip, which isn't installed."
-msgstr ""
-
 #. text in errors.rs
 #. error: a helper (yt-dlp, ffmpeg, gallery-dl, Node.js) is being downloaded already, by MDM's automatic update or another copy of MDM; {name} = its name
 #. {name} = a file name (keep the braces as they are)
 msgid "{name} is being downloaded already: try again in a moment"
-msgstr ""
-
-#. text in archtest.rs
-#. in the "Damaged archive" window: {name} is the archive's file name
-#. {name} = a file name (keep the braces as they are)
-msgid "{name} is damaged: its test found errors in it."
-msgstr ""
-
-#. text in archtest.rs
-#. in the "Damaged archive" window: {name} is the archive's first volume's file name
-#. {name} = a file name (keep the braces as they are)
-msgid "{name} is damaged: its test found errors in one of its volumes."
-msgstr ""
-
-#. text in extracting archives (a download's log, the Archive password window)
-#. in Archive password: {name} is the archive's file name
-#. {name} = a file name (keep the braces as they are)
-msgid "{name} is protected by a password:"
 msgstr ""
 
 #. message or event log entry in the main window; text in phonesystem.rs
@@ -15995,32 +13472,6 @@ msgstr ""
 #. the title of another window of a kind while the first is open (several Download File Info windows, one per link): {title} the window's own title, {n} its number, "Download File Info (2)"
 #. {n} = a number (keep the braces as they are)
 msgid "{title} ({n})"
-msgstr ""
-
-#. message or event log entry in the main window
-#. RSS feeds window, under the rules: {title} was added by the rule {rule}
-msgid "{title}: added by {rule}"
-msgstr ""
-
-#. message or event log entry in the main window
-#. RSS feeds window, under the rules: a rule's article is a torrent the list already has
-msgid "{title}: already in the list"
-msgstr ""
-
-#. message or event log entry in the main window
-#. RSS feeds window, under the rules: not added, because every file of it is named in Add torrent → Excluded names
-msgid "{title}: not added: every file of it is an excluded name"
-msgstr ""
-
-#. message or event log entry in the main window
-#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (MDM never writes into them unasked)
-msgid "{title}: not added: files of its names are already in {folder}"
-msgstr ""
-
-#. message or event log entry in the main window
-#. RSS feeds window, under the rules: a rule's article could not be added, with why
-#. {error} = an error message (keep the braces as they are)
-msgid "{title}: not added: {error}"
 msgstr ""
 
 #. text in errors.rs
@@ -17719,13 +15170,6 @@ msgid "&Add new download"
 msgstr ""
 
 #. menu command in the main window
-#. View → Window system: MDM chooses the window system itself at each start
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Automatic"
-msgstr ""
-
-#. menu command in the main window
 #. View → Text: letters drawn the classic way, hinted to whole pixels (crisp, coarse on a dense screen)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -17790,6 +15234,12 @@ msgstr ""
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
+msgid "&Download queues"
+msgstr ""
+
+#. menu command in the main window
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+msgctxt "menu"
 msgid "&Exit"
 msgstr ""
 
@@ -17818,13 +15268,6 @@ msgstr ""
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "&Keyboard shortcuts"
-msgstr ""
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-#. the trailing ... means it opens a window: keep it
-msgctxt "menu"
-msgid "&Language..."
 msgstr ""
 
 #. menu command in the main window
@@ -17878,20 +15321,6 @@ msgstr ""
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "&Restore"
-msgstr ""
-
-#. menu command in the main window
-#. Tasks menu: the RSS feeds window (feeds of torrents, and rules that add them)
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-#. the trailing ... means it opens a window: keep it
-msgctxt "menu"
-msgid "&RSS feeds..."
-msgstr ""
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Scheduler and queues"
 msgstr ""
 
 #. menu command in a download's progress window
@@ -17961,27 +15390,6 @@ msgid "&Video downloads"
 msgstr ""
 
 #. menu command in the main window
-#. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Wayland"
-msgstr ""
-
-#. menu command in the main window
-#. View menu: submenu choosing the window system MDM's windows use on Linux (X11 through XWayland, or Wayland)
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Window system"
-msgstr ""
-
-#. menu command in the main window
-#. View → Window system: X11's windows, through XWayland in a Wayland session (names of Linux display systems, usually kept as is)
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&X11 (XWayland)"
-msgstr ""
-
-#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Add &batch download"
@@ -18002,12 +15410,6 @@ msgid "Add &new download..."
 msgstr ""
 
 #. menu command in the main window
-#. View → Theme: picks a theme file or a Base16 or pywal colour scheme, copies it into the themes folder and uses it
-msgctxt "menu"
-msgid "Add a theme file…"
-msgstr ""
-
-#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Add batch download from &clipboard"
@@ -18025,38 +15427,8 @@ msgid "Add trackers..."
 msgstr ""
 
 #. menu command in the main window
-#. View → Theme: a style theme's name (GNOME's look, the Linux desktop), a name: keep "Adwaita" as written
-msgctxt "menu"
-msgid "Adwaita"
-msgstr ""
-
-#. menu command in the main window
-#. View → Theme: a style theme's name (Windows 7's glassy look), a name: keep "Aero" as written
-msgctxt "menu"
-msgid "Aero"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note under the choices; the choice takes effect when MDM is started again
-msgctxt "menu"
-msgid "Applies the next time MDM starts"
-msgstr ""
-
-#. menu command in the main window
-#. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
-msgctxt "menu"
-msgid "Aqua"
-msgstr ""
-
-#. menu command in the main window
 msgctxt "menu"
 msgid "Arrange files"
-msgstr ""
-
-#. menu command in the main window
-#. View → Theme: a style theme's name (KDE Plasma's look, the Linux desktop), a name: keep "Breeze" as written
-msgctxt "menu"
-msgid "Breeze"
 msgstr ""
 
 #. menu command in the main window
@@ -18160,12 +15532,6 @@ msgid "Choose a font &file..."
 msgstr ""
 
 #. menu command in the main window
-#. View → Theme: MDM's own look, the default (IDM's layout, Windows 11's controls)
-msgctxt "menu"
-msgid "Classic"
-msgstr ""
-
-#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Clear all &filters"
@@ -18176,20 +15542,10 @@ msgctxt "menu"
 msgid "Copy magnet link"
 msgstr ""
 
-#. menu command in the main window
-msgctxt "menu"
-msgid "Create new queue"
-msgstr ""
-
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Cu&t"
-msgstr ""
-
-#. menu command in the main window
-msgctxt "menu"
-msgid "Dark Mode support"
 msgstr ""
 
 #. menu command in the main window
@@ -18225,30 +15581,6 @@ msgid "Details..."
 msgstr ""
 
 #. menu command in the main window
-#. View → Draw with: a graphics system's name (Microsoft's), usually kept as is
-msgctxt "menu"
-msgid "Direct3D"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; what draws the windows and why: Direct3D 12 through Windows' own software renderer (WARP, keep the name), because this computer's graphics card has no Direct3D 12 driver
-msgctxt "menu"
-msgid "Direct3D 12 (WARP): this graphics card has no Direct3D 12 driver"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; Direct3D failed on this computer, so OpenGL draws the windows
-msgctxt "menu"
-msgid "Direct3D didn't start here: OpenGL draws"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; Direct3D draws the windows through Windows' own software renderer (WARP) instead of a graphics card
-msgctxt "menu"
-msgid "Direct3D draws with Windows' software renderer (WARP)"
-msgstr ""
-
-#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
@@ -18262,19 +15594,6 @@ msgid "Download in order"
 msgstr ""
 
 #. menu command in the main window
-#. View → Draw with: opens a window offering to download Mesa's software renderer (llvmpipe, keep the name), which draws MDM's windows with far less of the processor than Windows' own (WARP)
-#. the trailing ... means it opens a window: keep it
-msgctxt "menu"
-msgid "Download Mesa's software renderer (llvmpipe)..."
-msgstr ""
-
-#. menu command in the main window
-#. View menu: submenu choosing what draws MDM's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
-msgctxt "menu"
-msgid "Draw with"
-msgstr ""
-
-#. menu command in the main window
 #. verb: save the download list to a file
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -18282,27 +15601,10 @@ msgid "E&xport"
 msgstr ""
 
 #. menu command in the main window
-msgctxt "menu"
-msgid "Edit queue"
-msgstr ""
-
-#. menu command in the main window
-#. View → Theme: a style theme's name (a white canvas, emerald fills, 6-point corners), a name: keep "Emerald" as written
-msgctxt "menu"
-msgid "Emerald"
-msgstr ""
-
-#. menu command in the main window
 #. right-click menu: save this stopped download's data so far to one file, to go on with it on another computer (Tasks → Import → Unfinished download... there)
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "Export unfinished download..."
-msgstr ""
-
-#. menu command in the main window
-#. verb: unpack the downloaded archive (zip, 7z, rar) into its folder
-msgctxt "menu"
-msgid "Extract"
 msgstr ""
 
 #. menu command in the main window
@@ -18361,81 +15663,10 @@ msgid "H&elp contents"
 msgstr ""
 
 #. menu command in the main window
-msgctxt "menu"
-msgid "Hide drop target"
-msgstr ""
-
-#. menu command in the main window
-#. View → Theme: black and white with strong edges, for low vision
-msgctxt "menu"
-msgid "High contrast"
-msgstr ""
-
-#. menu command in the main window
-#. View → Window system: a greyed note; MDM's windows are Wayland's now
-msgctxt "menu"
-msgid "In use: Wayland"
-msgstr ""
-
-#. menu command in the main window
-#. View → Window system: a greyed note; MDM's windows are X11's (through XWayland) now
-msgctxt "menu"
-msgid "In use: X11 (XWayland)"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in MDM's log
-msgctxt "menu"
-msgid "It couldn't start: the log says why"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so MDM started again with OpenGL
-msgctxt "menu"
-msgid "Its first frame didn't show within 10 seconds"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: MDM crashed or was closed while starting with it
-msgctxt "menu"
-msgid "Its last start ended before its first frame"
-msgstr ""
-
-#. menu command in the main window
-#. View → Theme: a style theme's name (Windows XP's look), a name: keep "Luna" as written
-msgctxt "menu"
-msgid "Luna"
-msgstr ""
-
-#. menu command in the main window
 #. the window menu (a right-click on the title bar)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Ma&ximize"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a graphics system's name (Apple's), usually kept as is
-msgctxt "menu"
-msgid "Metal"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; Metal failed on this computer, so OpenGL draws the windows
-msgctxt "menu"
-msgid "Metal didn't start here: OpenGL draws"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; Metal draws the windows through a software renderer instead of a graphics card
-msgctxt "menu"
-msgid "Metal draws with a software renderer"
-msgstr ""
-
-#. menu command in the main window
-#. View → Theme: a style theme's name (Windows 8's flat look); keep "Metro" unless your language writes it otherwise
-msgctxt "menu"
-msgid "Metro"
 msgstr ""
 
 #. menu command in the main window
@@ -18454,24 +15685,6 @@ msgstr ""
 #. menu command in the main window
 msgctxt "menu"
 msgid "Move/Rename (Ctrl-M)"
-msgstr ""
-
-#. menu command in the main window
-#. View → Theme: the system's own colours (its accent colour, its high contrast)
-msgctxt "menu"
-msgid "Native"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: no graphics card here has a driver for that graphics system ("it")
-msgctxt "menu"
-msgid "No graphics card here has a driver for it"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note under Software; no software renderer could start on this computer, so the graphics card draws MDM's windows (the log says why)
-msgctxt "menu"
-msgid "No software renderer started here: the graphics card draws"
 msgstr ""
 
 #. menu command in the main window
@@ -18499,57 +15712,9 @@ msgid "Open folder"
 msgstr ""
 
 #. menu command in the main window
-#. View → Theme: opens the folder where theme files go (TOML or JSON)
-msgctxt "menu"
-msgid "Open themes folder"
-msgstr ""
-
-#. menu command in the main window
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "Open with..."
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a graphics system's name, usually kept as is
-msgctxt "menu"
-msgid "OpenGL"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: MDM crashed inside the graphics card's driver while OpenGL drew ("its": OpenGL's)
-msgctxt "menu"
-msgid "OpenGL crashed inside its driver here"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: it couldn't start on this computer
-msgctxt "menu"
-msgid "OpenGL didn't start here"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window froze inside the graphics card's driver while OpenGL drew
-msgctxt "menu"
-msgid "OpenGL froze inside the graphics driver here"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so MDM doesn't draw with it
-msgctxt "menu"
-msgid "OpenGL here is too old to draw MDM"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window stayed empty for 10 seconds, so MDM started again another way
-msgctxt "menu"
-msgid "OpenGL's first frame didn't show within 10 seconds"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: MDM crashed or was closed while starting with it
-msgctxt "menu"
-msgid "OpenGL's last start ended before its first frame"
 msgstr ""
 
 #. menu command in the main window
@@ -18571,12 +15736,6 @@ msgstr ""
 #. noun: opens the category's properties
 msgctxt "menu"
 msgid "Properties"
-msgstr ""
-
-#. menu command in the main window
-#. View → Theme: the colours of pywal (a program making colour schemes from the wallpaper), followed as they change; a name: keep "pywal" as written
-msgctxt "menu"
-msgid "pywal"
 msgstr ""
 
 #. menu command in the main window
@@ -18635,12 +15794,6 @@ msgstr ""
 
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "S&cheduler"
-msgstr ""
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "S&ettings..."
@@ -18657,12 +15810,6 @@ msgstr ""
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "Save .torrent file as..."
-msgstr ""
-
-#. menu command in the main window
-#. command: opens this queue's schedule (when it starts and stops)
-msgctxt "menu"
-msgid "Schedule"
 msgstr ""
 
 #. menu command in the main window; menu command in standard windows
@@ -18689,47 +15836,6 @@ msgstr ""
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "Share..."
-msgstr ""
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Show &drop target"
-msgstr ""
-
-#. menu command in the main window
-msgctxt "menu"
-msgid "Show Mister Download Manager"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a choice; the processor draws MDM's windows (a software renderer) instead of the graphics card, for a graphics driver that draws them wrongly
-msgctxt "menu"
-msgid "Software"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; Mesa's software renderer (llvmpipe, keep the name) failed on this computer, so Windows' own software renderer (WARP, keep the name) draws
-msgctxt "menu"
-msgid "Software (llvmpipe) didn't start here: WARP draws"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note under Software; Mesa's software renderer, llvmpipe (keep the name), draws MDM's windows now
-msgctxt "menu"
-msgid "Software (llvmpipe) draws"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; Mesa's software renderer (llvmpipe, keep the name) is downloaded and draws the windows from MDM's next start
-msgctxt "menu"
-msgid "Software (llvmpipe) draws from the next start"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; what draws the windows: Mesa's software renderer, llvmpipe (keep the name), because no graphics card here has a driver MDM can draw with
-msgctxt "menu"
-msgid "Software (llvmpipe): no graphics card here has a driver for MDM"
 msgstr ""
 
 #. menu command in the main window
@@ -18795,29 +15901,6 @@ msgid "Tell a &friend"
 msgstr ""
 
 #. menu command in the main window
-#. verb: read the downloaded archive (zip, 7z, rar) back and check that none of its files is damaged
-msgctxt "menu"
-msgid "Test archive"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: the graphics card stopped working twice (a driver update or reset)
-msgctxt "menu"
-msgid "The graphics card was lost twice in 10 minutes"
-msgstr ""
-
-#. menu command in the main window
-msgctxt "menu"
-msgid "The window froze inside the graphics driver with it"
-msgstr ""
-
-#. menu command in the main window
-#. View menu: submenu choosing MDM's look (colours, sizes, icons): Classic, Native…
-msgctxt "menu"
-msgid "Theme"
-msgstr ""
-
-#. menu command in the main window
 #. Tasks → Export submenu: copy every download address to the clipboard
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -18873,24 +15956,6 @@ msgstr ""
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "Verify checksum..."
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a graphics system's name (Khronos', used on Linux), usually kept as is
-msgctxt "menu"
-msgid "Vulkan"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; Vulkan failed on this computer, so OpenGL draws the windows
-msgctxt "menu"
-msgid "Vulkan didn't start here: OpenGL draws"
-msgstr ""
-
-#. menu command in the main window
-#. View → Draw with: a greyed note; Vulkan draws the windows through a software renderer instead of a graphics card
-msgctxt "menu"
-msgid "Vulkan draws with a software renderer"
 msgstr ""
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
@@ -18980,13 +16045,8 @@ msgctxt "toolbar"
 msgid "Resume"
 msgstr ""
 
-#. toolbar button in the main window
-#. noun: the tool that starts and stops queues on time
-msgctxt "toolbar"
-msgid "Scheduler"
-msgstr ""
-
 #. toolbar button in the main window; toolbar button in phone.rs
+#. noun: the tool that starts and stops queues on time
 msgctxt "toolbar"
 msgid "Start Queue"
 msgstr ""

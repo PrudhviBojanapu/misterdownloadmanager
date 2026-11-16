@@ -1196,7 +1196,6 @@ mod tests {
             max_connections: 12,
             proxy_pass: "S3CRET-proxy".into(),
             aria2_token: "S3CRET-aria2".into(),
-            archive_passwords: "S3CRET-zip".into(),
             site_logins: vec![("a.test".into(), "me".into(), "S3CRET-site".into())],
             debrid_accounts: vec![crate::settings::DebridAccount {
                 id: 1,

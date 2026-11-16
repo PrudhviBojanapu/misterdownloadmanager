@@ -898,7 +898,7 @@ impl Properties {
         let server = if item.torrent.is_some() || helpers && seen.is_none() {
             crate::i18n::t("not one server (peers, or a helper's)").to_owned()
         } else if let Some(seen) = &seen {
-            crate::whereis::words(seen).unwrap_or_else(|| "...".to_owned())
+            crate::whereis::words(seen)
         } else {
             crate::i18n::t("known once it has run").to_owned()
         };

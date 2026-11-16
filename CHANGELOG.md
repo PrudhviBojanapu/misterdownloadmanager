@@ -5,6 +5,29 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 
 ## [Unreleased]
 
+### Local Windows fixes
+
+- Native window dragging coalesces position-only notifications instead of repainting every
+  viewport at each mouse movement. Windows still moves the window immediately; the final
+  position reaches the UI when the drag ends. Download updates, resizing and DPI changes
+  continue normally.
+- Download progress windows have native resize borders and resize cursors. The title bar
+  follows the window width; status text, progress bars and connection details use the extra
+  width, and a taller window shows more connections. Smaller windows keep scrolling access
+  to the original controls.
+
+### Local download fixes
+
+- Interactive file downloads check the intended destination against both saved downloads
+  and disk files, even when a signed URL changes. The existing duplicate-download dialog,
+  rather than a separate popup, asks
+  whether to skip, use a numbered name, overwrite, or use/resume an unfinished download.
+  Running downloads cannot be overwritten. Resume keeps the existing segments and
+  validators and refreshes the address; missing or incompatible partial data disables it.
+  Overwrite discards partial data only after confirmation and preserves a completed file
+  until its replacement succeeds. Browser automatic starts use the same check; explicitly
+  silent command-line downloads retain their scripting behavior.
+
 These changes come in the next version.
 
 Until the release, each one is a file of its own in [changes/](changes/) ([how to add one](CONTRIBUTING.md#changelog-entries)); `python tools/release/changelog.py show` prints this changelog with them here.
@@ -1032,6 +1055,75 @@ Until the release, each one is a file of its own in [changes/](changes/) ([how t
 - **Uninstalling right after MDM quits removes the whole program** ([#2728](https://github.com/anefzaoui/misterdownloadmanager/issues/2728)): an uninstall (or an update) started a moment after MDM closed could leave `misterdownloadmanager.exe` in the program folder, because MDM's crash-report helper, a second copy of the program, keeps running a few seconds after the window closes. Setup and the uninstaller now wait for every copy of MDM's program to end, up to 15 seconds, before they replace or remove its files.
 - **32-bit Windows without a graphics driver: MDM offers Mesa's software drawing** ([#2728](https://github.com/anefzaoui/misterdownloadmanager/issues/2728)): on 32-bit Windows 10 and 11, Windows' own software renderer can't draw MDM, so on a PC without its graphics card's driver (or a virtual machine) MDM only said it couldn't open its windows. It now asks first, as Windows 7's build does, whether to download Mesa's software renderer (llvmpipe), and starts again with it.
 - **MDM no longer suspended by anti-ransomware protection during big downloads** ([#2606](https://github.com/anefzaoui/misterdownloadmanager/issues/2606)): before every save of the download list, MDM read the whole list file again to make its backups, then replaced it. Behaviour-based protection tools such as Acronis Active Protection count that read-then-replace as ransomware, and suspended MDM ("Not responding", downloads stopped) a few minutes into large downloads. The backups are now made from the list MDM last saved, without reading the file again. Found and fixed by @ahmedsadman.
+
+## [0.5.8]
+
+### Windows fork
+
+- Rebased on current upstream (78 new commits), keeping: the notification-area downloads
+  panel (a click on the tray icon shows running downloads with Pause and Cancel), the
+  browser popup's recent downloads list, SOCKS proxy type and **Test** in Options,
+  helper self-repair, choosing a torrent's files when adding it, downloading part of a
+  video, and many download, video and torrent fixes.
+- The popup's recent downloads never show an address's user name or password.
+- Archive testing is not included: it needs the 7-Zip and archive features this fork removes.
+
+## [0.5.7]
+
+### Windows fork
+
+- Rebased on current upstream (49 new commits): faster pause on slow disks, logging that no
+  longer stalls the window, GitHub update rate-limit fallback, SourceForge and browser-check
+  fixes, file-name decoding, expired-link renewal, video and torrent recovery fixes.
+- FTP, FTPS and FTPES downloads are supported again, including PASV mode and address logins.
+- `misterdownloadmanager-cli add`, the typed `add` operation and MCP `add_download` take
+  `--cookie` (`-` reads standard input), `--private` and `--no-complete-dialog`
+  (`--quiet-complete`): that download alone never shows **Download complete**, without
+  changing Options. Cookie values are redacted from debug output.
+- A name typed in Save As that is already on disk is asked about once, as the download starts,
+  with the fork's skip, numbered, overwrite and resume choices.
+
+## [0.5.6]
+
+### Windows fork
+
+- Rebased on current upstream, retaining the Windows x64, English, Edge-only fork and its
+  approved feature removals. Includes updated browser-like ranged requests, CLI/MCP add options
+  and filtering, Save As naming, mixed-DPI dialogs, keyboard access, and redirect handling.
+- Browser-captured downloads now carry cookies from the matching browser store. Cookie domain,
+  path, HTTPS-only and expiry rules remain enforced across redirects.
+- Keeps newest downloads at the top and the signed fork update flow for the app and bundled Edge
+  extension.
+
+## [0.5.5]
+
+### Windows fork
+
+- The download list opens sorted newest first (the Added column, descending), so new and
+  running downloads sit at the top. Clicking a column header still changes the sort.
+
+## [0.5.4]
+
+### Windows fork
+
+- Rebased on the latest upstream (CLI `start-queue`/`stop-queue`).
+- Confirms the automatic update path: an installed 0.5.3 finds this signed release on the
+  fork, installs it silently once idle, restarts, and the bundled Edge extension reloads
+  itself to the new version.
+
+## [0.5.3]
+
+### Windows fork
+
+- Automatic app updates use this fork's GitHub releases and pinned release-signing key.
+  Installation waits until downloads, active queues and file moves/renames have been idle
+  for 30 seconds; active downloads are not interrupted by an automatic restart.
+- The bundled unpacked Edge extension detects a newer local version and reloads itself.
+  Extension files arrive with the verified app update, not as remotely loaded scripts.
+  Load `{app}\extension\chromium` once; a separately extracted extension ZIP is not linked
+  to the installed app and must be replaced manually.
+- English/Edge-only Windows x64 packaging, dark Metro with colorful icons, retained-feature
+  CLI/MCP automation, and the approved lean feature set.
 
 ## [0.5.2] - 2026-11-09
 

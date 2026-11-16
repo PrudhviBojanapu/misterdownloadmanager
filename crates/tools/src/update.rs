@@ -8,6 +8,14 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::{Error, signed_by_mdm, sum_for};
 
+/// This fork's repository (`owner/name`).
+pub const REPO_PATH: &str = "PrudhviBojanapu/misterdownloadmanager";
+/// This fork's release metadata; never query upstream for self-updates.
+pub const RELEASES_API: &str =
+    "https://api.github.com/repos/PrudhviBojanapu/misterdownloadmanager/releases/latest";
+/// Manual-update fallback when a release has no compatible or trusted update asset.
+pub const RELEASES_PAGE: &str = "https://github.com/PrudhviBojanapu/misterdownloadmanager/releases";
+
 /// How this copy of MDM was installed: what an update replaces, and how.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Install {
@@ -293,6 +301,17 @@ pub async fn fetch(
     net: &mdm_engine::Options,
     progress: &Progress,
 ) -> Result<PathBuf, Error> {
+    fetch_signed(assets, name, dir, net, progress, signed_by_mdm).await
+}
+
+pub(crate) async fn fetch_signed(
+    assets: &[(String, String)],
+    name: &str,
+    dir: &Path,
+    net: &mdm_engine::Options,
+    progress: &Progress,
+    verify: fn(&[u8], &[u8]) -> bool,
+) -> Result<PathBuf, Error> {
     let url = |file: &str| {
         assets
             .iter()
@@ -305,7 +324,7 @@ pub async fn fetch(
         &client,
         &url("SHA256SUMS.txt")?,
         &url("SHA256SUMS.txt.sig")?,
-        signed_by_mdm,
+        verify,
     )
     .await?;
     let expected =
@@ -581,10 +600,25 @@ Connection: close
         let dir = tempfile::tempdir().unwrap();
         // Through MDM's own engine, as the app fetches it.
         let net = crate::net(mdm_engine::Proxy::None);
+        // Historical upstream fixtures must not pass the fork's production trust root.
+        let err = fetch(&assets(&base), zip, dir.path(), &net, &Progress::default()).await;
+        assert!(matches!(err, Err(Error::BadSignature)), "{err:?}");
+        assert!(!dir.path().join(zip).exists());
+        // Keep testing the download/checksum pipeline with the fixture's own public key.
+        let fixture_key = |sums: &[u8], sig: &[u8]| {
+            crate::signed_by(include_str!("../keys/mdm-release.asc"), sums, sig)
+        };
         let progress = Progress::default();
-        let file = fetch(&assets(&base), zip, dir.path(), &net, &progress)
-            .await
-            .unwrap();
+        let file = fetch_signed(
+            &assets(&base),
+            zip,
+            dir.path(),
+            &net,
+            &progress,
+            fixture_key,
+        )
+        .await
+        .unwrap();
         let len = std::fs::metadata(&file).unwrap().len();
         assert_eq!(progress.got.load(Ordering::Relaxed), len);
         assert_eq!(progress.fraction(), Some(1.0));
@@ -595,12 +629,13 @@ Connection: close
             b"new program"
         );
         // A file that isn't the one the signed list names is refused, and not kept.
-        let err = fetch(
+        let err = fetch_signed(
             &assets(&base),
             setup,
             dir.path(),
             &net,
             &Progress::default(),
+            fixture_key,
         )
         .await;
         assert!(matches!(err, Err(Error::BadChecksum)), "{err:?}");
@@ -770,43 +805,30 @@ Connection: close
         );
     }
 
-    /// The Windows names are build.ps1's and mdm.iss's: x64's as before, the others with their
-    /// processor.
+    /// This fork packages x64 setup and portable only, while retaining legacy asset selectors.
     #[test]
     fn the_windows_names_are_build_ps1_s() {
         let script = include_str!("../../../tools/installer/build.ps1").replace("\r\n", "\n");
-        assert!(script.contains(
-            "\nNew-Zip \"MisterDownloadManager-$version-portable$suffix\" $true\nNew-Zip \"MisterDownloadManager-$version-$plain\" $false\n"
-        ));
-        assert!(script.contains(
-            "$suffix = if ($Windows7) { \"-win7-$Arch\" } elseif ($Arch -eq \"x64\") { \"\" } else { \"-$Arch\" }"
-        ));
-        assert!(script.contains("$plain = if ($Windows7) { \"win7-$Arch\" } else { $Arch }"));
-        assert!(script.contains("[ValidateSet(\"x64\", \"arm64\", \"x86\")]"));
+        assert_eq!(
+            script
+                .lines()
+                .filter(|line| line.starts_with("New-Zip "))
+                .collect::<Vec<_>>(),
+            ["New-Zip \"MisterDownloadManager-$version-portable\""],
+            "only the portable application ZIP is packaged"
+        );
+        assert!(script.contains("[ValidateSet(\"x64\")]"));
+        assert!(script.contains("$target = \"x86_64-pc-windows-msvc\""));
         let iss = include_str!("../../../tools/installer/mdm.iss").replace("\r\n", "\n");
-        assert!(iss.contains(
-            "#ifdef Win7\nOutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup-win7-{#Arch}\n#elif Arch == \"x64\"\nOutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup\n#else\nOutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup-{#Arch}\n#endif"
-        ));
-        // Windows 7's build (-Windows7), x64 and x86.
-        for arch in [Arch::X64, Arch::X86] {
-            let a = arch.name();
-            assert_eq!(
-                Install::Installer.assets_of(Some(arch), true, "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-setup-win7-{a}.exe")]
-            );
-            assert_eq!(
-                Install::PortableZip.assets_of(Some(arch), true, "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-portable-win7-{a}.zip")]
-            );
-            assert_eq!(
-                Install::PlainZip.assets_of(Some(arch), true, "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-win7-{a}.zip")]
-            );
-        }
-        // The version from tools/release/version.py: the names say its display form, Windows'
-        // file version its four numbers (a pre-release's below its release's).
+        assert_eq!(
+            iss.lines()
+                .filter(|line| line.starts_with("OutputBaseFilename="))
+                .collect::<Vec<_>>(),
+            ["OutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup"]
+        );
         assert!(script.contains("\"/DAppVersion=$version\", \"/DFileVersion=$($forms.win4)\""));
         assert!(iss.contains("\nVersionInfoVersion={#FileVersion}\n"));
+        // Historical selectors must still distinguish each installation kind and processor.
         for arch in [Arch::X64, Arch::Arm64, Arch::X86] {
             let (a, suffix) = match arch {
                 Arch::X64 => ("x64", String::new()),

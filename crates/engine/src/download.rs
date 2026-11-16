@@ -327,6 +327,21 @@ pub fn supported(url: &Url) -> bool {
     matches!(url.scheme(), "http" | "https") || crate::ftp::is_ftp(url)
 }
 
+/// Remove a URL's password before displaying or persisting it.
+pub fn without_password(url: &Url) -> Url {
+    let mut url = url.clone();
+    let _ = url.set_password(None);
+    url
+}
+
+fn require_supported(url: &Url) -> Result<(), Error> {
+    if supported(url) {
+        Ok(())
+    } else {
+        Err(Error::UnsupportedScheme(url.scheme().to_owned()))
+    }
+}
+
 impl Default for Options {
     fn default() -> Self {
         Options {
@@ -454,6 +469,8 @@ pub struct Request {
 /// failure itself for an interface to word in its own language (`Snapshot::failure`).
 #[derive(Clone, Debug, thiserror::Error)]
 pub enum Error {
+    #[error("unsupported URL scheme {0}: only HTTP and HTTPS downloads are supported")]
+    UnsupportedScheme(String),
     #[error("{}", describe_http(.0))]
     Http(Arc<reqwest::Error>),
     #[error("server answered {0}")]
@@ -609,6 +626,7 @@ impl Error {
         matches!(
             self,
             Error::FileChanged
+                | Error::UnsupportedScheme(_)
                 | Error::NoRanges
                 | Error::BadState(_)
                 | Error::Io(_)
@@ -1565,6 +1583,7 @@ async fn probe_kept_with(
             validators,
         ));
     }
+    require_supported(&url)?;
     // A cookie jar of its own (#1540), which the download takes on with the kept answer.
     let opts = &opts.with_jar();
     let as_get = AsGet::default();
@@ -1948,6 +1967,7 @@ impl Download {
         Download::spawn(req.url.clone(), move |shared, cancel| {
             let sh = shared.clone();
             let body = async move {
+                require_supported(&req.url)?;
                 after_clearing(req.dest.folder(), &cancel).await?;
                 after_settling(&req.dest, &cancel).await?;
                 if crate::ftp::is_ftp(&req.url) {
@@ -3005,6 +3025,7 @@ fn client_with(
     seen: &Arc<crate::server::ServerSeen>,
     follow: bool,
 ) -> Result<Client, Error> {
+    require_supported(url)?;
     let port = url.port_or_known_default().unwrap_or(443);
     let route = &opts.route;
     // An IP address in the URL never reaches the resolver, which drops what the chosen adapter
@@ -3285,6 +3306,7 @@ async fn run_fresh(
     cancel: CancellationToken,
     kept: Option<KeptAnswer>,
 ) -> Result<Outcome, Error> {
+    require_supported(&req.url)?;
     // The cookie jar of the look whose answer it goes on with (#1540), else its own.
     let mut opts = match kept.as_ref().and_then(|k| k.jar.clone()) {
         Some(jar) => Options {
@@ -4071,6 +4093,8 @@ async fn run_resume(
     shared: Arc<Shared>,
     cancel: CancellationToken,
 ) -> Result<Outcome, Error> {
+    require_supported(&saved.url)?;
+    require_supported(&saved.final_url)?;
     let mut opts = opts.with_jar();
     if saved.asked_as_mdm
         && let Some(agent) = opts.agent_fallback.take()
@@ -5791,6 +5815,7 @@ async fn get(
     jar: Option<&crate::cookies::CookieJar>,
     cancel: &CancellationToken,
 ) -> Result<(Response, HeaderMap, Duration), Error> {
+    require_supported(&url)?;
     let (mut url, mut headers) = (url, headers);
     // #2591: a 401 is a refusal the other IP family may not get only when no login was sent.
     let with_login = headers.contains_key(header::AUTHORIZATION)

@@ -11,6 +11,8 @@ use super::phone::{self, Ico, PhonePage};
 use super::*;
 use crate::phonekit::{self as kit, Bar, Dialog, DialogOut, Nav, Row, Trailing};
 
+const SHORT_DAYS: [&str; 7] = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
 /// The pages of this part, on the phone's page stack ([`PhonePage::System`]).
 pub(crate) enum SystemPage {
     /// One queue, by its name (stored, as the app keeps it).
@@ -127,7 +129,7 @@ fn days_text(days: &[bool; 7]) -> String {
     [1, 2, 3, 4, 5, 6, 0]
         .iter()
         .filter(|d| days[**d])
-        .map(|d| crate::i18n::t(crate::scheduler::SHORT_DAYS[*d]).to_owned())
+        .map(|d| crate::i18n::t(SHORT_DAYS[*d]).to_owned())
         .collect::<Vec<_>>()
         .join(", ")
 }
@@ -708,18 +710,11 @@ impl App {
         })
     }
 
-    /// The queues changed as `edit` says, applied as the Scheduler's Apply does.
+    /// Edit the basic queues without activating legacy schedules.
     pub(crate) fn edit_queues(&mut self, edit: impl FnOnce(&mut Vec<Queue>)) {
         let mut queues = self.queues.clone();
         edit(&mut queues);
-        // On a phone the start time wakes the app (an exact alarm), as "Wake the computer" does.
-        if cfg!(target_os = "android") {
-            for q in &mut queues {
-                q.schedule.wake = q.schedule.start_at.is_some();
-            }
-        }
-        let limits = crate::scheduler::Limits::from_settings(&self.settings);
-        self.scheduler_action(crate::scheduler::Action::Apply { queues, limits });
+        self.queues = queues;
         self.dirty = true;
     }
 
@@ -931,7 +926,7 @@ impl App {
                 let order = [1usize, 2, 3, 4, 5, 6, 0];
                 let labels: Vec<String> = order
                     .iter()
-                    .map(|d| crate::i18n::t(crate::scheduler::SHORT_DAYS[*d]).to_owned())
+                    .map(|d| crate::i18n::t(SHORT_DAYS[*d]).to_owned())
                     .collect();
                 let on: Vec<bool> = order.iter().map(|d| s.days[*d]).collect();
                 if let Some(k) = kit::day_toggles(ui, id("days"), &labels, &on) {

@@ -75,115 +75,12 @@ pub fn set(theme: Theme) {
     GENERATION.fetch_add(1, Ordering::AcqRel);
 }
 
-/// Makes the theme with this id the active one: a built-in, or a file in the themes folder
-/// (`themefile`), or a theme file's path; Native is made from what the system says. A theme
-/// that can't be read leaves the classic look, logged. Returns what was skipped or went wrong.
-pub fn select(id: &str, ctx: &egui::Context) -> Vec<String> {
-    let id = id.to_owned();
-    *PICKING.lock().unwrap_or_else(|e| e.into_inner()) = None;
-    // pywal's file is followed again only if this theme is made from it (`themefile::load_in`).
-    crate::themefile::forget_pywal();
-    *SELECTED.lock().unwrap_or_else(|e| e.into_inner()) = id.clone();
-    if id.is_empty() || id == CLASSIC.id {
-        set(CLASSIC.clone());
-        return Vec::new();
-    }
-    if id == "native" {
-        let system = crate::native::system(ctx);
-        *NATIVE_SEEN.lock().unwrap_or_else(|e| e.into_inner()) = Some(system);
-        set(crate::native::theme(&system));
-        return Vec::new();
-    }
-    let (loaded, followed) = crate::themefile::read(&id);
-    take(&id, loaded, followed)
-}
-
-/// A theme file's theme, read (`themefile::read`), made the active one; pywal's file followed
-/// from now on when the theme is made from it. One that can't be read leaves the classic look.
-fn take(
-    id: &str,
-    loaded: Result<crate::themefile::Loaded, String>,
-    followed: Option<crate::themefile::Followed>,
-) -> Vec<String> {
-    match loaded {
-        Ok(loaded) => {
-            crate::themefile::follow_pywal(followed);
-            for w in &loaded.warnings {
-                tracing::warn!("theme {id}: {w}");
-            }
-            set(loaded.theme);
-            loaded.warnings
-        }
-        Err(e) => {
-            tracing::warn!("theme {id}: {e}; the classic look instead");
-            set(CLASSIC.clone());
-            vec![e]
-        }
-    }
-}
-
-/// Whether [`select`] reads nothing from the disk for `id`: the classic look, Native, a
-/// built-in.
-fn built_in(id: &str) -> bool {
-    id.is_empty()
-        || id == CLASSIC.id
-        || id == "native"
-        || crate::palette::builtins().iter().any(|t| t.id == id)
-}
-
-/// A theme picked in View → Theme, read beside the window's thread (#1292): a theme file and its
-/// icons (up to some hundred small files) are read on a thread of their own, and the theme in
-/// use stays until [`poll_pick`] makes the new one active. A built-in is selected at once. True
-/// when it was ([`select`]).
-pub fn pick(id: &str, ctx: &egui::Context) -> bool {
-    if built_in(id) {
-        select(id, ctx);
-        return true;
-    }
-    let id = id.to_owned();
-    *PICKING.lock().unwrap_or_else(|e| e.into_inner()) = Some(id.clone());
-    let ctx = ctx.clone();
-    crate::launch::spawn("theme", move || {
-        let (loaded, followed) = crate::themefile::read(&id);
-        // Kept only while it is still the pick: a later pick's read isn't replaced by it.
-        let picking = PICKING.lock().unwrap_or_else(|e| e.into_inner());
-        if picking.as_deref() == Some(id.as_str()) {
-            *PICKED.lock().unwrap_or_else(|e| e.into_inner()) = Some((id, loaded, followed));
-        }
-        drop(picking);
-        ctx.request_repaint();
-    });
-    false
-}
-
-/// A theme file read for [`pick`]: its id, what was read, pywal's file to follow.
-type Picked = (
-    String,
-    Result<crate::themefile::Loaded, String>,
-    Option<crate::themefile::Followed>,
-);
-
-/// The theme [`pick`] reads now (the newest asked).
-static PICKING: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
-static PICKED: std::sync::Mutex<Option<Picked>> = std::sync::Mutex::new(None);
-
-/// The theme [`pick`] read, made the active one, if it is still the one picked last (a later
-/// pick wins): true when it was (the caller applies it: `apply_theme`, `apply_mode`).
-pub fn poll_pick() -> bool {
-    let Some((id, loaded, followed)) = PICKED.lock().unwrap_or_else(|e| e.into_inner()).take()
-    else {
-        return false;
-    };
-    let mut picking = PICKING.lock().unwrap_or_else(|e| e.into_inner());
-    if picking.as_deref() != Some(id.as_str()) {
-        return false;
-    }
-    *picking = None;
-    drop(picking);
-    crate::themefile::forget_pywal();
-    *SELECTED.lock().unwrap_or_else(|e| e.into_inner()) = id.clone();
-    take(&id, loaded, followed);
-    true
+/// Apply the fork's Metro dark appearance, including when migrating an older preference.
+pub fn select(_id: &str, _ctx: &egui::Context) -> Vec<String> {
+    *SELECTED.lock().unwrap_or_else(|e| e.into_inner()) = "metro".into();
+    DARK.store(true, Ordering::Relaxed);
+    set(crate::palette::builtins()[0].clone());
+    Vec::new()
 }
 
 /// Off-screen test runs only (MDM_OFFSCREEN): MDM_LAB_THEME names a file that gets the id of the
@@ -2919,35 +2816,6 @@ mod mode_tests {
     use super::{font_size_at, font_size_for, scaled, snap_text_size, wanted};
 
     /// #60: Always dark wins whatever the system says; otherwise Dark Mode support follows it.
-    /// #1292: a theme file picked in View → Theme is read beside the window's thread, and the
-    /// last one picked is the one made active; one that can't be read leaves the classic look.
-    /// (Files that aren't there: the classic look stays, as the other tests expect it.)
-    #[test]
-    fn a_theme_file_picked_is_read_beside_the_window_thread() {
-        // Taking the pick clears the pywal file followed: not while its own test checks it.
-        let _one_at_a_time = crate::themefile::PYWAL_TEST
-            .lock()
-            .unwrap_or_else(|e| e.into_inner());
-        let ctx = egui::Context::default();
-        let dir = tempfile::tempdir().unwrap();
-        let first = dir.path().join("first.toml").display().to_string();
-        let last = dir.path().join("last.toml").display().to_string();
-        assert!(
-            !super::pick(&first, &ctx),
-            "a file is read beside the window's thread"
-        );
-        assert!(!super::pick(&last, &ctx));
-        let until = std::time::Instant::now() + std::time::Duration::from_secs(20);
-        while !super::poll_pick() {
-            assert!(std::time::Instant::now() < until, "the pick never came in");
-            std::thread::sleep(std::time::Duration::from_millis(5));
-        }
-        assert_eq!(super::selected(), last, "the last pick wins");
-        assert_eq!(super::current().id, super::CLASSIC.id);
-        assert!(!super::poll_pick(), "taken once");
-        assert!(super::built_in("metro") && super::built_in("") && !super::built_in(&first));
-    }
-
     #[test]
     fn always_dark_wins_else_the_system_decides() {
         for system in [false, true] {
@@ -4231,9 +4099,8 @@ mod status_width_tests {
             super::fc_font("sans-serif").map(|(f, _)| f)
         );
         let mut widest = (0.0f32, String::new());
-        for code in ["en", "de", "fr", "ru", "ar"] {
-            let lang = i18n.from_code(code).expect("a catalog");
-            let i18n = crate::i18n::i18n_with(lang);
+        for lang in i18n.languages() {
+            let code = i18n.code(lang);
             let full = craft_i18n::Format::from_tag(code).percent(1.0, 0);
             for zoom in [1.0, 1.5] {
                 let ctx = egui::Context::default();

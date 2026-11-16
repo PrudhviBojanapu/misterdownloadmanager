@@ -318,21 +318,6 @@ impl Grabber {
                 "",
                 None,
             );
-            let was = pk.extract;
-            let row = kit::Row::new(crate::i18n::t("Extract when done"))
-                .trailing(Trailing::Switch(pk.extract));
-            if kit::row(ui, id.with("extract"), &row).clicked() {
-                kit::haptic();
-                pk.extract = !pk.extract;
-            }
-            pk.extract_set |= was != pk.extract;
-            let row = kit::Row::new(crate::i18n::t("Delete archives after extracting"))
-                .trailing(Trailing::Switch(pk.delete && pk.extract))
-                .enabled(pk.extract);
-            if kit::row(ui, id.with("delete"), &row).clicked() && pk.extract {
-                kit::haptic();
-                pk.delete = !pk.delete;
-            }
         });
         if pick {
             let from = pk.folder.clone();

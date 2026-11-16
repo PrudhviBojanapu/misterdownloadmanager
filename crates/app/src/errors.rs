@@ -98,6 +98,7 @@ pub fn describe(e: &Error) -> String {
             t("the FTP server answered {code} {reply}"),
             &[("code", &ltr(&code.to_string())), ("reply", &ltr(text))],
         ),
+        Error::UnsupportedScheme(_) => e.to_string(),
         Error::Refused(r) => refusal(r),
         Error::Zip(p) => zip_problem(p),
         Error::NoCertificates => {

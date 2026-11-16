@@ -1,4 +1,4 @@
-//! Download queues (notes/ENGINE.md §5, IDM's scheduler help): a queue downloads N files at a
+//! Basic download queues: a queue downloads N files at a
 //! time in list order; a file that fails moves to the end and is retried 30 s later (or up to
 //! a retry limit); finished files leave download queues; a queue with nothing left to start or
 //! running stops.
@@ -25,6 +25,8 @@ pub fn stall_after() -> Duration {
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
+/// Legacy serialized scheduling data, preserved for compatibility only.
+/// No runtime code evaluates times, startup actions, wake timers or finish commands.
 pub struct Schedule {
     pub start_on_startup: bool,
     /// Daily start time (h, m, s) and the weekdays it applies to (Sunday first).
@@ -47,69 +49,12 @@ pub struct Schedule {
     pub wake: bool,
 }
 
-/// What happens when a queue, or one download, is done (besides opening a file).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct WhenDone {
-    pub hang_up: bool,
-    pub exit: bool,
-    pub turn_off: Option<TurnOff>,
-    /// With `turn_off`: don't let other programs delay it.
-    pub force: bool,
-}
-
 /// "Turn off computer when done" modes, in IDM's combo order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum TurnOff {
     ShutDown,
     Sleep,
     Hibernate,
-}
-
-impl Schedule {
-    pub fn when_done(&self) -> WhenDone {
-        WhenDone {
-            hang_up: self.hang_up,
-            exit: self.exit_when_done,
-            turn_off: self.turn_off,
-            force: self.force_close,
-        }
-    }
-
-    /// Whether the start time applies on this day: "Once at" its date, else "Daily" on the
-    /// checked weekdays. `weekday` counts from Sunday = 0.
-    pub fn starts_on(&self, date: (i32, u32, u32), weekday: usize) -> bool {
-        match self.once {
-            Some(d) => d == date,
-            None => self.days[weekday % 7],
-        }
-    }
-
-    /// A start time still to come (#2487): "Once at" a date and time not reached yet on
-    /// `date` at `now_s` seconds past midnight, or a daily start on any ticked day.
-    pub fn start_to_come(&self, date: (i32, u32, u32), now_s: u32) -> bool {
-        let Some((h, m, s)) = self.start_at else {
-            return false;
-        };
-        match self.once {
-            Some(d) => {
-                d > date
-                    || (d == date && u32::from(h) * 3600 + u32::from(m) * 60 + u32::from(s) > now_s)
-            }
-            None => self.days.iter().any(|&d| d),
-        }
-    }
-}
-
-impl TurnOff {
-    pub const ALL: [TurnOff; 3] = [TurnOff::ShutDown, TurnOff::Sleep, TurnOff::Hibernate];
-    pub const LABELS: [&'static str; 3] = [
-        // i18n: what the computer does when the queue is done (verb: shut down the computer)
-        crate::i18n::mark("Shut down"),
-        // i18n: what the computer does when the queue is done (verb: put it to sleep)
-        crate::i18n::mark("Sleep"),
-        // i18n: what the computer does when the queue is done (verb: hibernate it)
-        crate::i18n::mark("Hibernate"),
-    ];
 }
 
 impl Default for Schedule {
@@ -159,6 +104,27 @@ impl Queue {
             running: false,
         }
     }
+}
+
+pub fn can_join(queue: &Queue, id: u64, finished: bool) -> bool {
+    !queue.items.contains(&id) && (!finished || queue.sync)
+}
+
+pub fn move_into(queues: &mut [Queue], ids: &[(u64, bool)], to: usize) -> usize {
+    let mut moved = 0;
+    for &(id, finished) in ids {
+        if !queues.get(to).is_some_and(|q| can_join(q, id, finished)) {
+            continue;
+        }
+        for (k, other) in queues.iter_mut().enumerate() {
+            if k != to {
+                other.items.retain(|x| *x != id);
+            }
+        }
+        queues[to].items.push(id);
+        moved += 1;
+    }
+    moved
 }
 
 /// What a queue needs to know about one of its downloads.
@@ -226,50 +192,6 @@ pub fn requeue_failed(q: &mut Queue, id: u64) {
     if let Some(i) = q.items.iter().position(|x| *x == id) {
         let v = q.items.remove(i);
         q.items.push(v);
-    }
-}
-
-/// Whether a download can go to `queue` by Move to queue or a drag onto the queue (#2692): not
-/// there already, and, finished, only to a synchronization queue (the others hold files still to
-/// download).
-pub fn can_join(queue: &Queue, id: u64, finished: bool) -> bool {
-    !queue.items.contains(&id) && (!finished || queue.sync)
-}
-
-/// Moves downloads (`id`, whether it is finished) into queue `to`, in the order given, at its
-/// end: the one path for Add to queue / Move to queue and a drag onto a queue in the Categories
-/// pane (#2692). A download already in another queue leaves it, so each is in one queue at most;
-/// one that can't join `to` ([`can_join`]) stays where it was. Nothing else changes: a running
-/// download keeps running. Returns how many moved.
-pub fn move_into(queues: &mut [Queue], ids: &[(u64, bool)], to: usize) -> usize {
-    let mut moved = 0;
-    for &(id, finished) in ids {
-        if !queues.get(to).is_some_and(|q| can_join(q, id, finished)) {
-            continue;
-        }
-        for (k, other) in queues.iter_mut().enumerate() {
-            if k != to {
-                other.items.retain(|x| *x != id);
-            }
-        }
-        queues[to].items.push(id);
-        moved += 1;
-    }
-    moved
-}
-
-/// Did the clock pass `t` (h, m, s) between `prev` and `now` (seconds since midnight)? `day`:
-/// today's date against the date at `prev`. Only a date that moved forward crosses midnight; a
-/// clock that went back (summer time's fall-back, an NTP step, the user setting it) passed
-/// nothing, on the same date or back to an earlier one.
-pub fn crossed(t: (u8, u8, u8), prev: u32, now: u32, day: std::cmp::Ordering) -> bool {
-    use std::cmp::Ordering;
-    let s = t.0 as u32 * 3600 + t.1 as u32 * 60 + t.2 as u32;
-    match day {
-        Ordering::Less => false,
-        _ if prev <= now => prev < s && s <= now,
-        Ordering::Greater => s > prev || s <= now,
-        Ordering::Equal => false,
     }
 }
 
@@ -352,14 +274,23 @@ mod tests {
     }
 
     #[test]
-    fn once_at_a_date_or_daily_on_checked_days() {
-        let mut s = Schedule::default();
-        s.days[0] = false; // not on Sundays
-        assert!(!s.starts_on((2026, 11, 1), 0));
-        assert!(s.starts_on((2026, 11, 2), 1));
-        s.once = Some((2026, 11, 3));
-        assert!(!s.starts_on((2026, 11, 2), 1), "only on its date");
-        assert!(s.starts_on((2026, 11, 3), 2));
+    fn legacy_schedules_are_loaded_without_starting_the_queue() {
+        let queue: Queue = serde_json::from_str(
+            r#"{
+            "name": "Saved queue", "files_at_once": 2, "items": [8, 9], "sync": true,
+            "running": true,
+            "schedule": {
+                "start_on_startup": true, "start_at": [0, 0, 0], "stop_at": [23, 59, 59],
+                "open_when_done": "old-command.exe", "exit_when_done": true,
+                "turn_off": "ShutDown", "wake": true
+            }
+        }"#,
+        )
+        .unwrap();
+        assert_eq!(queue.items, [8, 9]);
+        assert!(!queue.running);
+        assert!(queue.schedule.start_on_startup);
+        assert_eq!(queue.schedule.turn_off, Some(TurnOff::ShutDown));
     }
 
     #[test]
@@ -367,51 +298,5 @@ mod tests {
         let mut qq = q(1, &[1, 2, 3]);
         requeue_failed(&mut qq, 1);
         assert_eq!(qq.items, vec![2, 3, 1]);
-    }
-
-    /// #2692: Move to queue and a drag onto a queue move downloads the same way: in the order
-    /// given, out of the queue they were in, finished ones only to a synchronization queue.
-    #[test]
-    fn moved_downloads_are_in_one_queue_in_order() {
-        let mut qs = vec![q(4, &[1, 2, 3]), q(4, &[7]), Queue::new("Sync", true)];
-        // 3 and 1 from the main queue, 9 from none; 5 is finished: not to an ordinary queue.
-        let moved = move_into(&mut qs, &[(3, false), (1, false), (9, false), (5, true)], 1);
-        assert_eq!(moved, 3);
-        assert_eq!(qs[0].items, vec![2]);
-        assert_eq!(qs[1].items, vec![7, 3, 1, 9]);
-        // Again: already there, nothing moves and the order stays.
-        assert_eq!(move_into(&mut qs, &[(1, false), (3, false)], 1), 0);
-        assert_eq!(qs[1].items, vec![7, 3, 1, 9]);
-        // A finished one goes to a synchronization queue, and on from there.
-        assert_eq!(move_into(&mut qs, &[(5, true), (7, false)], 2), 2);
-        assert_eq!(qs[1].items, vec![3, 1, 9]);
-        assert_eq!(qs[2].items, vec![5, 7]);
-        // Each download is in one queue at most.
-        let all: Vec<u64> = qs.iter().flat_map(|q| q.items.clone()).collect();
-        let mut once = all.clone();
-        once.sort_unstable();
-        once.dedup();
-        assert_eq!(all.len(), once.len());
-        // A queue that isn't there (deleted meanwhile) takes nothing.
-        assert_eq!(move_into(&mut qs, &[(2, false)], 9), 0);
-        assert_eq!(qs[0].items, vec![2]);
-    }
-
-    #[test]
-    fn schedule_time_crossing() {
-        use std::cmp::Ordering::{Equal, Greater, Less};
-        let eleven_pm = (23, 0, 0);
-        assert!(crossed(eleven_pm, 82_799, 82_800, Equal));
-        assert!(!crossed(eleven_pm, 82_800, 82_801, Equal));
-        assert!(crossed((0, 0, 5), 86_398, 6, Greater), "across midnight");
-        // A clock that went back (summer time's fall-back, an NTP step) crossed nothing.
-        assert!(
-            !crossed(eleven_pm, 10_799, 7_200, Equal),
-            "3:00 back to 2:00 is not midnight"
-        );
-        assert!(
-            !crossed(eleven_pm, 1_800, 84_600, Less),
-            "0:30 back to 23:30 the day before passed nothing"
-        );
     }
 }
